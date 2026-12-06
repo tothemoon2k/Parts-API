@@ -163,5 +163,7 @@
   "gatewayTestsPassed": 7,
   "sharedDocsTestsPassed": 49,
   "scope": "Three warm public requests; not an uptime SLA or load test",
-  "docsPublished": false
+  "docsPublished": false,
+  "temporaryValidationKeyRevoked": true,
+  "existingDeliveryProcessPreserved": true
 }

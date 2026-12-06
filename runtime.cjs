@@ -12,14 +12,17 @@ const {proxyFailureCode}=require('./lib/proxy-diagnostics.cjs');
 const {navigateForReadiness}=require('./lib/page-navigation.cjs');
 const {createCatalogTransport}=require('./lib/catalog-transport.cjs');
 const {attachIdleTunnelCleanup}=require('./lib/proxy-lifecycle.cjs');
+const {SessionMaintenance}=require('./lib/session-maintenance.cjs');
 
 class Runtime {
  constructor({dataDir=process.env.PARTS_DATA_DIR||'/var/lib/parts-api',chrome=process.env.CHROME_PATH||'/usr/bin/google-chrome-stable',log=console.log}={}){
   this.dataDir=dataDir;this.chrome=chrome;this.log=log;this.workers=[];this.sharedRouteSeeds=new Map();this.shareVerification=process.env.PARTS_SHARE_VERIFICATION==='1';this.state='starting';this.stopping=false;
+  this.startedAt=new Date().toISOString();this.lookupActive=false;this.maintenance=new SessionMaintenance(this);
   this.stores=JSON.parse(fs.readFileSync(path.join(__dirname,'lib/charlotte-store-directory.json'))).stores;
  }
- status(){const tunnels=[this.proxyTunnels,...(this.storeRoutes?.routes?.values()||[])].map(r=>r?.tunnels||r).filter(r=>Number.isFinite(r?.active));return {state:this.state,ready:this.state==='ready'&&this.workers.length===this.stores.length&&this.workers.every(w=>w.ready&&!w.api.blocked&&!w.api.unavailable),readyStores:this.workers.filter(w=>w.ready&&!w.api.blocked&&!w.api.unavailable).length,totalStores:this.stores.length,browserVersion:this.browserVersion,network:this.proxy?'configured-proxy':'direct',catalogNetwork:this.catalogTransport?.network||'uninitialized',storeConnectionMode:this.storeRoutes?(this.storeRoutes.allowSharedRoutes?'grouped-pinned':'per-store-pinned'):'shared',egressVerified:this.egressVerified===true,solverEnabled:!!this.solver,proxyTunnels:{active:tunnels.reduce((n,r)=>n+r.active,0),idleClosed:tunnels.reduce((n,r)=>n+r.idleClosed,0)},failure:this.failure||null};}
+ status(){const tunnels=[this.proxyTunnels,...(this.storeRoutes?.routes?.values()||[])].map(r=>r?.tunnels||r).filter(r=>Number.isFinite(r?.active));return {state:this.state,ready:this.state==='ready'&&this.workers.length===this.stores.length&&this.workers.every(w=>w.ready&&!w.api.blocked&&!w.api.unavailable),readyStores:this.workers.filter(w=>w.ready&&!w.api.blocked&&!w.api.unavailable).length,totalStores:this.stores.length,browserVersion:this.browserVersion,network:this.proxy?'configured-proxy':'direct',catalogNetwork:this.catalogTransport?.network||'uninitialized',storeConnectionMode:this.storeRoutes?(this.storeRoutes.allowSharedRoutes?'grouped-pinned':'per-store-pinned'):'shared',egressVerified:this.egressVerified===true,solverEnabled:!!this.solver,proxyTunnels:{active:tunnels.reduce((n,r)=>n+r.active,0),idleClosed:tunnels.reduce((n,r)=>n+r.idleClosed,0)},failure:this.failure||null,startedAt:this.startedAt,browserConnected:this.browser?.connected===true,maintenance:this.maintenance.status(),lookupActive:this.lookupActive};}
  async start(){
+  this.maintenance.start();
   try{
    fs.mkdirSync(this.dataDir,{recursive:true,mode:0o700});
    this.catalogTransport=createCatalogTransport();
@@ -85,6 +88,7 @@ class Runtime {
   }
  }
  fillPool(){
+  if(this.lookupActive)return Promise.reject(Object.assign(Error('LOOKUP_BUSY'),{code:'LOOKUP_BUSY'}));
   if(this.preparation)return this.preparation;
   if(this.stopping)return Promise.resolve();
   this.state='preparing';this.failure=null;
@@ -185,7 +189,7 @@ class Runtime {
    const verified=await worker.api.request('/ecomm/b2c/browse/v3/skus/price-availability/974026',{label:'verify-store'});
    if(verified.status!==200||!Array.isArray(verified.data)||String(verified.data[0]?.preferredStoreNumber)!==worker.storeNumber)throw Error('Store verification failed: '+(verified.status||'transport'));
    if(seedFile){const saved=saveSeed(seedFile,await context.cookies(),identity);if(!route)this.verificationCookies=saved;else if(this.shareVerification&&this.storeRoutes.allowSharedRoutes&&saved.length)this.sharedRouteSeeds.set(route.upstream,seedFile);}
-   worker.ready=true;this.log(JSON.stringify({event:'store_ready',store:store.id,elapsedMs:Math.round(performance.now()-started)}));return worker;
+   worker.lastVerifiedAt=Date.now();worker.ready=true;this.log(JSON.stringify({event:'store_ready',store:store.id,elapsedMs:Math.round(performance.now()-started)}));return worker;
   }catch(e){
    const recentProxyEvents=proxyEvents.slice(diagnosticStart),proxyCode=proxyFailureCode(recentProxyEvents);
    if(proxyCode)e=Object.assign(Error(proxyCode),{code:proxyCode});
@@ -195,7 +199,12 @@ class Runtime {
   }
  }
  async lookup(input){
+  if(this.lookupActive)throw Error('LOOKUP_BUSY');
   if(!this.status().ready)throw Error('POOL_NOT_READY');
+  this.lookupActive=true;
+  try{return await this.performLookup(input);}finally{this.lookupActive=false;}
+ }
+ async performLookup(input){
   const result=await lookup(input,{inventoryProvider:createInventoryProvider(this.workers,{concurrency:18}),concurrency:18,timeoutMs:10000,fetchImpl:this.catalogTransport?.fetchImpl||fetch,outputDirectory:process.env.PARTS_RAW_CAPTURE==='1'?path.join(this.dataDir,'lookups',String(Date.now())):undefined});
   const failed=this.workers.some(w=>!w.ready||w.api.blocked||w.api.unavailable);
   const blocked=result.errors.some(e=>e.code==='UPSTREAM_BLOCKED');
@@ -209,17 +218,17 @@ class Runtime {
   }
   if(failed||blocked){
    this.state='unavailable';this.failure='UPSTREAM_SESSION_UNAVAILABLE';
-   // Return the failed lookup first. A bounded repair never extends its deadline.
-   if(failed&&this.solver&&!this.recoveryUsed&&!this.stopping){this.state='recovering';setImmediate(()=>this.recover());}
+   // Maintenance repairs after this lookup releases its lease; its retries
+   // back off independently of the lookup deadline and keep the daily budget.
   }
   return result;
  }
  async recover(){
-  if(this.recoveryUsed||this.stopping)return;
-  this.recoveryUsed=true;this.state='recovering';
+  if(this.stopping||this.lookupActive||this.preparation||this.status().ready)return;
+  this.state='recovering';
   try{await this.fillPool();}catch(e){this.state='unavailable';this.failure=e.message;}
   this.log(JSON.stringify({event:'pool_recovery_finished',...this.status()}));
  }
- async close(){this.stopping=true;this.state='stopping';try{await this.browser?.close();}finally{this.child?.kill('SIGTERM');await this.catalogTransport?.close();await this.dispatcher?.close();await this.solverAgent?.close();await this.storeRoutes?.close();await this.proxy?.close(true);}}
+ async close(){this.stopping=true;this.maintenance.stop();this.state='stopping';try{await this.browser?.close();}finally{this.child?.kill('SIGTERM');await this.catalogTransport?.close();await this.dispatcher?.close();await this.solverAgent?.close();await this.storeRoutes?.close();await this.proxy?.close(true);}}
 }
 module.exports={Runtime};

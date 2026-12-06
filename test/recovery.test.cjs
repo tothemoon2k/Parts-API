@@ -57,3 +57,5 @@ test('unsupported solver challenge stops its group without declaring healthy sib
  r.prepare=async()=>{calls++;throw Error('CAPTCHA_CHALLENGE_UNSUPPORTED');};
  await r.fillPool();assert.equal(calls,1);assert.equal(r.status().readyStores,1);assert.equal(r.status().ready,false);
 });
+test('a later independent failure can recover again without recreating healthy workers',async()=>{const {r}=fixture();r.workers[0].ready=false;let prepared=0;r.prepare=async s=>{prepared++;return {storeNumber:s.id,ready:true,api:{blocked:false,unavailable:false}}};await r.recover();r.workers[1].ready=false;await r.recover();assert.equal(prepared,2);assert.equal(r.status().ready,true)});
+test('manual repair cannot replace sessions during an active lookup',async()=>{const {r}=fixture();r.lookupActive=true;r.workers[0].ready=false;await r.recover();await assert.rejects(r.fillPool(),/LOOKUP_BUSY/);assert.equal(r.workers[0].ready,false)});

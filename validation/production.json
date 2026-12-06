@@ -1,0 +1,167 @@
+{
+  "checkedAt": "2026-12-06T10:55:52Z",
+  "checks": [
+    {
+      "test": "delivery-health",
+      "status": 200,
+      "wallTimeMs": 122.8
+    },
+    {
+      "test": "delivery-auth",
+      "status": 401,
+      "wallTimeMs": 71.7
+    },
+    {
+      "test": "no-key",
+      "status": 401,
+      "wallTimeMs": 75.9
+    },
+    {
+      "test": "private-ready-hidden",
+      "status": 404,
+      "wallTimeMs": 72.4
+    },
+    {
+      "test": "private-prepare-hidden",
+      "status": 404,
+      "wallTimeMs": 77.9
+    },
+    {
+      "test": "private-lookup-hidden",
+      "status": 404,
+      "wallTimeMs": 78.5
+    },
+    {
+      "test": "cors",
+      "status": 200,
+      "wallTimeMs": 79.4
+    },
+    {
+      "test": "input-validation",
+      "status": 400,
+      "wallTimeMs": 86.0
+    },
+    {
+      "test": "inventory-vin-battery",
+      "status": 200,
+      "wallTimeMs": 2085.3,
+      "dataComplete": true,
+      "count": 52,
+      "engineTimeMs": 1882.2,
+      "coverage": {
+        "retailer": "autozone",
+        "scope": "AutoZone official Charlotte city directory; excludes suburbs listed under other cities",
+        "storesExpected": 18,
+        "storesChecked": 18,
+        "checkedStoreIds": [
+          "121",
+          "481",
+          "2407",
+          "235",
+          "263",
+          "5675",
+          "2422",
+          "5875",
+          "406",
+          "4889",
+          "222",
+          "3901",
+          "4891",
+          "1090",
+          "6707",
+          "1289",
+          "4620",
+          "5057"
+        ],
+        "uncheckedStoreIds": [],
+        "catalogParts": 5,
+        "inventoryCellsExpected": 90,
+        "inventoryCellsObserved": 90,
+        "directoryVerifiedAt": "2026-12-05T11:15:38.827381+00:00"
+      }
+    },
+    {
+      "test": "inventory-plate-starter",
+      "status": 200,
+      "wallTimeMs": 2230.1,
+      "dataComplete": true,
+      "count": 14,
+      "engineTimeMs": 2098.7,
+      "coverage": {
+        "retailer": "autozone",
+        "scope": "AutoZone official Charlotte city directory; excludes suburbs listed under other cities",
+        "storesExpected": 18,
+        "storesChecked": 18,
+        "checkedStoreIds": [
+          "121",
+          "481",
+          "2407",
+          "235",
+          "263",
+          "5675",
+          "2422",
+          "5875",
+          "406",
+          "4889",
+          "222",
+          "3901",
+          "4891",
+          "1090",
+          "6707",
+          "1289",
+          "4620",
+          "5057"
+        ],
+        "uncheckedStoreIds": [],
+        "catalogParts": 3,
+        "inventoryCellsExpected": 54,
+        "inventoryCellsObserved": 54,
+        "directoryVerifiedAt": "2026-12-05T11:15:38.827381+00:00"
+      }
+    },
+    {
+      "test": "inventory-vin-battery-repeat",
+      "status": 200,
+      "wallTimeMs": 1579.2,
+      "dataComplete": true,
+      "count": 52,
+      "engineTimeMs": 1393.4,
+      "coverage": {
+        "retailer": "autozone",
+        "scope": "AutoZone official Charlotte city directory; excludes suburbs listed under other cities",
+        "storesExpected": 18,
+        "storesChecked": 18,
+        "checkedStoreIds": [
+          "121",
+          "481",
+          "2407",
+          "235",
+          "263",
+          "5675",
+          "2422",
+          "5875",
+          "406",
+          "4889",
+          "222",
+          "3901",
+          "4891",
+          "1090",
+          "6707",
+          "1289",
+          "4620",
+          "5057"
+        ],
+        "uncheckedStoreIds": [],
+        "catalogParts": 5,
+        "inventoryCellsExpected": 90,
+        "inventoryCellsObserved": 90,
+        "directoryVerifiedAt": "2026-12-05T11:15:38.827381+00:00"
+      }
+    }
+  ],
+  "engineTestsPassed": 159,
+  "gatewayTestsPassed": 7,
+  "sharedDocsTestsPassed": 49,
+  "scope": "Three warm public requests; not an uptime SLA or load test",
+  "docsPublished": false
+}

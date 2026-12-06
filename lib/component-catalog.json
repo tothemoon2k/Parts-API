@@ -1,0 +1,119 @@
+{
+  "verifiedAt": "2026-12-06",
+  "source": "AutoZone live full-search responses and page-types category metadata; category IDs only, no cached stock or vehicle results",
+  "categories": {
+    "battery": {
+      "id": "2476",
+      "name": "Battery",
+      "taxonomyPath": "/batteries-chargers/batteries-battery-cables/batteries-cables-terminals/battery"
+    },
+    "air filter": {
+      "id": "azpg1120",
+      "name": "Air Filter",
+      "taxonomyPath": "/filters-pcv/air-filters/air-filter"
+    },
+    "brake pads": {
+      "id": "azpg4204",
+      "name": "Brake Pads",
+      "taxonomyPath": "/brakes/brake-pads-wear-indicator-sensors/brake-pads"
+    },
+    "brake rotor": {
+      "id": "azpg1368",
+      "name": "Brake Rotor",
+      "taxonomyPath": "/brakes/brake-rotors/brake-rotor"
+    },
+    "spark plug": {
+      "id": "azpg4514",
+      "name": "Spark Plugs",
+      "taxonomyPath": "/power-train-drive-train/ignition-system/spark-plugs-wiresets-coil-boots/spark-plugs"
+    },
+    "starter": {
+      "id": "4152",
+      "name": "Starter",
+      "taxonomyPath": "/alternators-starters/starters-starter-solenoids/starter"
+    },
+    "cabin air filter": {
+      "id": "azpg1038",
+      "name": "Cabin Air Filter",
+      "taxonomyPath": "/air-conditioning-heating/cabin-air-filters/cabin-air-filter"
+    },
+    "belt": {
+      "id": "azpg1084",
+      "name": "Belt",
+      "taxonomyPath": "/belts-hoses/engine-belts-belt-tensioners-idler-pulleys/belt"
+    },
+    "oxygen sensor": {
+      "id": "azpg1098",
+      "name": "Oxygen Sensor",
+      "taxonomyPath": "/power-train-drive-train/engine-management-obd-ii/engine-management-sensors-solenoids/oxygen-sensors/oxygen-sensor"
+    },
+    "strut assembly": {
+      "id": "azpg2128",
+      "name": "Shocks & Struts",
+      "taxonomyPath": "/steering-suspension/shocks-struts-air-ride-suspension/shocks-struts-strut-mounts/shocks-struts"
+    },
+    "windshield wiper blade": {
+      "id": "azpg2108",
+      "name": "Windshield Wiper Blade",
+      "taxonomyPath": "/wipers-components/wiper-blades-wiper-arms/windshield-wiper-blade"
+    },
+    "exterior door handle": {
+      "id": "azpg1764",
+      "name": "Exterior Door Handle",
+      "taxonomyPath": "/body-collision/doors/door-handles-door-knobs/exterior-door-handle"
+    },
+    "antifreeze": {
+      "id": "11393",
+      "name": "Antifreeze",
+      "taxonomyPath": "/oil-fluids-chemicals/antifreeze-additives/antifreeze"
+    },
+    "thermostat": {
+      "id": "azpg2210",
+      "name": "Thermostat & Housing",
+      "taxonomyPath": "/engines/thermostats-housings-water-outlets-gaskets/thermostat-housing"
+    },
+    "water pump": {
+      "id": "azpg1446",
+      "name": "Water Pump",
+      "taxonomyPath": "/engines/water-pumps-gaskets-pulleys/water-pump"
+    },
+    "power steering pump": {
+      "id": "azpg1946",
+      "name": "Power Steering Pump",
+      "taxonomyPath": "/steering-suspension/power-steering-pumps-pulleys-reservoirs/power-steering-pump"
+    },
+    "engine oil": {
+      "id": "12138",
+      "name": "Motor Oil",
+      "taxonomyPath": "/oil-fluids-chemicals/engine-oil-additives/motor-oil"
+    },
+    "oil filter": {
+      "id": "azpg1622",
+      "name": "Oil Filter",
+      "taxonomyPath": "/filters-pcv/engine-oil-filters/oil-filter"
+    },
+    "fuel pump": {
+      "id": "azpg1436",
+      "name": "Fuel Pump",
+      "taxonomyPath": "/fuel-air-delivery/fuel-pumps-strainers-sending-units-fuel-tanks-filler-hoses/fuel-pump"
+    },
+    "gas cap": {
+      "id": "5900",
+      "name": "Gas Cap",
+      "taxonomyPath": "/fuel-air-delivery/fuel-caps-fuel-cap-tethers/gas-cap"
+    },
+    "radiator": {
+      "id": "azpg2504",
+      "name": "Radiator",
+      "taxonomyPath": "/engines/radiators-caps-coolant-reservoirs/radiator"
+    },
+    "alternator": {
+      "id": "2412",
+      "name": "Alternator"
+    },
+    "ball joint": {
+      "id": "azpg2448",
+      "name": "Ball Joint"
+    }
+  }
+}

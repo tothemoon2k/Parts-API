@@ -1,0 +1,726 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Parts API",
+    "version": "1.0.0",
+    "description": "Live AutoZone pickup inventory across all 18 Charlotte, NC city stores. Prices in USD. Use an Airstrike customer API key; both live and test keys read real inventory without placing orders."
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/parts/search": {
+      "post": {
+        "operationId": "searchParts",
+        "summary": "Find in-stock parts across Charlotte AutoZone stores",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchInput"
+              },
+              "example": {
+                "plate": "DEMO123",
+                "state": "MI",
+                "component": "battery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Complete catalog and inventory; available list may be empty",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unresolved vehicle or component",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rate limit or lookup capacity reached; follow Retry-After",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "string",
+                  "const": "10"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Deadline exceeded; included inventory is partial",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready or incomplete/unavailable upstream data",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SearchResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RequestError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Use Content-Type: application/json",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Parts"
+        ],
+        "description": "Send a VIN and component, or a license plate, state and component. Returns one row per in-stock SKU per store, sorted by price. HTTP 200 requires complete catalog and inventory coverage; check fitment restrictions even when dataComplete is true. Quantities are observations, not reservations. One distinct lookup at a time; allowance 60 requests/minute per key, burst 10. Follow Retry-After on HTTP 429. Set a 20-second client timeout."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "SearchInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vin": {
+            "type": "string",
+            "pattern": "^[A-HJ-NPR-Za-hj-npr-z0-9]{17}$"
+          },
+          "plate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "vin"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "plate"
+                  ]
+                },
+                {
+                  "required": [
+                    "state"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "plate",
+              "state"
+            ],
+            "not": {
+              "required": [
+                "vin"
+              ]
+            }
+          }
+        ]
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "input",
+          "vehicle",
+          "dataComplete",
+          "fitmentComplete",
+          "coverage",
+          "count",
+          "parts",
+          "errors",
+          "lookupTimeMs"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input": {
+            "$ref": "#/components/schemas/SearchInput"
+          },
+          "vehicle": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "componentQuery": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "const": "Charlotte"
+              },
+              "state": {
+                "const": "NC"
+              },
+              "country": {
+                "const": "US"
+              }
+            }
+          },
+          "dataComplete": {
+            "type": "boolean"
+          },
+          "fitmentComplete": {
+            "type": "boolean"
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "storesExpected",
+              "storesChecked",
+              "checkedStoreIds",
+              "uncheckedStoreIds",
+              "inventoryCellsExpected",
+              "inventoryCellsObserved"
+            ],
+            "properties": {
+              "storesExpected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "storesChecked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "catalogParts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inventoryCellsExpected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inventoryCellsObserved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "checkedStoreIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "uncheckedStoreIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sort": {
+            "const": "price_ascending"
+          },
+          "lookupTimeMs": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartAvailability"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PartAvailability": {
+        "type": "object",
+        "required": [
+          "retailer",
+          "sku",
+          "partNumber",
+          "name",
+          "store",
+          "quantity",
+          "price",
+          "currency",
+          "coreCharge",
+          "upfrontPrice",
+          "taxIncluded",
+          "observedAt",
+          "fitment"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "partNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "retailer": {
+            "const": "autozone"
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "productUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "images": {
+            "description": "Retailer media object; defaultItemImageUrl and productImages when supplied."
+          },
+          "specifications": {
+            "description": "Retailer specification attributes, preserving source shape."
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fitment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "status",
+                "notes",
+                "qualifiers",
+                "requestMatches",
+                "detailsComplete"
+              ],
+              "properties": {
+                "variantId": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "qualifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "requestMatches": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "detailsComplete": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "coreCharge": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "upfrontPrice": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "taxIncluded": {
+            "const": false
+          },
+          "pickupAvailable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "Store": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "address",
+          "city",
+          "state",
+          "zip"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hours": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hoursFormat": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "RequestError": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "error"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "error": {
+            "$ref": "#/components/schemas/Error"
+          },
+          "retryAfterSeconds": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.tryairstrike.com"
+    }
+  ]
+}

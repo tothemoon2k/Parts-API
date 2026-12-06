@@ -1,0 +1,8 @@
+{
+  "capturedSuccessfulLookups": 29,
+  "inventoryCellsChecked": 6966,
+  "availableRowsChecked": 2470,
+  "source": "Saved live retailer responses replayed through the new serializer; no new retailer lookups",
+  "httpContractReplay": true,
+  "unitTests": 148
+}

@@ -1,0 +1,1331 @@
+{
+  "distinctCases": 29,
+  "historicalRequests": 47,
+  "completeCases": 27,
+  "completeUnderTenSeconds": 27,
+  "completeRequestCount": 45,
+  "meanSuccessfulClientMs": 3108.9518518518516,
+  "maxSuccessfulClientMs": 9659.8,
+  "minSuccessfulClientMs": 1652.3,
+  "rawResponseCellComparisons": 6822,
+  "rawResponseMismatches": 0,
+  "inventoryResponsesAudited": 576,
+  "browserCacheHits": 0,
+  "resolvedComponentCases": 27,
+  "fullyVerifiedRequestRequirementCases": 25,
+  "failureCodes": {
+    "INVALID_INPUT": 2
+  },
+  "validatedAt": "2026-12-06T08:55:43.806953+00:00",
+  "provenance": {
+    "fullPass": {
+      "startedAt": "2026-12-06T08:39:13.436652+00:00",
+      "endedAt": "2026-12-06T08:45:19.869273+00:00",
+      "cases": 29,
+      "scope": "All persisted delivery decisions, exact duplicate inputs measured once",
+      "gapSeconds": 10
+    },
+    "targetedRechecks": {
+      "startedAt": "2026-12-06T08:50:58.098250+00:00",
+      "endedAt": "2026-12-06T08:51:36.845198+00:00",
+      "cases": 4,
+      "scope": "Targeted rechecks of voltage and assembly attribute parsing; four original inputs",
+      "gapSeconds": 10
+    },
+    "recheckedCases": [
+      "case-03",
+      "case-13",
+      "case-16",
+      "case-21"
+    ],
+    "reason": "Detail attribute-array normalization and assembly inclusion filtering; latest affected result replaces prior result, never fastest result."
+  },
+  "fullPassValidation": {
+    "distinctCases": 29,
+    "historicalRequests": 47,
+    "completeCases": 27,
+    "completeUnderTenSeconds": 27,
+    "completeRequestCount": 45,
+    "meanSuccessfulClientMs": 3190.696296296296,
+    "maxSuccessfulClientMs": 9659.8,
+    "minSuccessfulClientMs": 1739.8,
+    "rawResponseCellComparisons": 6858,
+    "rawResponseMismatches": 0,
+    "inventoryResponsesAudited": 576,
+    "browserCacheHits": 0,
+    "resolvedComponentCases": 27,
+    "fullyVerifiedRequestRequirementCases": 22,
+    "failureCodes": {
+      "INVALID_INPUT": 2
+    },
+    "validatedAt": "2026-12-06T08:49:28.212118+00:00"
+  },
+  "inputMode": "Original VIN plus component, translated inside API; no external rewriting of test inputs",
+  "warmPool": true,
+  "startupExcluded": true,
+  "unitTestsPassed": 138,
+  "newCaptchaReservations": 0,
+  "finalPoolReadyStores": 18,
+  "deliveriesCreated": 0,
+  "limitations": [
+    "Two part-number-only inputs remain unsupported; extra part_number and quantity fields do not constrain lookup.",
+    "Piece/set/pair/volume amounts are preserved, not automatically fulfilled.",
+    "Unresolved requested type and factory equipment restrictions remain conditional.",
+    "Verified aliases plus retailer category discovery do not guarantee arbitrary natural-language understanding.",
+    "Warm sequential lookup sample is not a production latency or uptime guarantee."
+  ],
+  "cases": [
+    {
+      "caseId": "case-01",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "front brake pads",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 5094.9,
+      "serverMs": 4296.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 29,
+      "stockedPartCount": 7,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 522,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "front brake pads",
+          "normalized": "brake pad",
+          "searchTerm": "brake pads",
+          "category": {
+            "id": "azpg4204",
+            "name": "Brake Pads",
+            "taxonomyPath": "/brakes/brake-pads-wear-indicator-sensors/brake-pads",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "axle": "front"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-02",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "engine air filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2147.1,
+      "serverMs": 1980.5,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 6,
+      "stockedPartCount": 2,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 108,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "engine air filter",
+          "normalized": "engine air filter",
+          "searchTerm": "air filter",
+          "category": {
+            "id": "azpg1120",
+            "name": "Air Filter",
+            "taxonomyPath": "/filters-pcv/air-filters/air-filter",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-03",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "12V car battery",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2436.8,
+      "serverMs": 2008.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 13,
+      "stockedPartCount": 12,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 234,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "12v car battery",
+          "normalized": "car battery",
+          "searchTerm": "battery",
+          "category": {
+            "id": "2476",
+            "name": "Battery",
+            "taxonomyPath": "/batteries-chargers/batteries-battery-cables/batteries-cables-terminals/battery",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "voltage": 12
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-04",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "alternator",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 1780.5,
+      "serverMs": 1656.7,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 4,
+      "stockedPartCount": 2,
+      "storesWithStock": 3,
+      "storesObserved": 18,
+      "inventoryCells": 72,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "alternator",
+          "normalized": "alternator",
+          "searchTerm": "alternator",
+          "category": {
+            "id": "2412",
+            "name": "Alternator",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-05",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "front brake rotor",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 3737.8,
+      "serverMs": 3137.7,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 23,
+      "stockedPartCount": 5,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 414,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "front brake rotor",
+          "normalized": "brake rotor",
+          "searchTerm": "brake rotor",
+          "category": {
+            "id": "azpg1368",
+            "name": "Brake Rotor",
+            "taxonomyPath": "/brakes/brake-rotors/brake-rotor",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "axle": "front"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-06",
+      "vehicle": "2013 FORD F-150",
+      "component": "spark plugs (set of 6)",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 3296.1,
+      "serverMs": 2789,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 17,
+      "stockedPartCount": 13,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 306,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "spark plugs (set of 6)",
+          "normalized": "spark plug",
+          "searchTerm": "spark plug",
+          "category": {
+            "id": "azpg4514",
+            "name": "Spark Plugs",
+            "taxonomyPath": "/power-train-drive-train/ignition-system/spark-plugs-wiresets-coil-boots/spark-plugs",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": [
+            {
+              "value": 6,
+              "unit": "piece"
+            }
+          ]
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-07",
+      "vehicle": "2013 FORD F-150",
+      "component": "starter motor",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 1806.7,
+      "serverMs": 1629.3,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 6,
+      "stockedPartCount": 3,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 108,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "starter motor",
+          "normalized": "starter motor",
+          "searchTerm": "starter",
+          "category": {
+            "id": "4152",
+            "name": "Starter",
+            "taxonomyPath": "/alternators-starters/starters-starter-solenoids/starter",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-08",
+      "vehicle": "2013 FORD F-150",
+      "component": "radiator",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 1739.8,
+      "serverMs": 1630.3,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 3,
+      "stockedPartCount": 1,
+      "storesWithStock": 4,
+      "storesObserved": 18,
+      "inventoryCells": 54,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "radiator",
+          "normalized": "radiator",
+          "searchTerm": "radiator",
+          "category": {
+            "id": "azpg2504",
+            "name": "Radiator",
+            "taxonomyPath": "/engines/radiators-caps-coolant-reservoirs/radiator",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-09",
+      "vehicle": "2013 FORD F-150",
+      "component": "serpentine belt",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2593.2,
+      "serverMs": 2297.9,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 10,
+      "stockedPartCount": 8,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 180,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "serpentine belt",
+          "normalized": "serpentine belt",
+          "searchTerm": "belt",
+          "category": {
+            "id": "azpg1084",
+            "name": "Belt",
+            "taxonomyPath": "/belts-hoses/engine-belts-belt-tensioners-idler-pulleys/belt",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "form": "serpentine belt"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": false,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-10",
+      "vehicle": "2013 FORD F-150",
+      "component": null,
+      "partNumber": "FL-500S",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 400,
+      "clientMs": 27.8,
+      "serverMs": null,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "componentQuery": [],
+      "componentRequirementsComplete": false,
+      "exactPartNumberStatus": "component required; part-number search unsupported",
+      "errors": [
+        {
+          "code": "INVALID_INPUT",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "case-11",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "cabin air filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2733.9,
+      "serverMs": 2344,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 16,
+      "stockedPartCount": 4,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 288,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "cabin air filter",
+          "normalized": "cabin air filter",
+          "searchTerm": "cabin air filter",
+          "category": {
+            "id": "azpg1038",
+            "name": "Cabin Air Filter",
+            "taxonomyPath": "/air-conditioning-heating/cabin-air-filters/cabin-air-filter",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-12",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "oxygen sensor upstream",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 1838.2,
+      "serverMs": 1686.8,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 5,
+      "stockedPartCount": 2,
+      "storesWithStock": 5,
+      "storesObserved": 18,
+      "inventoryCells": 90,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "oxygen sensor upstream",
+          "normalized": "oxygen sensor",
+          "searchTerm": "oxygen sensor",
+          "category": {
+            "id": "azpg1098",
+            "name": "Oxygen Sensor",
+            "taxonomyPath": "/power-train-drive-train/engine-management-obd-ii/engine-management-sensors-solenoids/oxygen-sensors/oxygen-sensor",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "flow": "upstream"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-13",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "front strut assembly",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2013.9,
+      "serverMs": 1813.5,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 6,
+      "stockedPartCount": 4,
+      "storesWithStock": 17,
+      "storesObserved": 18,
+      "inventoryCells": 108,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "front strut assembly",
+          "normalized": "strut assembly",
+          "searchTerm": "strut assembly",
+          "category": {
+            "id": "azpg2128",
+            "name": "Shocks & Struts",
+            "taxonomyPath": "/steering-suspension/shocks-struts-air-ride-suspension/shocks-struts-strut-mounts/shocks-struts",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "axle": "front",
+            "form": "strut assembly"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-14",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": null,
+      "partNumber": "04465-02220",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 400,
+      "clientMs": 29.6,
+      "serverMs": null,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "componentQuery": [],
+      "componentRequirementsComplete": false,
+      "exactPartNumberStatus": "component required; part-number search unsupported",
+      "errors": [
+        {
+          "code": "INVALID_INPUT",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "caseId": "case-15",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "wiper blades pair",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 9659.8,
+      "serverMs": 7897.6,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 64,
+      "stockedPartCount": 32,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 1152,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "wiper blades pair",
+          "normalized": "wiper blade",
+          "searchTerm": "windshield wiper blade",
+          "category": {
+            "id": "azpg2108",
+            "name": "Windshield Wiper Blade",
+            "taxonomyPath": "/wipers-components/wiper-blades-wiper-arms/windshield-wiper-blade",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": [
+            {
+              "value": 2,
+              "unit": "piece"
+            }
+          ]
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-16",
+      "vehicle": "2019 TESLA Model 3",
+      "component": "12V battery",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 1652.3,
+      "serverMs": 1545.6,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 2,
+      "stockedPartCount": 1,
+      "storesWithStock": 17,
+      "storesObserved": 18,
+      "inventoryCells": 36,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "12v battery",
+          "normalized": "battery",
+          "searchTerm": "battery",
+          "category": {
+            "id": "2476",
+            "name": "Battery",
+            "taxonomyPath": "/batteries-chargers/batteries-battery-cables/batteries-cables-terminals/battery",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "voltage": 12
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-17",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "ignition coil",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 4,
+      "modes": [
+        "test",
+        "test",
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2832.4,
+      "serverMs": 2587,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 9,
+      "stockedPartCount": 4,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 162,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "ignition coil",
+          "normalized": "ignition coil",
+          "searchTerm": "ignition coil",
+          "category": {
+            "id": "azpg1350",
+            "name": "Ignition Coil",
+            "taxonomyPath": "/power-train-drive-train/ignition-system/ignition-coils/ignition-coil",
+            "mappingSource": "live retailer category resolution"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-18",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "cabin air filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2937.9,
+      "serverMs": 2636.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 12,
+      "stockedPartCount": 5,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 216,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "cabin air filter",
+          "normalized": "cabin air filter",
+          "searchTerm": "cabin air filter",
+          "category": {
+            "id": "azpg1038",
+            "name": "Cabin Air Filter",
+            "taxonomyPath": "/air-conditioning-heating/cabin-air-filters/cabin-air-filter",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-19",
+      "vehicle": "2013 LEXUS GX 460 Base",
+      "component": "exterior door handle",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2358.9,
+      "serverMs": 2165.7,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 7,
+      "stockedPartCount": 6,
+      "storesWithStock": 1,
+      "storesObserved": 18,
+      "inventoryCells": 126,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "exterior door handle",
+          "normalized": "exterior door handle",
+          "searchTerm": "exterior door handle",
+          "category": {
+            "id": "azpg1764",
+            "name": "Exterior Door Handle",
+            "taxonomyPath": "/body-collision/doors/door-handles-door-knobs/exterior-door-handle",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-20",
+      "vehicle": "2011 PORSCHE Panamera Base (2WD), 4 (4WD)",
+      "component": "engine coolant, 1 gallon",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 3059.9,
+      "serverMs": 2573.6,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 16,
+      "stockedPartCount": 12,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 288,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "engine coolant, 1 gallon",
+          "normalized": "engine coolant",
+          "searchTerm": "antifreeze",
+          "category": {
+            "id": "11393",
+            "name": "Antifreeze",
+            "taxonomyPath": "/oil-fluids-chemicals/antifreeze-additives/antifreeze",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": [
+            {
+              "value": 1,
+              "unit": "gallon"
+            }
+          ]
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-21",
+      "vehicle": "2010 TOYOTA Tundra SR5",
+      "component": "water pump and thermostat",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2620.1,
+      "serverMs": 2311.1,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 12,
+      "stockedPartCount": 3,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 216,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "water pump",
+          "normalized": "water pump",
+          "searchTerm": "water pump",
+          "category": {
+            "id": "azpg1446",
+            "name": "Water Pump",
+            "taxonomyPath": "/engines/water-pumps-gaskets-pulleys/water-pump",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        },
+        {
+          "id": "component-2",
+          "original": "thermostat",
+          "normalized": "thermostat",
+          "searchTerm": "thermostat",
+          "category": {
+            "id": "azpg2210",
+            "name": "Thermostat & Housing",
+            "taxonomyPath": "/engines/thermostats-housings-water-outlets-gaskets/thermostat-housing",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "form": "thermostat"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": false,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-22",
+      "vehicle": "2009 NISSAN Maxima",
+      "component": "power steering pump",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 6,
+      "modes": [
+        "test",
+        "test",
+        "live",
+        "test",
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2264.0,
+      "serverMs": 2005.5,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 11,
+      "stockedPartCount": 3,
+      "storesWithStock": 16,
+      "storesObserved": 18,
+      "inventoryCells": 180,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "power steering pump",
+          "normalized": "power steering pump",
+          "searchTerm": "power steering pump",
+          "category": {
+            "id": "azpg1946",
+            "name": "Power Steering Pump",
+            "taxonomyPath": "/steering-suspension/power-steering-pumps-pulleys-reservoirs/power-steering-pump",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-23",
+      "vehicle": "2017 TOYOTA Corolla L/LE/SE/XLE/XSE/50th Anniv. Special Edition",
+      "component": "alternator",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2604.9,
+      "serverMs": 2382.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 8,
+      "stockedPartCount": 3,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 144,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "alternator",
+          "normalized": "alternator",
+          "searchTerm": "alternator",
+          "category": {
+            "id": "2412",
+            "name": "Alternator",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-24",
+      "vehicle": "2023 HYUNDAI Tucson SEL",
+      "component": "engine oil (5 quarts) and oil filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 9526.2,
+      "serverMs": 7716.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 57,
+      "stockedPartCount": 42,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 1026,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "engine oil (5 quarts)",
+          "normalized": "engine oil",
+          "searchTerm": "engine oil",
+          "category": {
+            "id": "12138",
+            "name": "Motor Oil",
+            "taxonomyPath": "/oil-fluids-chemicals/engine-oil-additives/motor-oil",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": [
+            {
+              "value": 5,
+              "unit": "quart"
+            }
+          ]
+        },
+        {
+          "id": "component-2",
+          "original": "oil filter",
+          "normalized": "oil filter",
+          "searchTerm": "oil filter",
+          "category": {
+            "id": "azpg1622",
+            "name": "Oil Filter",
+            "taxonomyPath": "/filters-pcv/engine-oil-filters/oil-filter",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-25",
+      "vehicle": "2017 TOYOTA Corolla L/LE/SE/XLE/XSE/50th Anniv. Special Edition",
+      "component": "front brake pads",
+      "partNumber": "04465-02220",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 3798.4,
+      "serverMs": 3286,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 20,
+      "stockedPartCount": 4,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 360,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "front brake pads",
+          "normalized": "brake pad",
+          "searchTerm": "brake pads",
+          "category": {
+            "id": "azpg4204",
+            "name": "Brake Pads",
+            "taxonomyPath": "/brakes/brake-pads-wear-indicator-sensors/brake-pads",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {
+            "axle": "front"
+          },
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not found in returned component catalog; cross-reference unsupported",
+      "errors": []
+    },
+    {
+      "caseId": "case-26",
+      "vehicle": "2012 TOYOTA Corolla",
+      "component": "Fuel Pump Replacement",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 4,
+      "modes": [
+        "live",
+        "live",
+        "live",
+        "live"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2859.0,
+      "serverMs": 2690.1,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 6,
+      "stockedPartCount": 2,
+      "storesWithStock": 12,
+      "storesObserved": 18,
+      "inventoryCells": 108,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "fuel pump replacement",
+          "normalized": "fuel pump",
+          "searchTerm": "fuel pump",
+          "category": {
+            "id": "azpg1436",
+            "name": "Fuel Pump",
+            "taxonomyPath": "/fuel-air-delivery/fuel-pumps-strainers-sending-units-fuel-tanks-filler-hoses/fuel-pump",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-27",
+      "vehicle": "2012 TOYOTA Corolla",
+      "component": "Battery",
+      "partNumber": "35EXT",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "live"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2075.2,
+      "serverMs": 1786.9,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 9,
+      "stockedPartCount": 8,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 162,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "battery",
+          "normalized": "battery",
+          "searchTerm": "battery",
+          "category": {
+            "id": "2476",
+            "name": "Battery",
+            "taxonomyPath": "/batteries-chargers/batteries-battery-cables/batteries-cables-terminals/battery",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not found in returned component catalog; cross-reference unsupported",
+      "errors": []
+    },
+    {
+      "caseId": "case-28",
+      "vehicle": "2006 TOYOTA Avalon",
+      "component": "Gas cap",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "live",
+        "live"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2165.6,
+      "serverMs": 1977.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 6,
+      "stockedPartCount": 3,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 108,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "gas cap",
+          "normalized": "gas cap",
+          "searchTerm": "gas cap",
+          "category": {
+            "id": "5900",
+            "name": "Gas Cap",
+            "taxonomyPath": "/fuel-air-delivery/fuel-caps-fuel-cap-tethers/gas-cap",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not requested",
+      "errors": []
+    },
+    {
+      "caseId": "case-29",
+      "vehicle": "2018 CHEVROLET Malibu LT (1LT)",
+      "component": "Starter Motor",
+      "partNumber": "USL N713702",
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "live",
+        "live"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2308.2,
+      "serverMs": 2194.8,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 3,
+      "stockedPartCount": 1,
+      "storesWithStock": 14,
+      "storesObserved": 18,
+      "inventoryCells": 54,
+      "componentQuery": [
+        {
+          "id": "component-1",
+          "original": "starter motor",
+          "normalized": "starter motor",
+          "searchTerm": "starter",
+          "category": {
+            "id": "4152",
+            "name": "Starter",
+            "taxonomyPath": "/alternators-starters/starters-starter-solenoids/starter",
+            "mappingSource": "verified retailer category and repair-language aliases"
+          },
+          "constraints": {},
+          "requestedAmounts": []
+        }
+      ],
+      "componentRequirementsComplete": true,
+      "exactPartNumberStatus": "not found in returned component catalog; cross-reference unsupported",
+      "errors": []
+    }
+  ]
+}

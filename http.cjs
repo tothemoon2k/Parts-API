@@ -1,10 +1,19 @@
 const http=require('node:http'),crypto=require('node:crypto');
-function createServer({runtime,token,log=console.log}){
+const {normalizeLookupInput}=require('./lib/lookup-input.cjs');
+const {normalizeCustomerInput,customerResponse}=require('./lib/customer-response.cjs');
+function createServer({runtime,token,log=console.log,tls,customerOnly=false}){
  if(typeof token!=='string'||token.length<32)throw Error('A private API token of at least 32 characters is required');
  const digest=value=>crypto.createHash('sha256').update(value).digest();const expected=digest('Bearer '+token);
  let pending;
- const send=(res,status,body)=>{res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify(body));};
- return http.createServer(async(req,res)=>{
+ const send=(res,status,body)=>{
+  if(res.customerRequestId&&typeof body.error==='string')body={requestId:res.customerRequestId,error:{code:body.error,message:body.message||body.error},...(body.retryAfterSeconds?{retryAfterSeconds:body.retryAfterSeconds}:{})};
+  res.writeHead(status,{'content-type':'application/json','cache-control':'no-store',...(res.customerRequestId?{'x-request-id':res.customerRequestId}:{}),...(status===429?{'retry-after':'10'}:{})});res.end(JSON.stringify(body));
+ };
+ const serve=tls?handler=>require('node:https').createServer(tls,handler):handler=>http.createServer(handler);
+ return serve(async(req,res)=>{
+  if(customerOnly&&(req.url!=='/v1/parts/search'||req.method!=='POST'))return send(res,404,{error:'NOT_FOUND'});
+  const customer=req.url==='/v1/parts/search';
+  if(customer)res.customerRequestId=crypto.randomUUID();
   if(req.url==='/healthz'&&req.method==='GET')return send(res,200,{alive:true});
   if(!crypto.timingSafeEqual(digest(req.headers.authorization||''),expected))return send(res,401,{error:'UNAUTHORIZED'});
   if(req.url==='/readyz'&&req.method==='GET'){const status=runtime.status();return send(res,status.ready?200:503,status);}
@@ -14,13 +23,11 @@ function createServer({runtime,token,log=console.log}){
    runtime.fillPool().catch(e=>log(JSON.stringify({event:'preparation_failed',error:e.message})));
    return send(res,202,runtime.status());
   }
-  if(req.url!=='/v1/lookup'||req.method!=='POST')return send(res,404,{error:'NOT_FOUND'});
+  if((req.url!=='/v1/lookup'&&!customer)||req.method!=='POST')return send(res,404,{error:'NOT_FOUND'});
   try{
    let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>2048)return send(res,413,{error:'BODY_TOO_LARGE'});}
    let input;try{input=JSON.parse(body);}catch{return send(res,400,{error:'INVALID_JSON'});}
-   if(!input||typeof input!=='object'||typeof input.plate!=='string'||typeof input.state!=='string'||typeof input.component!=='string')return send(res,400,{error:'INVALID_INPUT'});
-   const normalized={plate:input.plate.replace(/[-\s]/g,'').toUpperCase(),state:input.state.trim().toUpperCase(),component:input.component.trim().toLowerCase()};
-   if(!/^[A-Z0-9]{1,10}$/.test(normalized.plate)||!/^[A-Z]{2}$/.test(normalized.state)||!normalized.component||normalized.component.length>100)return send(res,400,{error:'INVALID_INPUT'});
+   let normalized;try{normalized=(customer?normalizeCustomerInput:normalizeLookupInput)(input);}catch(e){return send(res,400,{error:'INVALID_INPUT',...(customer?{message:e.message}:{})});}
    if(!runtime.status().ready)return send(res,503,{error:'POOL_NOT_READY'});
    const key=JSON.stringify(normalized);
    if(pending&&pending.key!==key)return send(res,429,{error:'LOOKUP_BUSY',retryAfterSeconds:10});
@@ -30,7 +37,9 @@ function createServer({runtime,token,log=console.log}){
    }
    const result=await pending.task;
    log(JSON.stringify({event:'lookup_complete',totalMs:result.timing.totalMs,dataComplete:result.dataComplete===true,errors:result.errors.map(e=>e.code)}));
-   return send(res,result.dataComplete?200:result.errors.some(e=>e.code==='DEADLINE_EXCEEDED')?504:503,result);
+   const bodyResult=customer?customerResponse(result,{requestId:res.customerRequestId,input:normalized}):result;
+   const status=bodyResult.dataComplete?200:result.errors.some(e=>e.code==='DEADLINE_EXCEEDED')?504:customer&&result.errors.some(e=>['COMPONENT_AMBIGUOUS','VEHICLE_AMBIGUOUS','VEHICLE_MISMATCH'].includes(e.code))?422:503;
+   return send(res,status,bodyResult);
   }catch(e){log(JSON.stringify({event:'request_failed',error:e.message}));return send(res,503,{error:'LOOKUP_UNAVAILABLE'});}
  });
 }

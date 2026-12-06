@@ -1,0 +1,58 @@
+{
+  "validatedAt": "2026-12-06T10:28:46.973515+00:00",
+  "unitTestsLocalAndWindows": 158,
+  "instance": "i-0b58ae5e62dd06831",
+  "region": "us-east-1",
+  "continuousStartup": {
+    "noTestShutdownSchedule": true,
+    "persistentDesktopLoginSurvivedReboot": true,
+    "supervisorUnlimitedRuntime": true,
+    "watchdogIntervalSeconds": 60,
+    "cloudwatchAgentRunning": true
+  },
+  "faultTests": {
+    "vmReboot": "passed",
+    "nodeProcessTermination": "passed; PID changed automatically",
+    "closedStorePage": "passed; exactly one store rebuilt and seventeen healthy contexts retained",
+    "repairedStoreId": "4891",
+    "newSolverReservations": 0
+  },
+  "customerLookupTests": [
+    {
+      "after": "reboot",
+      "clientMs": 2580.4,
+      "httpStatus": 200,
+      "storesChecked": 18,
+      "availableRows": 52,
+      "dataComplete": true
+    },
+    {
+      "after": "process and store recovery",
+      "clientMs": 2426.1,
+      "httpStatus": 200,
+      "storesChecked": 18,
+      "availableRows": 52,
+      "dataComplete": true
+    }
+  ],
+  "monitoring": {
+    "namespace": "PartsAPI",
+    "dashboard": "PartsAPI-Continuous",
+    "alarms": 4,
+    "externalNotificationDestinations": 0,
+    "finalCloudwatchObservation": {
+      "at": "2026-12-06T10:29:13.5604906Z",
+      "ready": true,
+      "readyStores": 18,
+      "solverTasksToday": 67
+    }
+  },
+  "limits": [
+    "Single host and single 18-store pool; cold recovery takes minutes.",
+    "One distinct customer lookup at a time; no two-second SLA.",
+    "Readiness can change between periodic session checks.",
+    "Short fault tests passed; a 24-hour soak has not yet completed.",
+    "Public HTTPS and customer-specific keys are separate work."
+  ],
+  "finalState": "All 18 stores ready; server left running; developer tunnel closed."
+}

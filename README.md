@@ -1,10 +1,10 @@
 # Charlotte parts API
 
-Validated AutoZone prototype: license plate + state + component → catalog candidates, part details, and explicit pickup quantities/prices across the 18 stores in AutoZone's Charlotte city directory. It uses regular headed Google Chrome with independent store contexts and 18 concurrent inventory reads.
+Validated AutoZone prototype: VIN or license plate + state, plus component → catalog candidates, part details, and explicit pickup quantities/prices across the 18 stores in AutoZone's Charlotte city directory. It uses regular headed Google Chrome with independent store contexts and 18 concurrent inventory reads.
 
 The user accepted the AutoZone prototype criteria on 2026-12-06. Equipment-dependent matches retain their qualifications; automatic factory-equipment resolution is not required for this milestone.
 
-Read [STATUS.md](STATUS.md) for the current handoff, measured results, remaining limitations, and next validation steps. That document supersedes earlier experiment notes. The current VM state is recorded there; this is not a production service.
+Read [STATUS.md](STATUS.md) for the current handoff, measured results, remaining limitations, and next validation steps. That document supersedes earlier experiment notes. Production deployment and rollback: [docs/PRODUCTION.md](docs/PRODUCTION.md).
 
 ## Run and test
 
@@ -18,11 +18,15 @@ npm test
 npm start
 ```
 
-`PARTS_API_TOKEN` must contain at least 32 characters. `PARTS_DATA_DIR` must be a private writable directory. `CHROME_PATH` points to the installed Google Chrome executable. The API and Chrome debugger bind to loopback; do not expose either publicly without appropriate access controls. Never commit tokens, browser profiles, cookies, proxy credentials, or raw plate/VIN responses.
+`PARTS_API_TOKEN` must contain at least 32 characters. `PARTS_DATA_DIR` must be a private writable directory. `CHROME_PATH` points to the installed Google Chrome executable. Internal API and Chrome debugger bind to loopback. Production uses a separate customer-only private TLS listener behind an authenticated gateway. Never commit tokens, browser profiles, cookies, proxy credentials, or raw plate/VIN responses.
 
-Startup prepares and verifies every store session. This takes several minutes and is excluded from warm lookup measurements. A lookup includes live plate resolution, every store's paginated catalog, part details, and inventory. Missing inventory remains unknown rather than becoming zero stock.
+Startup prepares and verifies every store session. This takes several minutes and is excluded from warm lookup measurements. A lookup includes live VIN or plate resolution, every store's paginated catalog, part details, and inventory. Missing inventory remains unknown rather than becoming zero stock.
 
-## HTTP contract
+## Customer endpoint
+
+`POST /v1/parts/search` accepts VIN or plate/state plus component and returns one in-stock SKU/store row per location, sorted by price. It preserves fitment qualifications, exposes store coverage, and rejects unsupported filters. See the [customer contract](docs/API.md) and [OpenAPI schema](docs/openapi.json). Production URL: `https://api.tryairstrike.com/v1/parts/search`, using existing Airstrike customer keys. Shared docs: https://docs.tryairstrike.com/#tag/parts.
+
+## Internal HTTP contract
 
 All endpoints except `/healthz` require `Authorization: Bearer <token>`.
 
@@ -31,17 +35,27 @@ All endpoints except `/healthz` require `Authorization: Bearer <token>`.
 | `GET /healthz` | Process liveness. |
 | `GET /readyz` | HTTP 200 when all 18 sessions have passed preparation and no later failure is known; otherwise 503. |
 | `POST /v1/pool/prepare` | One background preparation pass for missing/unhealthy stores; retains healthy contexts. Returns 202, or 409 during an active lookup. |
-| `POST /v1/lookup` | Accepts `plate`, two-letter `state`, and `component` strings. |
+| `POST /v1/lookup` | Accepts `component` with either `vin`, or `plate` plus two-letter `state`. |
 
-Example lookup body:
+Example lookup body (or supply a 17-character `vin` instead of `plate` and `state`):
 
 ```json
-{"plate":"LHZ2641","state":"NC","component":"alternator"}
+{"plate":"DEMO123","state":"NC","component":"alternator"}
 ```
+
+Repair-language aliases map to verified retailer categories: for example, `front brake pads` searches Brake Pads with a front-position requirement, `starter motor` maps to Starter, and `engine air filter` stays distinct from Cabin Air Filter. Common mappings add no model call. Other component names use AutoZone's full search POST with structured base-vehicle/questions and follow valid category redirects through page metadata. A preliminary top search hit is not treated as the complete search result.
+
+`componentQuery` records the original phrases, retailer categories, positions/voltage, and requested piece or volume amounts. `water pump and thermostat` queries both categories after resolving the VIN once, then combines inventory reads. Per-part `requestMatches` excludes explicit conflicting positions/types and marks unresolved requirements conditional. `componentRequirementsComplete` covers the position/type/voltage checks, not requested amounts, order fulfillment or factory equipment. Requested amounts are preserved for downstream fulfillment rather than silently assumed to equal retailer sale units.
+
+Extra `part_number` and `quantity` fields still do not filter lookup results. Part-number-only input is unsupported. Consumers must not treat a generic component result as an exact requested part-number match or a completed kit/set/volume order.
 
 HTTP 200 means `dataComplete: true`: all catalog candidates, part details, and explicit SKU/store quantities and prices are present. `complete` can remain false because equipment-dependent fitment is conditional. HTTP 503 means unavailable/incomplete upstream data, 504 means the ten-second server deadline expired, 429 means a different lookup is already running, and 400 means invalid input. Identical simultaneous inputs coalesce into one operation. Client network and serialization overhead can put receipt beyond the server deadline.
 
-Results include part numbers, retailer SKU/item IDs, brand, descriptions, specifications, image URLs, fitment notes, store addresses, quantities, prices, and available core charges. Fitment preserves every source note category (including Informational restrictions), position ID, front/rear location and per-car quantity. Compact catalog evidence lists which stores supplied each set of restrictions. Product details must match the SKU and explicit position; contradictory or ambiguous positions remain incomplete. These fields preserve evidence; they do not imply that unknown installed equipment has been confirmed. Manufacturer remains unknown when the retailer supplies only brand. In-stock offers sort by price. Images are returned as URLs, not downloaded binaries.
+Results include part numbers, retailer SKU/item IDs, brand, descriptions, specifications, image URLs, fitment notes, store addresses, quantities, prices, and available core charges. Fitment preserves every source note category (including Informational restrictions), position ID, front/rear location and per-car quantity. Compact catalog evidence lists which stores supplied each set of restrictions. Distinct retailer variants retain their `uniqueId`; identical SKUs share one inventory quantity per store. Detail requests include the retailer category, brand, position and variant IDs, and returned details must match the SKU, variant and explicit position; contradictory or ambiguous positions remain incomplete. These fields preserve evidence; they do not imply that unknown installed equipment has been confirmed. Manufacturer remains unknown when the retailer supplies only brand. In-stock offers sort by price. Images are returned as URLs, not downloaded binaries.
+
+## Continuous operation
+
+See [continuous-service operations](docs/CONTINUOUS_SERVICE.md) for persistent Windows startup, the process watchdog, staggered session probes, bounded recovery, CloudWatch monitoring and stop/resume instructions. This remains a single host/pool; automatic recovery can take minutes.
 
 ## Connections and recovery
 
@@ -49,7 +63,7 @@ Results include part numbers, retailer SKU/item IDs, brand, descriptions, specif
 
 `PARTS_CATALOG_NETWORK=direct` sends the public plate/catalog/details API through a separate direct connection pool; inventory remains in the configured Chrome/proxy sessions. The default is `proxy`. There is no automatic switch or fallback after an access denial. Readiness reports both paths. `PARTS_RAW_CAPTURE=1` also saves private full lookup request/response files, including plate/VIN, under the data directory.
 
-`PARTS_STORE_PROXIES_FILE` optionally names a private JSON mapping store IDs to proxy URLs. Exits must be stable and distinct by default. `PARTS_ALLOW_SHARED_STORE_ROUTES=1` permits stores with the exact same upstream URL to share an exit while retaining separate commerce/store contexts. Groups prepare up to three at a time; each establishes its first store before preparing at most two additional stores concurrently. Inventory reads remain concurrent across all 18 stores. Changing a healthy store's route requires rebuilding that context; do not assume editing the mapping reroutes an already-ready worker.
+`PARTS_STORE_PROXIES_FILE` optionally names a private JSON mapping store IDs to proxy URLs. Exits must be stable and distinct by default. `PARTS_ALLOW_SHARED_STORE_ROUTES=1` permits stores with the exact same upstream URL to share an exit while retaining separate commerce/store contexts. Groups prepare up to three at a time; each establishes its first store before preparing at most two additional stores concurrently. Inventory reads remain concurrent across all 18 stores. Each request contains at most 27 SKUs, the live-verified retailer limit; larger catalogs use sequential batches within each store and retain the same overall lookup deadline. Every batch must succeed for inventory completeness. Empty matched catalogs send no stock request. Changing a healthy store's route requires rebuilding that context; do not assume editing the mapping reroutes an already-ready worker.
 
 `PARTS_REUSE_VERIFICATION=1` permits reuse of only this service's own AutoZone verification cookie under the same browser version, native user agent, and verified exit IP. Seeds must be less than 12 hours old and unexpired. By default each store restores only its own seed. `PARTS_SHARE_VERIFICATION=1` explicitly enables sharing within an identical upstream route; the current cloud experiment leaves this disabled. Store, cart, and login cookies are never shared. Every context independently selects and verifies its store. Keep seeds private.
 
@@ -79,7 +93,7 @@ Private Windows deployment records, credentials, benchmark tooling, captures, an
 
 Linux support is in `deploy/bootstrap.sh`, `deploy/parts-api.service`, and `deploy/cloud-client.py`; its separate private record is `.context/parts-cloud/`. Mac setup is in `deploy/bootstrap-mac.sh` and `deploy/install-mac-agent.py`, and requires a real graphical login. AWS Mac and MacStadium have not been validated. No Mac host was allocated or MacStadium subscription purchased in this investigation. Recheck availability and billing before provisioning.
 
-`PARTS_RAW_CAPTURE=1` enables temporary private request/response diagnostics. Default request logs contain status and timing metadata and rotate at 2 MB per store. Captures can contain vehicle identifiers; they stay outside Git. A sanitized audit of the latest completed benchmark is committed in [validation/latest-cloud-run.json](validation/latest-cloud-run.json).
+`PARTS_RAW_CAPTURE=1` enables temporary private request/response diagnostics. Default request logs contain status and timing metadata and rotate at 2 MB per store. Captures can contain vehicle identifiers; they stay outside Git. The accepted plate benchmark is recorded in [validation/latest-cloud-run.json](validation/latest-cloud-run.json). The broader VIN-based delivery replay and its input/catalog coverage gaps are recorded in [validation/delivery-replay.json](validation/delivery-replay.json).
 
 ## Standalone repository
 

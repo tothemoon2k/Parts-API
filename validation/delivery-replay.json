@@ -1,0 +1,952 @@
+{
+  "distinctCases": 29,
+  "historicalRequests": 47,
+  "completeCases": 5,
+  "completeUnderTenSeconds": 5,
+  "completeRequestCount": 10,
+  "meanSuccessfulClientMs": 2717.92,
+  "maxSuccessfulClientMs": 3063.2,
+  "minSuccessfulClientMs": 2095.1,
+  "rawResponseCellComparisons": 774,
+  "rawResponseMismatches": 0,
+  "inventoryResponsesAudited": 108,
+  "browserCacheHits": 0,
+  "failureCodes": {
+    "COMPONENT_AMBIGUOUS": 20,
+    "INVALID_INPUT": 2,
+    "PART_DETAILS_INCOMPLETE": 1,
+    "CATALOG_COVERAGE_INCOMPLETE": 1
+  },
+  "validatedAt": "2026-12-06T07:51:55.104313+00:00",
+  "startedAt": "2026-12-06T07:41:11.734002+00:00",
+  "endedAt": "2026-12-06T07:51:05.107103+00:00",
+  "source": "Read-only export of all47 persisted delivery decisions;37 test and10 live,13 distinct VINs. Exact duplicate inputs were replayed once.",
+  "inputMode": "VIN plus original component; no synonym substitutions or bundle splitting",
+  "warmPool": true,
+  "startupExcluded": true,
+  "unitTestsPassed": 124,
+  "newCaptchaReservations": 0,
+  "finalPoolReadyStores": 18,
+  "deliveriesCreated": 0,
+  "limitations": [
+    "Complete data does not enforce part_number, requested package size or quantity constraints.",
+    "The battery case returned full inventory but no literal match for requested part number35EXT; cross-reference support is absent.",
+    "20 component mappings rejected,2 part-number-only inputs rejected,1 catalog duplicate failure,1 part-detail position conflict.",
+    "Equipment-dependent fitment remains conditional as accepted by the user.",
+    "Results measure current inventory for historical requests, not historical stock.",
+    "This sample does not establish production availability or throughput."
+  ],
+  "cases": [
+    {
+      "caseId": "case-01",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "front brake pads",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 647.9,
+      "serverMs": 592.9,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: front brake pad; retailer suggested brake pads"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-02",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "engine air filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 464.2,
+      "serverMs": 411.3,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: engine air filter; retailer suggested air filter"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-03",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "12V car battery",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 383.1,
+      "serverMs": 330.5,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: 12v car battery; retailer suggested battery"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-04",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "alternator",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2095.1,
+      "serverMs": 1978.3,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 4,
+      "stockedPartCount": 2,
+      "storesWithStock": 3,
+      "storesObserved": 18,
+      "inventoryCells": 72,
+      "exactPartNumberStatus": "not requested",
+      "errors": [],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-05",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "front brake rotor",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 480.9,
+      "serverMs": 427.8,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: front brake rotor; retailer suggested brake rotor"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-06",
+      "vehicle": "2013 FORD F-150",
+      "component": "spark plugs (set of 6)",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 625.3,
+      "serverMs": 572,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: spark plugs (set of 6); retailer suggested spark plugs"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-07",
+      "vehicle": "2013 FORD F-150",
+      "component": "starter motor",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 500.9,
+      "serverMs": 447.9,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: starter motor; retailer suggested starter"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-08",
+      "vehicle": "2013 FORD F-150",
+      "component": "radiator",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 402.9,
+      "serverMs": 350.6,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: radiator"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-09",
+      "vehicle": "2013 FORD F-150",
+      "component": "serpentine belt",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 378.5,
+      "serverMs": 327.9,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: serpentine belt; retailer suggested belt"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-10",
+      "vehicle": "2013 FORD F-150",
+      "component": null,
+      "partNumber": "FL-500S",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 400,
+      "clientMs": 28.9,
+      "serverMs": null,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "component required; part-number search unsupported",
+      "errors": [
+        {
+          "code": "INVALID_INPUT",
+          "message": ""
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-11",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "cabin air filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 565.3,
+      "serverMs": 513.3,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: cabin air filter; retailer suggested air filter"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-12",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "oxygen sensor upstream",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 323.8,
+      "serverMs": 273.1,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: oxygen sensor upstream; retailer suggested oxygen sensor"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-13",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "front strut assembly",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 475.2,
+      "serverMs": 413.6,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: front strut assembly; retailer suggested shocks struts"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-14",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": null,
+      "partNumber": "04465-02220",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 400,
+      "clientMs": 27.2,
+      "serverMs": null,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "component required; part-number search unsupported",
+      "errors": [
+        {
+          "code": "INVALID_INPUT",
+          "message": ""
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-15",
+      "vehicle": "2018 TOYOTA Corolla L/LE/SE/XLE/XSE",
+      "component": "wiper blades pair",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 453.7,
+      "serverMs": 400.7,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: wiper blades pair; retailer suggested windshield wiper blade"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-16",
+      "vehicle": "2019 TESLA Model 3",
+      "component": "12V battery",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 677.9,
+      "serverMs": 626.9,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: 12v battery; retailer suggested battery"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-17",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "ignition coil",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 4,
+      "modes": [
+        "test",
+        "test",
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2930.9,
+      "serverMs": 2696.8,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 9,
+      "stockedPartCount": 4,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 162,
+      "exactPartNumberStatus": "not requested",
+      "errors": [],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-18",
+      "vehicle": "2003 HONDA Accord EX-V6",
+      "component": "cabin air filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 630.8,
+      "serverMs": 504.1,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: cabin air filter; retailer suggested air filter"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-19",
+      "vehicle": "2013 LEXUS GX 460 Base",
+      "component": "exterior door handle",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 4733.9,
+      "serverMs": 4565.8,
+      "dataComplete": false,
+      "inventoryComplete": true,
+      "detailsComplete": false,
+      "partCount": 7,
+      "stockedPartCount": 6,
+      "storesWithStock": 1,
+      "storesObserved": 18,
+      "inventoryCells": 126,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "PART_DETAILS_INCOMPLETE",
+          "message": "3 parts failed detail validation: DETAIL_POSITION_MISMATCH",
+          "source": "derived from per-part detailError fields"
+        }
+      ],
+      "detailFailures": [
+        {
+          "sku": "271974",
+          "partNumber": "96638",
+          "detailError": "DETAIL_POSITION_MISMATCH"
+        },
+        {
+          "sku": "1236835",
+          "partNumber": "97975",
+          "detailError": "DETAIL_POSITION_MISMATCH"
+        },
+        {
+          "sku": "1236827",
+          "partNumber": "97973",
+          "detailError": "DETAIL_POSITION_MISMATCH"
+        }
+      ],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-20",
+      "vehicle": "2011 PORSCHE Panamera Base (2WD), 4 (4WD)",
+      "component": "engine coolant, 1 gallon",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 1040.1,
+      "serverMs": 987.7,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: engine coolant, 1 gallon; retailer suggested antifreeze"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-21",
+      "vehicle": "2010 TOYOTA Tundra SR5",
+      "component": "water pump and thermostat",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 941.2,
+      "serverMs": 883.3,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: water pump and thermostat; retailer suggested thermostat housing"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-22",
+      "vehicle": "2009 NISSAN Maxima",
+      "component": "power steering pump",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 6,
+      "modes": [
+        "test",
+        "test",
+        "live",
+        "test",
+        "test",
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 1853.4,
+      "serverMs": 1789.8,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "CATALOG_COVERAGE_INCOMPLETE",
+          "message": "At least one store catalog is incomplete"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": [
+        "Duplicate catalog record; another candidate may be omitted"
+      ]
+    },
+    {
+      "caseId": "case-23",
+      "vehicle": "2017 TOYOTA Corolla L/LE/SE/XLE/XSE/50th Anniv. Special Edition",
+      "component": "alternator",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2589.7,
+      "serverMs": 2378.5,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 8,
+      "stockedPartCount": 3,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 144,
+      "exactPartNumberStatus": "not requested",
+      "errors": [],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-24",
+      "vehicle": "2023 HYUNDAI Tucson SEL",
+      "component": "engine oil (5 quarts) and oil filter",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "test",
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 817.7,
+      "serverMs": 766.5,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: engine oil (5 quarts) and oil filter; retailer suggested oil filter"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-25",
+      "vehicle": "2017 TOYOTA Corolla L/LE/SE/XLE/XSE/50th Anniv. Special Edition",
+      "component": "front brake pads",
+      "partNumber": "04465-02220",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "test"
+      ],
+      "httpStatus": 503,
+      "clientMs": 643.3,
+      "serverMs": 591.5,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not found in returned component catalog; cross-reference unsupported",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: front brake pad; retailer suggested brake pads"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-26",
+      "vehicle": "2012 TOYOTA Corolla",
+      "component": "Fuel Pump Replacement",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 4,
+      "modes": [
+        "live",
+        "live",
+        "live",
+        "live"
+      ],
+      "httpStatus": 503,
+      "clientMs": 700.6,
+      "serverMs": 648.2,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not requested",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: fuel pump replacement; retailer suggested fuel pump"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-27",
+      "vehicle": "2012 TOYOTA Corolla",
+      "component": "Battery",
+      "partNumber": "35EXT",
+      "requestedQuantity": 1,
+      "requestCount": 1,
+      "modes": [
+        "live"
+      ],
+      "httpStatus": 200,
+      "clientMs": 3063.2,
+      "serverMs": 2782.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 9,
+      "stockedPartCount": 8,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 162,
+      "exactPartNumberStatus": "not found in returned component catalog; cross-reference unsupported",
+      "errors": [],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-28",
+      "vehicle": "2006 TOYOTA Avalon",
+      "component": "Gas cap",
+      "partNumber": null,
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "live",
+        "live"
+      ],
+      "httpStatus": 200,
+      "clientMs": 2910.7,
+      "serverMs": 2731.2,
+      "dataComplete": true,
+      "inventoryComplete": true,
+      "detailsComplete": true,
+      "partCount": 6,
+      "stockedPartCount": 3,
+      "storesWithStock": 18,
+      "storesObserved": 18,
+      "inventoryCells": 108,
+      "exactPartNumberStatus": "not requested",
+      "errors": [],
+      "detailFailures": [],
+      "catalogIssues": []
+    },
+    {
+      "caseId": "case-29",
+      "vehicle": "2018 CHEVROLET Malibu LT (1LT)",
+      "component": "Starter Motor",
+      "partNumber": "USL N713702",
+      "requestedQuantity": 1,
+      "requestCount": 2,
+      "modes": [
+        "live",
+        "live"
+      ],
+      "httpStatus": 503,
+      "clientMs": 1795.6,
+      "serverMs": 1741.9,
+      "dataComplete": false,
+      "inventoryComplete": false,
+      "detailsComplete": false,
+      "partCount": 0,
+      "stockedPartCount": 0,
+      "storesWithStock": 0,
+      "storesObserved": 0,
+      "inventoryCells": 0,
+      "exactPartNumberStatus": "not found in returned component catalog; cross-reference unsupported",
+      "errors": [
+        {
+          "code": "COMPONENT_AMBIGUOUS",
+          "message": "Component is ambiguous or unsupported: starter motor; retailer suggested starter"
+        }
+      ],
+      "detailFailures": [],
+      "catalogIssues": []
+    }
+  ]
+}

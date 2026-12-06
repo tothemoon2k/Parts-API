@@ -5,7 +5,7 @@ Public documentation: `https://docs.tryairstrike.com/#tag/parts`.
 
 ## Ownership and request path
 
-The `tothemoon2k/Parts-API` repository owns the inventory engine, Windows service, customer gateway and canonical `docs/openapi.json`. The `tothemoon2k/airstrike` repository owns the delivery API, shared Caddy routing and docs site. Its `delivery-api/parts-openapi.json` is a public-contract snapshot, not a second implementation. Update that snapshot and run `uv run python openapi.py` after contract changes. Never copy environment files or runtime captures into the docs repository.
+The `tothemoon2k/Parts-API` repository owns the inventory engine, Windows service, customer gateway and canonical `docs/openapi.json`. The `tothemoon2k/airstrike` repository owns the delivery API, shared Caddy routing and docs site. Its `delivery-api/parts-openapi.json` is a public-contract snapshot, not a second implementation. Update that snapshot and run `uv run python openapi.py` after contract changes. The existing Vercel project `airstrike-delivery-docs` (team `mypassportphoto`) now tracks Airstrike `main`, with root directory `delivery-api/docs`, and automatically deploys docs changes. This was verified with production commit `a660823`. Never copy environment files or runtime captures into the docs repository.
 
 Caddy on the existing delivery EC2 host terminates public HTTPS. `/v1/parts/*` goes to the independent `parts-api-gateway` service at `127.0.0.1:8091`; other routes keep going to delivery at `127.0.0.1:8090`. The delivery process/database are unchanged. Gateway source is `/opt/parts-api-gateway/app.py`; it uses Python 3.12 and the existing delivery virtual environment. Unit source: `gateway/parts-api-gateway.service`.
 

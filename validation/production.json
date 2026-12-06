@@ -163,7 +163,26 @@
   "gatewayTestsPassed": 7,
   "sharedDocsTestsPassed": 49,
   "scope": "Three warm public requests; not an uptime SLA or load test",
-  "docsPublished": false,
+  "docsPublished": true,
   "temporaryValidationKeyRevoked": true,
-  "existingDeliveryProcessPreserved": true
+  "existingDeliveryProcessPreserved": true,
+  "docsVerifiedAt": "2026-12-06T11:08:12Z",
+  "docsDeploymentUrl": "https://vercel.com/mypassportphoto/airstrike-delivery-docs/FSvE7c9qeADZDpk2Rako1WHzDtmW",
+  "docsCommit": "a660823",
+  "docsVerification": {
+    "openapi.json": {
+      "matchesRepository": true,
+      "sha256": "06d8ab96cb8d9c0a07a1e1fb38035fd1f86a99cd1af8de5f8369967e909f0409"
+    },
+    "index.html": {
+      "matchesRepository": true,
+      "sha256": "b6ae8e60e1ae97c88239f12f82d4ee41951169759baead0eb18ea4fda64826d4"
+    },
+    "favicon.svg": {
+      "matchesRepository": true,
+      "sha256": "42c480b6170b448bf3c9b83ce665e0300e5bcf9f189e7dddf199727770fb5379"
+    },
+    "partsRedirect": "https://docs.tryairstrike.com/#tag/parts"
+  },
+  "docsAutomaticProductionBranch": "tothemoon2k/airstrike:main"
 }

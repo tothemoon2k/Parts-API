@@ -1,0 +1,82 @@
+{
+  "rawResponseCellComparisons": 648,
+  "rawResponseMismatches": 0,
+  "validatedAt": "2026-12-06T05:21:04.563252+00:00",
+  "threeCompleteTrialsUnderTenSeconds": true,
+  "trials": [
+    {
+      "trial": 1,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 5508.6,
+      "serverMs": 5223,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 586.1,
+      "catalogReadyMs": 1168.3,
+      "inventoryElapsedMs": 4050.699200000032
+    },
+    {
+      "trial": 2,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 3090.2,
+      "serverMs": 2796.3,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 562.8,
+      "catalogReadyMs": 1273.2,
+      "inventoryElapsedMs": 1520.7498999999953
+    },
+    {
+      "trial": 3,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 3244.2,
+      "serverMs": 2952.3,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 517.9,
+      "catalogReadyMs": 1080.3,
+      "inventoryElapsedMs": 1869.8134999999893
+    }
+  ],
+  "successfulTrials": 3,
+  "failedTrials": 0,
+  "meanSuccessfulWallClockMs": 3947.6666666666665,
+  "maxWallClockMs": 5508.6,
+  "lateBulkResponsesAfterDeadline": 0,
+  "lateResponsesUsedAsReturnedInventory": false,
+  "networkBulkRequestsObserved": 54,
+  "networkBulkResponses": 54,
+  "networkRejectedResponses": 0,
+  "networkTransportFailures": 0,
+  "browserCacheHits": 0,
+  "cacheControlValues": [
+    "must-revalidate, proxy-revalidate, max-age=0, no-cache, no-store"
+  ],
+  "limitations": [
+    "Warm pool required; preparation excluded",
+    "Fitment options remain conditional",
+    "Manufacturer is not separately supplied from brand",
+    "Three trials do not establish production reliability",
+    "Completeness is relative to the retailer catalog and reported pickup quantities; unlisted inventory is unprovable from these responses"
+  ],
+  "provider": "capsolver",
+  "inventoryConcurrency": 18,
+  "transportRetriesUsed": 0,
+  "previousFailedTrial": "capsolver-first-cloud-run.json",
+  "scope": "Three consecutive warm-pool alternator lookups for one plate; live plate/catalog/details/inventory, all18Charlotte city stores."
+}

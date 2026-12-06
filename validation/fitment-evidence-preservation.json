@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-06T06:57:38.967787+00:00",
+  "problem": "Only displayNotesTypes.Fitment was returned. Informational restrictions and catalog position/perCarQuantity were dropped; deduplication retained only one store record; detail selection used SKU without position.",
+  "changes": [
+    "Preserve all typed notes, display notes, positionId, location and perCarQuantity",
+    "Aggregate exact source evidence across stores; preserve differing restrictions instead of last-row overwrite",
+    "Choose details by SKU and position; reject mismatched or ambiguous explicit positions",
+    "Continue reporting conditional fitment when installed equipment is unresolved"
+  ],
+  "offlineCapturedDataReplay": [
+    {
+      "component": "brake rotor",
+      "parts": 25,
+      "detailsMatched": 25,
+      "partsWithPreviouslyOmittedNotes": 6,
+      "catalogStoreEvidenceRecords": 450,
+      "positions": [
+        "Front",
+        "Rear"
+      ],
+      "allSourceNotesPreserved": true
+    },
+    {
+      "component": "alternator",
+      "parts": 12,
+      "detailsMatched": 12,
+      "partsWithPreviouslyOmittedNotes": 2,
+      "catalogStoreEvidenceRecords": 216,
+      "allSourceNotesPreserved": true
+    }
+  ],
+  "localTestsPassed": 120,
+  "liveDeploymentValidation": "passed: twelve complete live lookups across five components independently compared with raw catalog/details and inventory responses",
+  "limitations": [
+    "Source restrictions are preserved, not automatically satisfied",
+    "No manufacturer field was present in inspected catalog/detail records; brand is not treated as independent manufacturer evidence"
+  ],
+  "windowsTestsPassed": 120,
+  "liveAudit": "isp-fitment-twelve-trial-audit.json",
+  "liveCatalogStoreRecordsVerified": 3492,
+  "liveTypedSourceNotesVerified": 5886,
+  "liveMismatches": 0
+}

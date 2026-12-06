@@ -1,0 +1,82 @@
+{
+  "rawResponseCellComparisons": 648,
+  "rawResponseMismatches": 0,
+  "validatedAt": "2026-12-06T06:43:14.394895+00:00",
+  "threeCompleteTrialsUnderTenSeconds": true,
+  "trials": [
+    {
+      "trial": 1,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 2980.6,
+      "serverMs": 2691,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 502.3,
+      "catalogReadyMs": 845.2,
+      "inventoryElapsedMs": 1843.6443999999901
+    },
+    {
+      "trial": 2,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 1970.4,
+      "serverMs": 1674.6,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 131.8,
+      "catalogReadyMs": 338.6,
+      "inventoryElapsedMs": 1334.100999999995
+    },
+    {
+      "trial": 3,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 2787.7,
+      "serverMs": 2499.9,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 155.1,
+      "catalogReadyMs": 584,
+      "inventoryElapsedMs": 1914.1694000000134
+    }
+  ],
+  "successfulTrials": 3,
+  "failedTrials": 0,
+  "meanSuccessfulWallClockMs": 2579.5666666666666,
+  "maxWallClockMs": 2980.6,
+  "lateBulkResponsesAfterDeadline": 0,
+  "lateResponsesUsedAsReturnedInventory": false,
+  "networkBulkRequestsObserved": 54,
+  "networkBulkResponses": 54,
+  "networkRejectedResponses": 0,
+  "networkTransportFailures": 0,
+  "browserCacheHits": 0,
+  "cacheControlValues": [
+    "must-revalidate, proxy-revalidate, max-age=0, no-cache, no-store"
+  ],
+  "limitations": [
+    "Warm pool required; preparation excluded",
+    "Fitment options remain conditional",
+    "Manufacturer is not separately supplied from brand",
+    "Three trials do not establish production reliability",
+    "Completeness is relative to the retailer catalog and reported pickup quantities; unlisted inventory is unprovable from these responses"
+  ],
+  "configuration": "Task Scheduler priority4, independent cookies,30second idle tunnel cleanup, direct catalog and18 concurrent inventory reads",
+  "idleRetest": "Pending at2026-12-06T06:48:45.580501Z",
+  "previousFailureAudit": "isp-cleanup-eleven-trial-audit.json",
+  "strictFitmentGoalAchieved": false,
+  "productionReliabilityProven": false
+}

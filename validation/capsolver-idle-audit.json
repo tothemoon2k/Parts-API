@@ -1,0 +1,84 @@
+{
+  "rawResponseCellComparisons": 432,
+  "rawResponseMismatches": 0,
+  "validatedAt": "2026-12-06T05:36:00.929861+00:00",
+  "threeCompleteTrialsUnderTenSeconds": false,
+  "trials": [
+    {
+      "trial": 1,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 8431.5,
+      "serverMs": 8144.8,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 1112.8,
+      "catalogReadyMs": 2335,
+      "inventoryElapsedMs": 5808.116300000111
+    },
+    {
+      "trial": 2,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 8367.0,
+      "serverMs": 8084.8,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 1092.2,
+      "catalogReadyMs": 4643.2,
+      "inventoryElapsedMs": 3439.806199999992
+    },
+    {
+      "trial": 3,
+      "dataComplete": false,
+      "errors": [
+        {
+          "code": "CATALOG_COVERAGE_INCOMPLETE",
+          "message": "At least one store catalog is incomplete"
+        }
+      ],
+      "wallClockMs": 10057.8,
+      "serverMs": 10011.1,
+      "underTenSeconds": false,
+      "stores": 18,
+      "parts": 0,
+      "observedCells": 0,
+      "inStockOffers": 0,
+      "fitment": "unresolved",
+      "vehicleResolvedMs": 914.7,
+      "catalogReadyMs": null,
+      "inventoryElapsedMs": null,
+      "deadlineFailure": true,
+      "catalogFailure": true
+    }
+  ],
+  "successfulTrials": 2,
+  "failedTrials": 1,
+  "meanSuccessfulWallClockMs": 8399.25,
+  "maxWallClockMs": 10057.8,
+  "lateBulkResponsesAfterDeadline": 0,
+  "lateResponsesUsedAsReturnedInventory": false,
+  "networkBulkRequestsObserved": 36,
+  "networkBulkResponses": 36,
+  "networkRejectedResponses": 0,
+  "networkTransportFailures": 0,
+  "browserCacheHits": 0,
+  "cacheControlValues": [
+    "must-revalidate, proxy-revalidate, max-age=0, no-cache, no-store"
+  ],
+  "limitations": [
+    "Warm pool required; preparation excluded",
+    "Fitment options remain conditional",
+    "Manufacturer is not separately supplied from brand",
+    "Three trials do not establish production reliability",
+    "Completeness is relative to the retailer catalog and reported pickup quantities; unlisted inventory is unprovable from these responses"
+  ]
+}

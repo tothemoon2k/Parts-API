@@ -1,0 +1,57 @@
+{
+  "updatedAt": "2026-12-06T07:17:50.073911+00:00",
+  "goalAchieved": true,
+  "evidence": "isp-fitment-twelve-trial-audit.json",
+  "requirements": [
+    {
+      "requirement": "Plate, state and component input resolves a vehicle",
+      "status": "verified for one test vehicle",
+      "evidence": "All12 client benchmarks begin with plate/state/component; vehicle resolution included in timing."
+    },
+    {
+      "requirement": "Cover every Charlotte AutoZone location",
+      "status": "verified for the official18-store city directory",
+      "evidence": "charlotte-directory-recheck.json; exact18-store set checked in each returned result."
+    },
+    {
+      "requirement": "Return all catalog candidates and live per-store inventory",
+      "status": "verified relative to retailer source for five component types",
+      "evidence": "All catalog pages/counts checked per store;3492 returned quantity/price/core-charge cells independently matched raw inventory. Unlisted physical stock cannot be proved absent."
+    },
+    {
+      "requirement": "Return fitment-qualified parts",
+      "status": "partial; equipment unresolved",
+      "evidence": "All inspected candidates carry retailer FITS status;3492 source records and5886 typed notes preserved, with position-specific details. Plate does not resolve amperage/towing/DVD or aftermarket assemblies. fitmentComplete remains false."
+    },
+    {
+      "requirement": "Part details, quantities and prices",
+      "status": "source fields verified; independent manufacturer unavailable",
+      "evidence": "Details matched SKU and position; descriptions, specifications, media, part numbers, brands and inventory returned. No independent manufacturer field in inspected source."
+    },
+    {
+      "requirement": "Under10seconds end-to-end",
+      "status": "verified for12 warm-pool prototype trials",
+      "evidence": "1.95\u20134.64seconds client wall time;mean2.90seconds;includes plate/catalog/details/inventory/response parsing. Preparation takes minutes and is excluded. Arbitrary vehicles/components and sustained throughput unproven."
+    },
+    {
+      "requirement": "Resolve connectivity failures",
+      "status": "mitigation verified in bounded current configuration",
+      "evidence": "Two stable ISP exits, idle CONNECT cleanup and normal process priority.216 inventory requests returned200 with no transport failures/cache hits;8minuteidle retest passed. This does not establish production uptime."
+    }
+  ],
+  "externalDependencies": [
+    "None for the accepted AutoZone milestone; equipment enrichment remains optional."
+  ],
+  "notPerformed": [
+    "No vendor contact",
+    "No account creation or new subscription",
+    "No goal completion claim"
+  ],
+  "goalStatus": "accepted",
+  "userAcceptance": {
+    "at": "2026-12-06T07:24:20.363818+00:00",
+    "acceptedAutoZonePrototype": true,
+    "factoryEquipmentResolutionRequired": false,
+    "note": "User explicitly accepted AutoZone criteria and requested standalone repository migration."
+  }
+}

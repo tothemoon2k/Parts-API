@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-06T07:15:33.847939+00:00",
+  "source": "https://www.autozone.com/locations/nc/charlotte.html",
+  "method": "Compared all18 public Charlotte directory street addresses with the configured store directory after normalizing case and punctuation",
+  "officialCount": 18,
+  "configuredCount": 18,
+  "missingAddresses": [],
+  "extraAddresses": [],
+  "scope": "Charlotte city directory; excludes stores under other city directories",
+  "limitations": [
+    "Address set reconfirmed; store IDs use the previously captured official store metadata.",
+    "This directory does not establish stock outside the retailer-reported catalog and inventory responses."
+  ]
+}

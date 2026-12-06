@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-06T06:02:02.371Z",
+  "completedAt": "2026-12-06T06:02:48.532Z",
+  "endpoint": 10002,
+  "skuCount": 25,
+  "exitHash": "e00a18dac544",
+  "homepageAccepted": true,
+  "storeSelectionStatus": 200,
+  "inventoryStatus": 200,
+  "preferredStoreNumber": "121",
+  "inventoryAccepted": true,
+  "allSkusReturned": true,
+  "scope": "Single25-SKU stock read on unused ISP endpoint2 before any full-city lookup burst. Not an end-to-end18-store benchmark.",
+  "inference": "The earlier rejection is not explained by an unconditional25-SKU API request limit. Rate/session/IP factors remain unresolved."
+}

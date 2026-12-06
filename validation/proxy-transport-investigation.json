@@ -1,0 +1,233 @@
+{
+  "objective": "Identify and resolve intermittent proxy connectivity; validate 18 concurrent inventory reads",
+  "updatedAt": "2026-12-06T04:16:09.377639+00:00",
+  "goalAchieved": false,
+  "state": "replacement_transport_checks_passed_solver_result_investigation_pending",
+  "initialTestsExcludedBrowserAndLocalRelay": true,
+  "controlRequests": 512,
+  "controlSuccesses": 512,
+  "controlBatchesOf18": 28,
+  "maxControlBatchMs": 1076,
+  "candidateRequests": 152,
+  "candidateSuccesses": 152,
+  "candidateBatchesOf18": 8,
+  "maxCandidateBatchMs": 4948,
+  "reports": [
+    {
+      "source": "transport-active-10000-1796527859153.json",
+      "route": "active",
+      "port": "10000",
+      "browserRunning": false,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:30:59.153Z",
+      "completedAt": "2026-12-06T03:30:59.431Z",
+      "requests": 1,
+      "successfulHttp200": 0,
+      "batchesOf18": 0,
+      "failures": [
+        {
+          "stage": "connect",
+          "proxyStatus": 502,
+          "httpStatus": null,
+          "providerError": "exit_unavailable",
+          "count": 1
+        }
+      ],
+      "exitHashes": [],
+      "maxSuccessfulRequestMs": null,
+      "maxBatchMs": 277
+    },
+    {
+      "source": "transport-active-7000-1796527816929.json",
+      "route": "active",
+      "port": "7000",
+      "browserRunning": false,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:30:16.930Z",
+      "completedAt": "2026-12-06T03:30:32.483Z",
+      "requests": 76,
+      "successfulHttp200": 0,
+      "batchesOf18": 4,
+      "failures": [
+        {
+          "stage": "connect",
+          "proxyStatus": 522,
+          "httpStatus": null,
+          "providerError": "timeout",
+          "count": 1
+        },
+        {
+          "stage": "connect",
+          "proxyStatus": 502,
+          "httpStatus": null,
+          "providerError": "exit_unavailable",
+          "count": 75
+        }
+      ],
+      "exitHashes": [],
+      "maxSuccessfulRequestMs": null,
+      "maxBatchMs": 3292
+    },
+    {
+      "source": "transport-candidate-7000-1796529137532.json",
+      "route": "candidate",
+      "port": "7000",
+      "browserRunning": false,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:52:17.533Z",
+      "completedAt": "2026-12-06T03:52:38.944Z",
+      "requests": 76,
+      "successfulHttp200": 76,
+      "batchesOf18": 4,
+      "failures": [],
+      "exitHashes": [
+        "9b6d7442f600"
+      ],
+      "maxSuccessfulRequestMs": 4947,
+      "maxBatchMs": 4948
+    },
+    {
+      "source": "transport-candidate-7000-1796530342027.json",
+      "route": "candidate",
+      "port": "7000",
+      "browserRunning": true,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T04:12:22.027Z",
+      "completedAt": "2026-12-06T04:12:42.658Z",
+      "requests": 76,
+      "successfulHttp200": 76,
+      "batchesOf18": 4,
+      "failures": [],
+      "exitHashes": [
+        "9b6d7442f600"
+      ],
+      "maxSuccessfulRequestMs": 4671,
+      "maxBatchMs": 4672
+    },
+    {
+      "source": "transport-control-7000-1796527859489.json",
+      "route": "control",
+      "port": "7000",
+      "browserRunning": false,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:30:59.489Z",
+      "completedAt": "2026-12-06T03:31:14.439Z",
+      "requests": 76,
+      "successfulHttp200": 76,
+      "batchesOf18": 4,
+      "failures": [],
+      "exitHashes": [
+        "97799089e594"
+      ],
+      "maxSuccessfulRequestMs": 976,
+      "maxBatchMs": 977
+    },
+    {
+      "source": "transport-control-7000-1796527906430.json",
+      "route": "control",
+      "port": "7000",
+      "browserRunning": false,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:31:46.430Z",
+      "completedAt": "2026-12-06T03:33:36.291Z",
+      "requests": 360,
+      "successfulHttp200": 360,
+      "batchesOf18": 20,
+      "failures": [],
+      "exitHashes": [
+        "97799089e594"
+      ],
+      "maxSuccessfulRequestMs": 728,
+      "maxBatchMs": 729
+    },
+    {
+      "source": "transport-control-7000-1796528705762.json",
+      "route": "control",
+      "port": "7000",
+      "browserRunning": true,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:45:05.762Z",
+      "completedAt": "2026-12-06T03:45:21.041Z",
+      "requests": 76,
+      "successfulHttp200": 76,
+      "batchesOf18": 4,
+      "failures": [],
+      "exitHashes": [
+        "97799089e594"
+      ],
+      "maxSuccessfulRequestMs": 1075,
+      "maxBatchMs": 1076
+    },
+    {
+      "source": "transport-legacy-7000-1796528585073.json",
+      "route": "legacy",
+      "port": "7000",
+      "browserRunning": false,
+      "ipLocked": true,
+      "sessionDurationMinutes": 1440,
+      "startedAt": "2026-12-06T03:43:05.075Z",
+      "completedAt": "2026-12-06T03:43:05.218Z",
+      "requests": 1,
+      "successfulHttp200": 0,
+      "batchesOf18": 0,
+      "failures": [
+        {
+          "stage": "connect",
+          "proxyStatus": 502,
+          "httpStatus": null,
+          "providerError": "exit_unavailable",
+          "count": 1
+        }
+      ],
+      "exitHashes": [],
+      "maxSuccessfulRequestMs": null,
+      "maxBatchMs": 141
+    }
+  ],
+  "finding": "The previous locked exit is unavailable through both tested gateway ports, including single requests. A separate existing route succeeded on independent targets under concurrency18 before and after browser testing.",
+  "changes": [
+    "Retired unavailable route; tested existing control and one fresh candidate separately; current configuration uses fresh candidate",
+    "Explicit terminal exit/session failure codes",
+    "Stop preparation for failed shared route while preserving independent groups"
+  ],
+  "automatedTests": {
+    "local": 78,
+    "windows": 78
+  },
+  "inventoryValidation": {
+    "complete": false,
+    "readyStores": 0,
+    "solverAttempt37": "ERROR_CAPTCHA_UNSOLVABLE",
+    "solverAttempt38": "ERROR_CAPTCHA_UNSOLVABLE",
+    "nativeSliderAccepted": false,
+    "freshCandidateSolverAttempts": [
+      {
+        "attempt": 39,
+        "providerStatus": "ready",
+        "cookieTokenBytes": 27,
+        "applicationResult": "CAPTCHA_COOKIE_INVALID"
+      },
+      {
+        "attempt": 40,
+        "providerStatus": "ready",
+        "cookieTokenBytes": 27,
+        "applicationResult": "CAPTCHA_COOKIE_INVALID"
+      }
+    ],
+    "solverDailyCap": 40,
+    "solverReservationsObserved": 40
+  },
+  "limitations": [
+    "Control requests are connectivity probes, not successful inventory reads",
+    "The provider-internal cause of every earlier transient stall is not directly observable",
+    "No long-term uptime guarantee follows from these tests",
+    "Live inventory validation requires retailer verification to be accepted on the replacement connection"
+  ]
+}

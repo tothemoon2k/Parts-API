@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-06T07:13:48.402408+00:00",
+  "purpose": "Resolve factory-installed options absent from AutoZone plate resolution; no physical installation claim from VIN alone",
+  "sources": [
+    {
+      "url": "https://www.toyota.com/owners/vehicle-specification/",
+      "observed": "Page loads in Windows Chrome. The VIN form ancestor has data-show-logged-in=true, data-show-logged-out=false and display:none. The logged-out UI offers Sign In/Create Account. English and Spanish URLs lead to the same page. No VIN submitted; no equipment data acquired; no CAPTCHA observed."
+    },
+    {
+      "url": "https://www.dataonesoftware.com/oem-build-data-and-verified-records",
+      "documented": "Option-level Enhanced VIN Data provides installed options/packages; model-year coverage and permitted uses vary."
+    },
+    {
+      "url": "https://www.dataonesoftware.com/newsroom/dataone-software-vin-decoder-solution-to-integrate-toyota-build-data",
+      "documented": "Toyota OEM build-data partnership announced in2020."
+    },
+    {
+      "url": "https://vins.dataonesoftware.com/vin_decoder_api_free_trial",
+      "documented": "15-day,50-VIN API/data-browser trial offered; credentials are required."
+    },
+    {
+      "url": "https://docs.auto.dev/v2/products/oem-build-data",
+      "documented": "Build endpoint uses a bearer API key. HTTP207 is partial, not a full build; HTTP200 can still list missing options. Exact test-VIN coverage remains untested."
+    },
+    {
+      "url": "https://www.auto.dev/pricing",
+      "documented": "OEM Build requires Growth or higher. Published Growth pricing is299USD/month plus0.10USD/build;7-day trial costs1USD plus usage and automatically renews unless canceled. No signup or purchase performed."
+    }
+  ],
+  "unproven": [
+    "2010 Tundra VIN-level Toyota option coverage",
+    "Factory alternator amperage and towing/rear-DVD equipment for the test vehicle",
+    "DataOne trial entitlement to OEM option-level data",
+    "Added latency of a build-data lookup",
+    "Current installed or aftermarket equipment"
+  ],
+  "accountActions": "No account created, no trial signup submitted, no vendor contacted, no purchase made",
+  "currentDependency": "User confirmed no Toyota Owners account. First-party equipment test needs an Owners account; alternative licensed option-level build-data access is not configured. No factory-equipment conclusion available.",
+  "legacyDocumentationCaution": "Public DataOne XML guide inspected is dated April2009. Do not implement current OEM build-data integration from this legacy schema; use trial-provided current documentation."
+}

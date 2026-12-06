@@ -1,0 +1,67 @@
+{
+  "rawResponseCellComparisons": 216,
+  "rawResponseMismatches": 0,
+  "validatedAt": "2026-12-06T03:17:08.853110+00:00",
+  "threeCompleteTrialsUnderTenSeconds": false,
+  "trials": [
+    {
+      "trial": 1,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 6485.0,
+      "serverMs": 5365,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 899.4,
+      "catalogReadyMs": 2884.4,
+      "inventoryElapsedMs": 2478.2752999999793
+    },
+    {
+      "trial": 2,
+      "dataComplete": false,
+      "errors": [
+        {
+          "code": "DEADLINE_EXCEEDED",
+          "message": "Lookup deadline exceeded"
+        }
+      ],
+      "wallClockMs": 10205.5,
+      "serverMs": 10007,
+      "underTenSeconds": false,
+      "stores": 18,
+      "parts": 0,
+      "observedCells": 0,
+      "inStockOffers": 0,
+      "fitment": "unresolved",
+      "vehicleResolvedMs": 504.9,
+      "catalogReadyMs": 1699.1,
+      "inventoryElapsedMs": null,
+      "deadlineFailure": true
+    }
+  ],
+  "successfulTrials": 1,
+  "failedTrials": 1,
+  "meanSuccessfulWallClockMs": 6485.0,
+  "maxWallClockMs": 10205.5,
+  "lateBulkResponsesAfterDeadline": 17,
+  "lateResponsesUsedAsReturnedInventory": false,
+  "networkBulkRequestsObserved": 19,
+  "networkBulkResponses": 18,
+  "networkRejectedResponses": 0,
+  "networkTransportFailures": 1,
+  "browserCacheHits": 0,
+  "cacheControlValues": [
+    "must-revalidate, proxy-revalidate, max-age=0, no-cache, no-store"
+  ],
+  "limitations": [
+    "Warm pool required; preparation excluded",
+    "Fitment options remain conditional",
+    "Manufacturer is not separately supplied from brand",
+    "Three trials do not establish production reliability",
+    "Completeness is relative to the retailer catalog and reported pickup quantities; unlisted inventory is unprovable from these responses"
+  ]
+}

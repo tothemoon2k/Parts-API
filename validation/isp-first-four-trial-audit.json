@@ -1,0 +1,188 @@
+{
+  "validatedAt": "2026-12-06T06:02:49.554029+00:00",
+  "scope": "Dedicated ISP endpoint1; live plate, catalog, details and18 concurrent browser inventory reads; warm pool excluded",
+  "benchmarkRequirementMet": false,
+  "successfulTrials": 3,
+  "failedTrialsInThisSeries": 1,
+  "meanSuccessfulClientMs": 2111.5333333333333,
+  "rawResponseCellComparisons": 648,
+  "rawResponseMismatches": 0,
+  "networkBulkRequestsObserved": 72,
+  "networkRejectedResponses": 18,
+  "networkTransportFailures": 0,
+  "browserCacheHits": 0,
+  "trials": [
+    {
+      "trial": 1,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 2682.3,
+      "serverMs": 2388.8,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 225.6,
+      "catalogReadyMs": 533.3,
+      "inventoryElapsedMs": 1853.3579000000027,
+      "component": "alternator",
+      "startedAt": "2026-12-06T05:59:11.580402+00:00"
+    },
+    {
+      "trial": 2,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 1808.8,
+      "serverMs": 1513.9,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 165.5,
+      "catalogReadyMs": 368.3,
+      "inventoryElapsedMs": 1144.0381000000052,
+      "component": "alternator",
+      "startedAt": "2026-12-06T05:59:24.266739+00:00"
+    },
+    {
+      "trial": 3,
+      "dataComplete": true,
+      "errors": [],
+      "wallClockMs": 1843.5,
+      "serverMs": 1549.9,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 12,
+      "observedCells": 216,
+      "inStockOffers": 50,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 180.8,
+      "catalogReadyMs": 434.1,
+      "inventoryElapsedMs": 1114.196799999976,
+      "component": "alternator",
+      "startedAt": "2026-12-06T05:59:36.080926+00:00"
+    },
+    {
+      "trial": 1,
+      "dataComplete": false,
+      "errors": [
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "235",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "263",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "4620",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "2407",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "5675",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "1289",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "4891",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "222",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "3901",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "5057",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "121",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "481",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "6707",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "406",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "1090",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "5875",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "2422",
+          "message": "Retailer challenged inventory access"
+        },
+        {
+          "code": "UPSTREAM_BLOCKED",
+          "storeNumber": "4889",
+          "message": "Retailer challenged inventory access"
+        }
+      ],
+      "wallClockMs": 2658.5,
+      "serverMs": 2451.9,
+      "underTenSeconds": true,
+      "stores": 18,
+      "parts": 25,
+      "observedCells": 0,
+      "inStockOffers": 0,
+      "fitment": "conditional",
+      "vehicleResolvedMs": 118.8,
+      "catalogReadyMs": 1426,
+      "inventoryElapsedMs": 1024.3588000000454,
+      "component": "brake rotor",
+      "startedAt": "2026-12-06T05:59:48.575619+00:00"
+    }
+  ],
+  "latestFailure": "Fourth lookup (25 brake rotor SKUs) received DataDome403/t=bv across all18 stores. Subsequent preparation also rejected. Request size versus frequency/session factors remains unresolved.",
+  "olderCloudAudit": "capsolver-nine-trial-audit.json",
+  "unprovenRequirements": [
+    "Warm pool required; preparation excluded",
+    "Fitment options remain conditional",
+    "Manufacturer is not separately supplied from brand",
+    "Three trials do not establish production reliability",
+    "Completeness is relative to the retailer catalog and reported pickup quantities; unlisted inventory is unprovable from these responses"
+  ]
+}

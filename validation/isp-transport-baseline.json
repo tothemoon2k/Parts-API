@@ -1,0 +1,119 @@
+{
+  "validatedAt": "2026-12-06T05:49:05.184665+00:00",
+  "routeType": "Dedicated US ISP",
+  "scope": "Independent HTTPS control requests only; no inventory or AutoZone acceptance is established.",
+  "reports": [
+    {
+      "origin": "Mac",
+      "startedAt": "2026-12-06T05:45:35.486Z",
+      "completedAt": "2026-12-06T05:45:36.848Z",
+      "successes": 108,
+      "requests": 108,
+      "exitHashes": [
+        "c402050cb0a1"
+      ],
+      "stableDuringTest": true,
+      "batches": [
+        {
+          "concurrency": 18,
+          "round": 1,
+          "target": "api.ipify.org",
+          "successes": 18,
+          "wallMs": 283
+        },
+        {
+          "concurrency": 18,
+          "round": 1,
+          "target": "example.com",
+          "successes": 18,
+          "wallMs": 222
+        },
+        {
+          "concurrency": 18,
+          "round": 2,
+          "target": "api.ipify.org",
+          "successes": 18,
+          "wallMs": 229
+        },
+        {
+          "concurrency": 18,
+          "round": 2,
+          "target": "example.com",
+          "successes": 18,
+          "wallMs": 197
+        },
+        {
+          "concurrency": 18,
+          "round": 3,
+          "target": "api.ipify.org",
+          "successes": 18,
+          "wallMs": 224
+        },
+        {
+          "concurrency": 18,
+          "round": 3,
+          "target": "example.com",
+          "successes": 18,
+          "wallMs": 201
+        }
+      ]
+    },
+    {
+      "origin": "AWS Windows",
+      "startedAt": "2026-12-06T05:45:49.790Z",
+      "completedAt": "2026-12-06T05:45:50.563Z",
+      "successes": 108,
+      "requests": 108,
+      "exitHashes": [
+        "c402050cb0a1"
+      ],
+      "stableDuringTest": true,
+      "batches": [
+        {
+          "concurrency": 18,
+          "round": 1,
+          "target": "api.ipify.org",
+          "successes": 18,
+          "wallMs": 161
+        },
+        {
+          "concurrency": 18,
+          "round": 1,
+          "target": "example.com",
+          "successes": 18,
+          "wallMs": 107
+        },
+        {
+          "concurrency": 18,
+          "round": 2,
+          "target": "api.ipify.org",
+          "successes": 18,
+          "wallMs": 135
+        },
+        {
+          "concurrency": 18,
+          "round": 2,
+          "target": "example.com",
+          "successes": 18,
+          "wallMs": 107
+        },
+        {
+          "concurrency": 18,
+          "round": 3,
+          "target": "api.ipify.org",
+          "successes": 18,
+          "wallMs": 141
+        },
+        {
+          "concurrency": 18,
+          "round": 3,
+          "target": "example.com",
+          "successes": 18,
+          "wallMs": 113
+        }
+      ]
+    }
+  ],
+  "goalAchieved": false,
+  "currentRetailerState": "Initial preparation rejected; native Chrome baseline pending."
+}

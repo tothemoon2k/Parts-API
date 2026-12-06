@@ -1,0 +1,15 @@
+{
+  "testedAt": "2026-12-06T05:32:29.086Z",
+  "environment": "Windows AWS VM; direct public API egress, no proxy",
+  "scope": "Live plate lookup, all18store catalogs and12part details; inventory absent",
+  "catalogComplete": true,
+  "catalogStores": 18,
+  "parts": 12,
+  "detailsComplete": true,
+  "inventoryComplete": false,
+  "clientMs": 877.2358,
+  "coreMs": 865.8,
+  "vehicleResolvedMs": 279.6,
+  "catalogReadyMs": 672.4,
+  "goalAchieved": false
+}

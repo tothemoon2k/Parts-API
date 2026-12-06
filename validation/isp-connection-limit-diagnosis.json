@@ -1,0 +1,62 @@
+{
+  "recordedAt": "2026-12-06T06:17:29.566104+00:00",
+  "observation": {
+    "provider": "Decodo dedicated ISP",
+    "during": "Independent cookie preparation, two exits and9 stores per exit",
+    "upstreamCONNECTStatus": 429,
+    "establishedProxyTCPConnections": 338,
+    "countsByEndpoint": {
+      "10002": 87,
+      "10003": 251
+    },
+    "independentTargetsAffected": [
+      "api.ipify.org",
+      "google.com"
+    ],
+    "retailerChallengeTargetAffected": "geo.captcha-delivery.com"
+  },
+  "interpretation": "Connection buildup is strongly supported as the cause of the provider throttle. Provider-side incident logs have not been obtained; this does not explain every retailer403 or earlier residential522.",
+  "providerDocumentation": "https://help.decodo.com/docs/dedicated-isp-proxy-thread-limits",
+  "change": {
+    "idleTunnelTimeoutMs": 30000,
+    "activeTrafficResetsTimeout": true,
+    "crossStoreVerificationSharing": false,
+    "ownStoreSeedsRestored": 10,
+    "seedIdentityChecks": [
+      "browserVersion",
+      "nativeUserAgent",
+      "exitIP"
+    ],
+    "localTestsPassed": 115,
+    "windowsTestsPassed": 115
+  },
+  "liveValidation": {
+    "status": "nine_complete_lookups_audited",
+    "readyStores": 18,
+    "idleTunnelsClosedAtReadiness": 1058,
+    "activeTunnelsAtReadiness": 9,
+    "activeTunnelsAfterNineLookups": 35,
+    "activeTunnelsAfterOneMinuteIdle": 8,
+    "successful18ConcurrentReadBatches": 9,
+    "inventoryRequests": 162,
+    "rejectedInventoryRequests": 0,
+    "inventoryTransportFailures": 0,
+    "audit": "isp-cleanup-nine-trial-audit.json",
+    "idleRetestPending": false,
+    "sampledActiveTunnelPeakDuringPreparation": 312,
+    "peakCaveat": "A sampled moment exceeded the derived300-thread allowance without a preparation failure. Local open TCP tunnel counts are not a verified exact replica of provider-side accounting; idle cleanup does not impose a hard limit.",
+    "finalConfigurationAudit": "isp-normal-priority-seven-trial-audit.json",
+    "final18ConcurrentReadBatches": 7,
+    "finalInventoryRequests": 126,
+    "finalTransportFailures": 0
+  },
+  "limitation": "Idle cleanup is not a hard concurrent connection cap. The full18-store sustained workload must still be tested.",
+  "providerLimits": {
+    "documentedDefaultThreadsPerPurchasedIP": 100,
+    "purchasedIPs": 3,
+    "proxyUsers": 1,
+    "derivedSubscriptionThreadLimit": 300,
+    "documentationCheckedAt": "2026-12-06T06:25:00Z"
+  },
+  "providerResponseCodeDocumentation": "https://help.decodo.com/docs/https-error-codes"
+}

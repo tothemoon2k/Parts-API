@@ -1,0 +1,27 @@
+{
+  "testedAt": "2026-12-06T05:02:30.829770+00:00",
+  "provider": "capsolver",
+  "solverAccepted": true,
+  "preparedStores": 18,
+  "warmPoolPreparationExcluded": true,
+  "httpStatus": 503,
+  "clientMs": 6556.8,
+  "serverMs": 6439.5,
+  "catalogComplete": true,
+  "catalogStores": 18,
+  "parts": 12,
+  "observedInventoryCells": 12,
+  "expectedInventoryCells": 216,
+  "complete": false,
+  "networkTunnelFailures": 17,
+  "networkInventorySuccesses": 1,
+  "successfulConnectionReused": true,
+  "limitations": [
+    "This failed run does not meet the inventory goal.",
+    "A later connectivity test cannot establish why earlier browser tunnels failed.",
+    "Fitment equipment remains conditional."
+  ],
+  "rawResponseCellComparisons": 12,
+  "rawResponseMismatches": 0,
+  "networkRows": 18
+}

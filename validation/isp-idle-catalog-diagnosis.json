@@ -1,0 +1,72 @@
+{
+  "recordedAt": "2026-12-06T06:37:36.930793+00:00",
+  "failure": {
+    "idleSeconds": 480,
+    "httpStatus": 504,
+    "clientMs": 10058.2,
+    "serverMs": 10003.9,
+    "plateMs": 3653.9,
+    "successfulCatalogPages": 16,
+    "timedOutCatalogBodies": 2,
+    "catalogHeadersHTTPStatus": 200,
+    "inventoryRequestsStarted": 0,
+    "proxyTunnelsActive": 0
+  },
+  "control": {
+    "subsequentFull18StoreLookupMs": 2963.1,
+    "freshProcessCatalogAndDetailsMs": 1106.8052,
+    "freshTLSConnectMs": 41.6536,
+    "freshProcessPlateMs": 319.9,
+    "freshProcessCatalogReadyMs": 734.3,
+    "freshProcessCpuUserMs": 47,
+    "freshProcessMaxEventLoopDelayMs": 34.504703
+  },
+  "host": {
+    "freeMemoryMB": 10531,
+    "serviceProcessPriorityBefore": "BelowNormal",
+    "serviceTaskPriorityBefore": 7,
+    "powerThrottlingControlMask": 0,
+    "powerThrottlingStateMask": 0,
+    "cpuLoadPercentAtInspection": 1
+  },
+  "candidateChange": {
+    "taskPriority": 4,
+    "observedServicePriorityAfter": "Normal",
+    "newPrivateRequestTimings": [
+      "headersMs",
+      "bodyMs"
+    ],
+    "newLookupRuntimeTimings": [
+      "eventLoopDelayMaxMs",
+      "cpuUserMs",
+      "cpuSystemMs"
+    ],
+    "browserCookiesPreserved": 18
+  },
+  "hypothesis": "Normal task priority passed the reproduced8minute idle scenario. This supports keeping the correction, but a single before/after pair with a process restart does not isolate Windows scheduling from all upstream variability.",
+  "documentation": "https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itasksettings-put_priority",
+  "goalAchieved": false,
+  "normalPriorityRetest": {
+    "idleSeconds": 480,
+    "complete18StoreLookups": 3,
+    "clientMs": [
+      2537.0,
+      2014.5,
+      1560.7
+    ],
+    "firstPlateMs": 109.2,
+    "firstCatalogReadyMs": 312.5,
+    "firstLookupMaxEventLoopDelayMs": 35.2,
+    "firstLookupCpuUserMs": 156,
+    "firstLookupCpuSystemMs": 16,
+    "firstCatalogMaxHeadersMs": 202.2289,
+    "firstCatalogMaxBodyMs": 49.6232,
+    "hostSamplesDuringLookupWindow": 38,
+    "minimumAvailableMemoryMB": 7683,
+    "maximumSystemPagesInputPerSecond": 3,
+    "maximumProcessPageFaultsPerSecond": 7,
+    "maximumSystemCPUPercentObserved": 46,
+    "rawInventoryAuditPending": false,
+    "audit": "isp-normal-priority-seven-trial-audit.json"
+  }
+}

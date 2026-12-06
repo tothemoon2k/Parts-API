@@ -1,0 +1,22 @@
+[Unit]
+Description=Authenticated destination-restricted relay for CAPTCHA solver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=parts-api
+Group=parts-api
+WorkingDirectory=/opt/parts-api
+EnvironmentFile=/etc/parts-api/solver-relay.env
+ExecStart=/usr/local/bin/node /opt/parts-api/solver-relay.cjs
+Restart=on-failure
+RestartSec=30
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

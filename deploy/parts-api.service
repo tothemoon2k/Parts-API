@@ -1,0 +1,29 @@
+[Unit]
+Description=Charlotte parts inventory API and warm Chrome pool
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=900
+StartLimitBurst=2
+
+[Service]
+Type=simple
+User=parts-api
+Group=parts-api
+WorkingDirectory=/opt/parts-api
+EnvironmentFile=/etc/parts-api/service.env
+Environment=PARTS_DATA_DIR=/var/lib/parts-api
+ExecStart=/usr/bin/xvfb-run -a "--server-args=-screen 0 1440x1000x24" /usr/local/bin/node /opt/parts-api/server.cjs
+Restart=on-failure
+RestartSec=60
+KillMode=control-group
+TimeoutStopSec=30
+UMask=0077
+LimitNOFILE=65536
+MemoryMax=13G
+CPUQuota=380%
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

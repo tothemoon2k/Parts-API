@@ -1,0 +1,27 @@
+{
+  "testedAt": "2026-12-06T04:25:38.468482+00:00",
+  "environment": "Local Mac, direct connection, no prepared browser session",
+  "scope": "Plate resolution, all18store paginated catalogs and full part details; no inventory provider",
+  "concurrency": 18,
+  "catalogComplete": true,
+  "catalogStores": 18,
+  "partCandidates": 12,
+  "detailsComplete": true,
+  "inventoryComplete": false,
+  "totalMs": 1902.6,
+  "successfulUpstreamRequests": 31,
+  "timing": {
+    "vehicleResolvedMs": 842,
+    "catalogReadyMs": 1407,
+    "dataReadyMs": 1901.7,
+    "totalMs": 1902.6,
+    "underTenSeconds": true,
+    "includes": "Live plate, every store catalog, part details and serialization; inventory not tested"
+  },
+  "goalAchieved": false,
+  "limitations": [
+    "This is not an end-to-end inventory benchmark",
+    "Local direct-connection latency does not establish cloud proxy latency",
+    "Retailer-side caching cannot be ruled out; no application cache is used"
+  ]
+}

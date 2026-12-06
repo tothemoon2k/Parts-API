@@ -1,0 +1,190 @@
+{
+  "observedAt": "2026-12-06T05:50:11.944Z",
+  "routeType": "Dedicated US ISP",
+  "automation": "Regular headed Chrome with Puppeteer connection; no solver used during observation",
+  "finding": "DOM iframe src remains on interstitial after its live frame redirects to a supported CAPTCHA. The previous DOM-first selector sent the stale URL.",
+  "observations": [
+    {
+      "seconds": 0,
+      "domSources": [],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        }
+      ]
+    },
+    {
+      "seconds": 5,
+      "domSources": [
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/interstitial/",
+          "t": null
+        }
+      ],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        },
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/captcha/",
+          "t": "fe"
+        },
+        {
+          "host": "",
+          "path": "srcdoc",
+          "t": null
+        }
+      ]
+    },
+    {
+      "seconds": 10,
+      "domSources": [
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/interstitial/",
+          "t": null
+        }
+      ],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        },
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/captcha/",
+          "t": "fe"
+        },
+        {
+          "host": "",
+          "path": "srcdoc",
+          "t": null
+        }
+      ]
+    },
+    {
+      "seconds": 15,
+      "domSources": [
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/interstitial/",
+          "t": null
+        }
+      ],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        },
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/captcha/",
+          "t": "fe"
+        },
+        {
+          "host": "",
+          "path": "srcdoc",
+          "t": null
+        }
+      ]
+    },
+    {
+      "seconds": 20,
+      "domSources": [
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/interstitial/",
+          "t": null
+        }
+      ],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        },
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/captcha/",
+          "t": "fe"
+        },
+        {
+          "host": "",
+          "path": "srcdoc",
+          "t": null
+        }
+      ]
+    },
+    {
+      "seconds": 25,
+      "domSources": [
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/interstitial/",
+          "t": null
+        }
+      ],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        },
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/captcha/",
+          "t": "fe"
+        },
+        {
+          "host": "",
+          "path": "srcdoc",
+          "t": null
+        }
+      ]
+    },
+    {
+      "seconds": 30,
+      "domSources": [
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/interstitial/",
+          "t": null
+        }
+      ],
+      "liveFrames": [
+        {
+          "host": "www.autozone.com",
+          "path": "/",
+          "t": null
+        },
+        {
+          "host": "geo.captcha-delivery.com",
+          "path": "/captcha/",
+          "t": "fe"
+        },
+        {
+          "host": "",
+          "path": "srcdoc",
+          "t": null
+        }
+      ]
+    }
+  ],
+  "change": "Prefer loaded frame URL; fall back to DOM src after failed navigation; allow5seconds for ordinary device-check redirect.",
+  "correctedTrial": {
+    "solverCookieBytes": 128,
+    "solverElapsedMs": 3197,
+    "retailerAcceptance": "Store121 selected and verified successfully on2026-12-06T05:52:48Z"
+  },
+  "testsPassed": 112,
+  "goalAchieved": false,
+  "scope": "Explains the latest solver failures after device-check support was added; does not explain earlier residential522tunnel failures or historical retailer rejections."
+}

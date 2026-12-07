@@ -1,0 +1,102 @@
+{
+  "updatedAt": "2026-12-06T14:17:03.672Z",
+  "goalAchieved": false,
+  "goal": "Complete requested-quantity coverage across all nine Charlotte OReilly stores in under 10 seconds through the customer HTTP route.",
+  "status": "optimization_in_progress",
+  "successfulHttpRuns": [
+    {
+      "file": "live-api-prepared-balanced-c8-r1-alternator-q5.json",
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "sessions": 9,
+      "preparationMs": 11451.060375,
+      "httpMs": 13252.63175,
+      "lookupMs": 13229.653291999999,
+      "under10Seconds": false,
+      "candidates": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "availableRows": 0,
+      "sourceMismatches": 0,
+      "cleanupVerified": true,
+      "sourceRequests": 165
+    },
+    {
+      "file": "live-api-prepared-balanced-c12-r2-alternator-q5.json",
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "sessions": 9,
+      "preparationMs": 13090.13025,
+      "httpMs": 11239.432707999998,
+      "lookupMs": 11215.502167,
+      "under10Seconds": false,
+      "candidates": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "availableRows": 0,
+      "sourceMismatches": 0,
+      "cleanupVerified": true,
+      "sourceRequests": 150
+    },
+    {
+      "file": "live-api-fragments-c12-r3-alternator-q5.json",
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "sessions": 9,
+      "preparationMs": 14682.345,
+      "httpMs": 12777.628167,
+      "lookupMs": 12748.504833,
+      "under10Seconds": false,
+      "candidates": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "availableRows": 0,
+      "sourceMismatches": 0,
+      "cleanupVerified": true,
+      "serverErrors": 1,
+      "sourceRequests": 132
+    },
+    {
+      "file": "live-api-fragments-grouped-c12-r1-alternator-q5.json",
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "sessions": 9,
+      "preparationMs": 7874.003792,
+      "httpMs": 15432.724917000001,
+      "lookupMs": 15410.216292,
+      "under10Seconds": false,
+      "candidates": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "availableRows": 0,
+      "sourceMismatches": 0,
+      "cleanupVerified": true,
+      "serverErrors": 0,
+      "sourceRequests": 132
+    }
+  ],
+  "minimumCompleteHttpMs": 11239.432707999998,
+  "bootstrapPreparationMs": 78000.152917,
+  "tests": {
+    "passed": 234,
+    "failed": 0
+  },
+  "constraints": {
+    "freshInventory": true,
+    "allStoreCatalogUnion": true,
+    "quantityVerifiedFromActualCart": true,
+    "exactStockCountsInferred": false,
+    "transferStockExcluded": true,
+    "cleanupIncludedInHttpTiming": true,
+    "deployed": false
+  },
+  "remaining": [
+    "No complete HTTP run under 10 seconds yet.",
+    "Repeated quantity-17 and larger spark-plug catalogs have not passed the new timing target.",
+    "Cold browser/cart preparation is additional and reported separately.",
+    "Retail access still intermittently returns 429/403; no reliable unattended recovery or availability guarantee.",
+    "Exact numeric on-hand counts remain unavailable."
+  ],
+  "cloudAccessValidation": "oreilly-cloud-access.json",
+  "accessFollowUpReport": "validation/oreilly-403-investigation.json"
+}

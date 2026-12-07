@@ -1,0 +1,106 @@
+{
+  "retailer": "oreilly",
+  "directoryUrl": "https://locations.oreillyauto.com/en-us/nc/charlotte/",
+  "verifiedAt": "2026-12-06T11:14:35Z",
+  "stores": [
+    {
+      "id": "1801",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-1801.html",
+      "address": "4700 North Tryon Street",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28213",
+      "phone": "(704) 596-9840",
+      "latitude": 35.257472,
+      "longitude": -80.787532
+    },
+    {
+      "id": "1803",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-1803.html",
+      "address": "3121 N Sharon Amity Road",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28205",
+      "phone": "(704) 568-9423",
+      "latitude": 35.203227,
+      "longitude": -80.760876
+    },
+    {
+      "id": "2004",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-2004.html",
+      "address": "7015 South Boulevard",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28217",
+      "phone": "(704) 554-5666",
+      "latitude": 35.139257,
+      "longitude": -80.876035
+    },
+    {
+      "id": "2109",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-2109.html",
+      "address": "3815 Wilkinson Boulevard",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28208",
+      "phone": "(704) 398-1647",
+      "latitude": 35.224579,
+      "longitude": -80.904992
+    },
+    {
+      "id": "2115",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-2115.html",
+      "address": "6505 Old Statesville Road",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28269",
+      "phone": "(704) 921-8988",
+      "latitude": 35.312135,
+      "longitude": -80.837494
+    },
+    {
+      "id": "4683",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-4683.html",
+      "address": "1515 Galleria Blvd",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28270",
+      "phone": "(704) 847-0535",
+      "latitude": 35.134947,
+      "longitude": -80.737859
+    },
+    {
+      "id": "5019",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-5019.html",
+      "address": "8845 Albemarle Road",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28227",
+      "phone": "(980) 242-3174",
+      "latitude": 35.211751,
+      "longitude": -80.695853
+    },
+    {
+      "id": "5331",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-5331.html",
+      "address": "10307 Rozzelles Ferry Rd",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28214",
+      "phone": "(980) 498-3845",
+      "latitude": 35.321375,
+      "longitude": -80.953528
+    },
+    {
+      "id": "6405",
+      "url": "https://locations.oreillyauto.com/en-us/nc/charlotte/autoparts-6405.html",
+      "address": "7532 S Tryon St",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28217",
+      "phone": "(704) 790-2946",
+      "latitude": 35.14946,
+      "longitude": -80.925863
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "updatedAt": "2026-12-06T15:51:49.535Z",
+  "productionReady": false,
+  "accessFullyResolved": false,
+  "environment": {
+    "provider": "AWS EC2",
+    "region": "us-east-1",
+    "os": "Windows",
+    "chrome": "158.0.8127.108",
+    "headed": true,
+    "profile": "persistent default Chrome profile",
+    "workingNetwork": "direct AWS connection",
+    "testCode": "C:\\oreilly-test",
+    "testState": "C:\\ProgramData\\AirstrikeOreillyTest",
+    "publicDeployment": false,
+    "autoZoneModified": false
+  },
+  "nativeNoDebuggerControls": {
+    "direct": {
+      "debuggerAttached": false,
+      "debuggerFlagPresent": false,
+      "closed": true,
+      "requests": [
+        {
+          "path": "/",
+          "statuses": [
+            200
+          ]
+        },
+        {
+          "path": "/header/search",
+          "statuses": [
+            429
+          ]
+        },
+        {
+          "path": "/stores/select-closest-store",
+          "statuses": [
+            429
+          ]
+        },
+        {
+          "path": "/",
+          "statuses": [
+            200
+          ]
+        },
+        {
+          "path": "/header/search",
+          "statuses": [
+            200
+          ]
+        },
+        {
+          "path": "/stores/select-closest-store",
+          "statuses": [
+            200
+          ]
+        }
+      ]
+    },
+    "dedicatedIsp": {
+      "debuggerAttached": false,
+      "debuggerFlagPresent": false,
+      "closed": true,
+      "requests": [
+        {
+          "path": "/",
+          "statuses": [
+            200
+          ]
+        },
+        {
+          "path": "/header/search",
+          "statuses": [
+            403
+          ]
+        },
+        {
+          "path": "/stores/select-closest-store",
+          "statuses": [
+            403
+          ]
+        }
+      ]
+    }
+  },
+  "freshDirectTrials": [
+    {
+      "trial": 1,
+      "valid": true,
+      "error": null,
+      "preparationMs": 4355.8135,
+      "nativeChallengeResponses": 2,
+      "selectionStatus": 200
+    },
+    {
+      "trial": 2,
+      "valid": true,
+      "error": null,
+      "preparationMs": 4683.936100000001,
+      "nativeChallengeResponses": 2,
+      "selectionStatus": 200
+    },
+    {
+      "trial": 3,
+      "valid": false,
+      "error": "OREILLY_BROWSER_ACCESS_DENIED",
+      "preparationMs": 3824.2530000000006,
+      "nativeChallengeResponses": 2,
+      "selectionStatus": null
+    }
+  ],
+  "httpTests": [
+    {
+      "file": "http-r1.json",
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "status": 200,
+      "dataComplete": true,
+      "httpMs": 24398.460900000002,
+      "preparationMs": 658.2470000000001,
+      "availableRows": 0,
+      "stores": 9,
+      "cells": 72,
+      "sourceRequests": 50,
+      "sourceStatusCounts": {
+        "200": 50
+      },
+      "sourcePeakConcurrency": 4,
+      "errors": [],
+      "readyAfter": true,
+      "cleanupRequiredSessions": 0
+    },
+    {
+      "file": "http-steady-1.json",
+      "component": "alternator",
+      "requestedQuantity": 17,
+      "status": 200,
+      "dataComplete": true,
+      "httpMs": 23757.9811,
+      "preparationMs": null,
+      "availableRows": 0,
+      "stores": 9,
+      "cells": 72,
+      "sourceRequests": 50,
+      "sourceStatusCounts": {
+        "200": 50
+      },
+      "sourcePeakConcurrency": 4,
+      "errors": [],
+      "readyAfter": true,
+      "cleanupRequiredSessions": 0
+    },
+    {
+      "file": "http-steady-2.json",
+      "component": "spark plug",
+      "requestedQuantity": 5,
+      "status": 503,
+      "dataComplete": false,
+      "httpMs": 25134.031099999993,
+      "preparationMs": null,
+      "availableRows": 0,
+      "stores": 9,
+      "cells": 0,
+      "sourceRequests": 62,
+      "sourceStatusCounts": {
+        "200": 62
+      },
+      "sourcePeakConcurrency": 4,
+      "errors": [
+        "OREILLY_LOOKUP_FAILED",
+        "OREILLY_REQUESTED_QUANTITY_UNVERIFIED",
+        "OREILLY_AVAILABILITY_COVERAGE_INCOMPLETE"
+      ],
+      "readyAfter": true,
+      "cleanupRequiredSessions": 0
+    },
+    {
+      "file": "http-q1-concurrent.json",
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "status": 200,
+      "dataComplete": true,
+      "httpMs": 14523.0622,
+      "preparationMs": 679.9689999999999,
+      "availableRows": 30,
+      "stores": 9,
+      "cells": 72,
+      "sourceRequests": 99,
+      "sourceStatusCounts": {
+        "200": 99
+      },
+      "sourcePeakConcurrency": 8,
+      "errors": [],
+      "readyAfter": true,
+      "cleanupRequiredSessions": 0
+    },
+    {
+      "file": "http-q1-after-restart.json",
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "status": 200,
+      "dataComplete": true,
+      "httpMs": 15825.2572,
+      "preparationMs": 786.4786999999999,
+      "availableRows": 30,
+      "stores": 9,
+      "cells": 72,
+      "sourceRequests": 99,
+      "sourceStatusCounts": {
+        "200": 99
+      },
+      "sourcePeakConcurrency": 8,
+      "errors": [],
+      "readyAfter": true,
+      "cleanupRequiredSessions": 0
+    },
+    {
+      "file": "http-q1-access-recovery.json",
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "status": 200,
+      "dataComplete": true,
+      "httpMs": 19088.359499999962,
+      "preparationMs": 1998.4377000000095,
+      "availableRows": 30,
+      "stores": 9,
+      "cells": 72,
+      "sourceRequests": 99,
+      "sourceStatusCounts": {
+        "200": 99
+      },
+      "sourcePeakConcurrency": 8,
+      "errors": [],
+      "readyAfter": true,
+      "cleanupRequiredSessions": 0
+    }
+  ],
+  "successfulHttpRuns": 5,
+  "successfulHttpSourceRequests": 397,
+  "sourceDenialsAcrossAllHttpTests": 0,
+  "nativeDenialsDuringHttpTests": 0,
+  "audits": [
+    {
+      "file": "http-r1.json",
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "preparationMs": 658.2470000000001,
+      "httpMs": 24398.460900000002,
+      "lookupMs": 24378.6392,
+      "under10Seconds": false,
+      "candidates": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "availableRows": 0,
+      "sourceMismatches": 0,
+      "cleanupVerified": true,
+      "serverErrors": 0,
+      "sourceRequests": 50
+    },
+    {
+      "file": "http-steady-1.json",
+      "component": "alternator",
+      "requestedQuantity": 17,
+      "httpMs": 23757.9811,
+      "lookupMs": 23734.117700000003,
+      "under10Seconds": false,
+      "candidates": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "availableRows": 0,
+      "sourceMismatches": 0,
+      "cleanupVerified": true,
+      "serverErrors": 0,
+      "sourceRequests": 50
+    },
+    {
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 99,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 14523.0622,
+      "under10Seconds": false
+    },
+    {
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 99,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 15825.2572,
+      "under10Seconds": false
+    },
+    {
+      "file": "http-q1-access-recovery.json",
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 99,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 19088.359499999962,
+      "under10Seconds": false
+    }
+  ],
+  "restart": {
+    "ready": true,
+    "ms": 3869.0525,
+    "nativePageMs": 2325.6012,
+    "nativeChallengeResponses": 0
+  },
+  "lateWrite": {
+    "originalCandidates": 19,
+    "originalClientTimeoutMs": 8000,
+    "laterOwnedItems": 19,
+    "laterOwnedUnits": 95,
+    "reconciled": true,
+    "diagnosticCandidates": 18,
+    "diagnosticMoveMs": 8253.6331,
+    "diagnosticTimeoutMs": 20000,
+    "productionTimeoutChanged": false
+  },
+  "tests": {
+    "localPassed": 234,
+    "windowsOreillyPassed": 72,
+    "failed": 0
+  },
+  "remaining": [
+    "The Akamai edge denial affects fresh and retained profiles. Its exact decision rule is not client-visible; spacing and persistence alone did not resolve it.",
+    "The tested ISP route failed native browsing; this does not establish a provider-wide defect.",
+    "Nine persistent store sessions, sustained high load, long idle periods and production uptime are not validated.",
+    "Complete multi-unit inventory under ten seconds remains unmet."
+  ],
+  "privateEvidenceLocation": "C:\\ProgramData\\AirstrikeOreillyTest",
+  "followUp": {
+    "report": "validation/oreilly-403-investigation.json",
+    "nativeReadyProfileAlsoDenied": true,
+    "fixedStartupRateProven": false,
+    "sameProfileRecovered": true,
+    "upstreamBlockingResolved": false,
+    "automaticRecoveryDeployed": false,
+    "nativeDenialAdmissionGuardImplemented": true
+  },
+  "failedFollowupStartup": {
+    "error": "OREILLY_BROWSER_ACCESS_DENIED",
+    "nativeStatus": 403,
+    "adapterRequests": 0,
+    "inventoryWasAttempted": false
+  }
+}

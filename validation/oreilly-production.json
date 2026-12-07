@@ -1,0 +1,243 @@
+{
+  "checkedAt": "2026-12-07T10:24:12Z",
+  "apiDeployed": true,
+  "publicRoute": "https://api.tryairstrike.com/v1/parts/search",
+  "retailer": "oreilly",
+  "storesExpected": 9,
+  "publicChecks": [
+    {
+      "test": "delivery-health",
+      "status": 200,
+      "wallTimeMs": 188.2
+    },
+    {
+      "test": "delivery-auth",
+      "status": 401,
+      "wallTimeMs": 74.4
+    },
+    {
+      "test": "no-key",
+      "status": 401,
+      "wallTimeMs": 79.4
+    },
+    {
+      "test": "private-route-hidden",
+      "status": 404,
+      "wallTimeMs": 147.7
+    },
+    {
+      "test": "private-route-hidden",
+      "status": 404,
+      "wallTimeMs": 148.2
+    },
+    {
+      "test": "private-route-hidden",
+      "status": 404,
+      "wallTimeMs": 73.5
+    },
+    {
+      "test": "cors",
+      "status": 200,
+      "wallTimeMs": 71.9
+    },
+    {
+      "test": "unknown-retailer",
+      "status": 400,
+      "wallTimeMs": 78.9
+    },
+    {
+      "test": "invalid-quantity",
+      "status": 400,
+      "wallTimeMs": 137.2
+    },
+    {
+      "test": "inventory-autozone",
+      "status": 200,
+      "wallTimeMs": 1687.4,
+      "dataComplete": true,
+      "count": 52,
+      "lookupTimeMs": 1408.7,
+      "coverage": {
+        "retailer": "autozone",
+        "scope": "AutoZone official Charlotte city directory; excludes suburbs listed under other cities",
+        "storesExpected": 18,
+        "storesChecked": 18,
+        "checkedStoreIds": [
+          "121",
+          "481",
+          "2407",
+          "235",
+          "263",
+          "5675",
+          "2422",
+          "5875",
+          "406",
+          "4889",
+          "222",
+          "3901",
+          "4891",
+          "1090",
+          "6707",
+          "1289",
+          "4620",
+          "5057"
+        ],
+        "uncheckedStoreIds": [],
+        "catalogParts": 5,
+        "inventoryCellsExpected": 90,
+        "inventoryCellsObserved": 90,
+        "directoryVerifiedAt": "2026-12-05T11:15:38.827381+00:00"
+      }
+    },
+    {
+      "test": "inventory-oreilly-one",
+      "status": 200,
+      "wallTimeMs": 6158.8,
+      "dataComplete": true,
+      "count": 30,
+      "lookupTimeMs": 5833.378099999998,
+      "coverage": {
+        "retailer": "oreilly",
+        "scope": "Charlotte city directory stores only",
+        "storesExpected": 9,
+        "storeIds": [
+          "1801",
+          "1803",
+          "2004",
+          "2109",
+          "2115",
+          "4683",
+          "5019",
+          "5331",
+          "6405"
+        ],
+        "catalogStoresChecked": [
+          "1801",
+          "1803",
+          "2004",
+          "2109",
+          "2115",
+          "4683",
+          "5019",
+          "5331",
+          "6405"
+        ],
+        "catalogComplete": true,
+        "availabilityComplete": true,
+        "detailsComplete": true,
+        "inventoryCellsExpected": 72,
+        "availabilityCellsObserved": 72,
+        "quantityCellsReported": 0,
+        "dataComplete": true,
+        "errors": []
+      }
+    },
+    {
+      "test": "inventory-oreilly-five",
+      "status": 200,
+      "wallTimeMs": 43665.8,
+      "dataComplete": true,
+      "count": 95,
+      "lookupTimeMs": 43465.0343,
+      "coverage": {
+        "retailer": "oreilly",
+        "scope": "Charlotte city directory stores only",
+        "storesExpected": 9,
+        "storeIds": [
+          "1801",
+          "1803",
+          "2004",
+          "2109",
+          "2115",
+          "4683",
+          "5019",
+          "5331",
+          "6405"
+        ],
+        "catalogStoresChecked": [
+          "1801",
+          "1803",
+          "2004",
+          "2109",
+          "2115",
+          "4683",
+          "5019",
+          "5331",
+          "6405"
+        ],
+        "catalogComplete": true,
+        "availabilityComplete": true,
+        "detailsComplete": true,
+        "inventoryCellsExpected": 171,
+        "availabilityCellsObserved": 171,
+        "quantityCellsReported": 0,
+        "dataComplete": true,
+        "errors": []
+      }
+    }
+  ],
+  "earlierReleaseFailures": [
+    {
+      "kind": "contract_mismatch",
+      "description": "Retailer currency object initially returned; normalized to USD and regression-tested before final passing checks."
+    },
+    {
+      "kind": "upstream_incomplete",
+      "responseStatus": 503,
+      "sourceCode": "OREILLY_PAGE_STATE_MISSING",
+      "details": "One earlier single-unit lookup missed a valid catalog response at one store. It returned incomplete coverage, not false success. No confirmed access denial in this failure."
+    }
+  ],
+  "server": {
+    "ordinaryChrome": true,
+    "retainedProfile": true,
+    "independentWorker": true,
+    "supervisorTask": "AirstrikeOreillyService",
+    "watchdogTask": "AirstrikeOreillyWatchdog",
+    "privateTlsOnly": true,
+    "sourceNetworkRestriction": "delivery gateway security group and private IP",
+    "persistentRecoveryBudget": {
+      "attemptsPerRollingHour": 3,
+      "initialPreparationIncluded": true
+    },
+    "retailerIdleNavigation": false
+  },
+  "restartValidation": {
+    "supervisorRestartedNode": true,
+    "sameProfilePreparedAutomatically": true,
+    "legacyChromeConsoleLifecycleIssueFixed": true,
+    "detachedChromeSurvivedForcedNodeExitInIsolatedWindowsControl": true,
+    "controlRetailerTraffic": false,
+    "productionDetachedProcessRestartRetest": false,
+    "note": "Old attached Chrome restarted during cutover. An isolated no-retailer Windows control validated the final detached launch; no fourth production restart was forced into the recovery budget."
+  },
+  "monitoring": {
+    "readinessMetricPublished": true,
+    "readinessAlarm": "OK",
+    "watchdogAlarm": "OK",
+    "notificationDestinations": false
+  },
+  "tests": {
+    "nodeLocal": 264,
+    "nodeWindows": 264,
+    "gatewayLocal": 9,
+    "gatewayLinux": 9,
+    "publicResponseSchemaValidation": true
+  },
+  "limitations": [
+    "No long-duration uptime SLA or standby host.",
+    "Multi-unit inventory does not meet the ten-second target.",
+    "OReilly exact stock remains unknown; requested quantities are retailer sale units.",
+    "Installed equipment restrictions remain conditional.",
+    "Upstream blocking rule and real-denial automatic recovery are unproven.",
+    "Historical failures are retained; final passing smoke checks do not establish a failure rate."
+  ],
+  "documentation": {
+    "url": "https://docs.tryairstrike.com/#tag/parts",
+    "repository": "tothemoon2k/airstrike",
+    "commit": "fd1358b",
+    "vercelDeploymentSucceeded": true,
+    "liveContractMatchesCommittedBytes": true
+  },
+  "temporaryValidationKeyRevoked": true
+}

@@ -71,6 +71,11 @@ def create_app(env=None, client=None, now=time.monotonic):
     token = env.get("PARTS_UPSTREAM_TOKEN", "")
     if not upstream.startswith("https://") or len(token) < 32:
         raise ValueError("An HTTPS worker URL and private worker token are required")
+    oreilly_upstream = env.get("OREILLY_UPSTREAM_URL", "").rstrip("/")
+    oreilly_token = env.get("OREILLY_UPSTREAM_TOKEN", "")
+    if bool(oreilly_upstream) != bool(oreilly_token) or (oreilly_upstream and
+            (not oreilly_upstream.startswith("https://") or len(oreilly_token) < 32)):
+        raise ValueError("O'Reilly requires an HTTPS worker URL and private token")
     customers = Customers(env.get("PARTS_CUSTOMERS", "/etc/delivery-api/customers.toml"))
     limiter = RateLimit(now=now)
     active = 0
@@ -129,6 +134,16 @@ def create_app(env=None, client=None, now=time.monotonic):
             return error(400, "INVALID_JSON", "Send a JSON object.")
         if not isinstance(parsed, dict):
             return error(400, "INVALID_INPUT", "Send a JSON object.")
+        retailer = parsed.get("retailer", "autozone")
+        if retailer not in ("autozone", "oreilly"):
+            return error(400, "INVALID_INPUT", "Supported retailers: autozone, oreilly.")
+        if retailer == "oreilly" and not oreilly_upstream:
+            return error(503, "RETAILER_UNAVAILABLE", "O'Reilly inventory is temporarily unavailable.")
+        target, worker_token = (oreilly_upstream, oreilly_token) if retailer == "oreilly" else (upstream, token)
+        # Preserve the deployed AutoZone input contract on its unchanged worker.
+        if retailer == "autozone" and "retailer" in parsed:
+            parsed = {k: v for k, v in parsed.items() if k != "retailer"}
+            body = json.dumps(parsed).encode()
         retry = limiter.check(hashlib.sha256(key.encode()).hexdigest())
         if retry:
             return error(429, "RATE_LIMITED", "Too many requests for this API key.", retry)
@@ -137,10 +152,11 @@ def create_app(env=None, client=None, now=time.monotonic):
         active += 1
         started = time.monotonic()
         try:
-            async with asyncio.timeout(15):
-                response = await client.post(upstream + "/v1/parts/search", content=bytes(body),
-                                             headers={"Authorization": "Bearer " + token,
-                                                      "Content-Type": "application/json"})
+            async with asyncio.timeout(95 if retailer == "oreilly" else 15):
+                response = await client.post(target + "/v1/parts/search", content=bytes(body),
+                                             headers={"Authorization": "Bearer " + worker_token,
+                                                      "Content-Type": "application/json"},
+                                             timeout=httpx.Timeout(90 if retailer == "oreilly" else 12, connect=2, write=3, pool=1))
             if response.status_code not in {200, 400, 413, 422, 429, 503, 504}:
                 return error(503, "LOOKUP_UNAVAILABLE", "The parts service is temporarily unavailable.")
             try:

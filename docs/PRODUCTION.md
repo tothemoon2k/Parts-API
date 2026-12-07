@@ -34,3 +34,11 @@ To remove the public Parts route, restore `/etc/caddy/Caddyfile.before-parts`, v
 `validation/production.json` records sanitized public checks. Initial live public VIN battery and plate starter searches checked all 18 stores in 2.09 and 2.23 seconds; a repeat battery search took 1.58 seconds. Authentication, CORS, input rejection and private-route isolation also passed. These are three warm requests, not a load test or uptime SLA.
 
 This release has one inventory host/pool and one API gateway host. Cold preparation/recovery can take minutes. Follow 429 Retry-After and use bounded retry/backoff on 503/504. Existing readiness alarms cover the inventory service; public-route synthetic monitoring, alert delivery and a standby inventory pool remain future work. See CONTINUOUS_SERVICE.md for operational monitoring and intentional stop/resume.
+
+## O’Reilly production routing
+
+The gateway now selects an independent worker from the request’s `retailer` field. Omit it or use `autozone` for the original worker. `oreilly` routes to `https://172.31.3.35:8444`, configured through `OREILLY_UPSTREAM_URL` and its distinct `OREILLY_UPSTREAM_TOKEN` in the private gateway environment. The existing trusted worker certificate is shared, not customer credentials. Explicit AutoZone selection is stripped before forwarding to the unchanged AutoZone worker. Unknown retailers return 400; an unconfigured O’Reilly worker returns 503, never another retailer’s inventory.
+
+Port 8444 is restricted by the Windows firewall to 172.31.93.14 and by the EC2 security group to the delivery gateway’s security group. Chrome/debugging and administrative health remain loopback-only. Customer TLS only exposes `POST /v1/parts/search`. Existing Caddy routing and all delivery code remain unchanged. O’Reilly has a 90-second upstream read timeout and 95-second overall bound; AutoZone keeps its existing bounds.
+
+[O’Reilly operations](OREILLY.md) documents retained sessions, watchdog, bounded persistent recovery, quantity semantics and rollback. Removing just the O’Reilly environment settings disables that retailer without changing AutoZone. Private deployment records are under `.context/oreilly-production/`. Contract snapshots are published to the separate Airstrike docs repository; Parts implementation stays in this repository.

@@ -1,0 +1,4472 @@
+{
+  "updatedAt": "2026-12-07T09:37:01.606Z",
+  "upstreamBlockingResolved": false,
+  "exactRetailerRuleKnown": false,
+  "productionDeployed": false,
+  "retailerContacted": false,
+  "userDeclinedRetailerAssistance": true,
+  "retentionEvidence": "validation/oreilly-retention-20261207.json",
+  "httpBefore": [
+    {
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 99,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 14135.2039,
+      "under10Seconds": false
+    },
+    {
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 99,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 13386.714899999992,
+      "under10Seconds": false
+    },
+    {
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 99,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 13362.052599999995,
+      "under10Seconds": false
+    }
+  ],
+  "httpAfter": {
+    "component": "alternator",
+    "requestedQuantity": 1,
+    "sourceRequests": 35,
+    "stores": 9,
+    "parts": 8,
+    "verifiedCells": 72,
+    "availableRows": 30,
+    "sourceMismatches": 0,
+    "httpMs": 12454.4331,
+    "under10Seconds": false
+  },
+  "neighborComparison": [
+    {
+      "trial": 1,
+      "parts": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "mismatches": 0,
+      "availabilityRequestsBefore": 72,
+      "availabilityRequestsAfter": 8
+    },
+    {
+      "trial": 2,
+      "parts": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "mismatches": 0,
+      "availabilityRequestsBefore": 72,
+      "availabilityRequestsAfter": 8
+    },
+    {
+      "trial": 3,
+      "parts": 8,
+      "stores": 9,
+      "verifiedCells": 72,
+      "mismatches": 0,
+      "availabilityRequestsBefore": 72,
+      "availabilityRequestsAfter": 8
+    }
+  ],
+  "matchedNativeAndAdapter": {
+    "at": "2026-12-07T05:23:58.021Z",
+    "error": null,
+    "sameBody": true,
+    "native": {
+      "status": 200,
+      "type": "xhr",
+      "method": "POST",
+      "headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "x-requested-with": null,
+        "origin": "https://www.oreillyauto.com",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-dest": "empty"
+      },
+      "csrfPresent": true
+    },
+    "adapter": {
+      "status": 200,
+      "type": "fetch",
+      "method": "POST",
+      "headers": {
+        "accept": "*/*",
+        "content-type": "application/json",
+        "x-requested-with": null,
+        "origin": "https://www.oreillyauto.com",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-dest": "empty"
+      },
+      "csrfPresent": true
+    }
+  },
+  "nativeLoadVolume": [
+    {
+      "batch": "passive-fresh-403",
+      "trial": 1,
+      "at": "2026-12-06T15:28:55.946Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 26,
+        "script": 15,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "passive-fresh-403",
+      "trial": 2,
+      "at": "2026-12-06T15:29:17.316Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 26,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "passive-fresh-403",
+      "trial": 3,
+      "at": "2026-12-06T15:29:38.695Z",
+      "failed": true,
+      "networkResponses": 79,
+      "cached": 48,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 24,
+        "font": 2,
+        "other": 16,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 76
+    },
+    {
+      "batch": "paced-fresh-403",
+      "trial": 1,
+      "at": "2026-12-06T15:32:35.757Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 26,
+        "font": 2,
+        "other": 22,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "paced-fresh-403",
+      "trial": 2,
+      "at": "2026-12-06T15:33:10.903Z",
+      "failed": false,
+      "networkResponses": 88,
+      "cached": 48,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 27,
+        "font": 2,
+        "other": 22,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 86
+    },
+    {
+      "batch": "paced-fresh-403",
+      "trial": 3,
+      "at": "2026-12-06T15:33:46.052Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 26,
+        "script": 15,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "paced-fresh-repeat",
+      "trial": 1,
+      "at": "2026-12-06T15:34:21.217Z",
+      "failed": false,
+      "networkResponses": 89,
+      "cached": 46,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 28,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 87
+    },
+    {
+      "batch": "paced-fresh-repeat",
+      "trial": 2,
+      "at": "2026-12-06T15:34:56.369Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 26,
+        "script": 15,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "paced-fresh-repeat",
+      "trial": 3,
+      "at": "2026-12-06T15:35:31.527Z",
+      "failed": false,
+      "networkResponses": 89,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 28,
+        "font": 2,
+        "other": 22,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 86
+    },
+    {
+      "batch": "fast-reversal-403",
+      "trial": 1,
+      "at": "2026-12-06T15:36:14.923Z",
+      "failed": true,
+      "networkResponses": 80,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 25,
+        "script": 15,
+        "other": 16,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 77
+    },
+    {
+      "batch": "retained",
+      "trial": 1,
+      "at": "2026-12-07T05:04:14.155Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 2,
+      "at": "2026-12-07T05:05:14.164Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 3,
+      "at": "2026-12-07T05:06:14.176Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 4,
+      "at": "2026-12-07T05:07:14.186Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 5,
+      "at": "2026-12-07T05:08:14.212Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 6,
+      "at": "2026-12-07T05:09:14.230Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    }
+  ],
+  "rollingStartupObservations": {
+    "limits": "Only captured responses; background traffic outside capture windows is missing. Counts are observations, not known retailer thresholds.",
+    "rows": [
+      {
+        "batch": "passive-fresh-403",
+        "trial": 1,
+        "status": 200,
+        "at": "2026-12-06T15:29:00.032Z",
+        "observedNetworkResponsesLast10s": 75,
+        "observedNetworkResponsesLast60s": 75,
+        "observedNetworkResponsesLast300s": 75
+      },
+      {
+        "batch": "passive-fresh-403",
+        "trial": 2,
+        "status": 200,
+        "at": "2026-12-06T15:29:21.445Z",
+        "observedNetworkResponsesLast10s": 75,
+        "observedNetworkResponsesLast60s": 162,
+        "observedNetworkResponsesLast300s": 162
+      },
+      {
+        "batch": "passive-fresh-403",
+        "trial": 3,
+        "status": 403,
+        "at": "2026-12-06T15:29:42.867Z",
+        "observedNetworkResponsesLast10s": 74,
+        "observedNetworkResponsesLast60s": 248,
+        "observedNetworkResponsesLast300s": 248
+      },
+      {
+        "batch": "paced-fresh-403",
+        "trial": 1,
+        "status": 200,
+        "at": "2026-12-06T15:32:39.888Z",
+        "observedNetworkResponsesLast10s": 75,
+        "observedNetworkResponsesLast60s": 75,
+        "observedNetworkResponsesLast300s": 328
+      },
+      {
+        "batch": "paced-fresh-403",
+        "trial": 2,
+        "status": 200,
+        "at": "2026-12-06T15:33:15.378Z",
+        "observedNetworkResponsesLast10s": 76,
+        "observedNetworkResponsesLast60s": 163,
+        "observedNetworkResponsesLast300s": 416
+      },
+      {
+        "batch": "paced-fresh-403",
+        "trial": 3,
+        "status": 200,
+        "at": "2026-12-06T15:33:50.247Z",
+        "observedNetworkResponsesLast10s": 75,
+        "observedNetworkResponsesLast60s": 163,
+        "observedNetworkResponsesLast300s": 503
+      },
+      {
+        "batch": "paced-fresh-repeat",
+        "trial": 1,
+        "status": 200,
+        "at": "2026-12-06T15:34:25.210Z",
+        "observedNetworkResponsesLast10s": 76,
+        "observedNetworkResponsesLast60s": 163,
+        "observedNetworkResponsesLast300s": 417
+      },
+      {
+        "batch": "paced-fresh-repeat",
+        "trial": 2,
+        "status": 200,
+        "at": "2026-12-06T15:35:00.315Z",
+        "observedNetworkResponsesLast10s": 75,
+        "observedNetworkResponsesLast60s": 164,
+        "observedNetworkResponsesLast300s": 426
+      },
+      {
+        "batch": "paced-fresh-repeat",
+        "trial": 3,
+        "status": 200,
+        "at": "2026-12-06T15:35:35.820Z",
+        "observedNetworkResponsesLast10s": 77,
+        "observedNetworkResponsesLast60s": 164,
+        "observedNetworkResponsesLast300s": 515
+      },
+      {
+        "batch": "fast-reversal-403",
+        "trial": 1,
+        "status": 403,
+        "at": "2026-12-06T15:36:19.240Z",
+        "observedNetworkResponsesLast10s": 72,
+        "observedNetworkResponsesLast60s": 161,
+        "observedNetworkResponsesLast300s": 599
+      }
+    ]
+  },
+  "cacheControls": {
+    "fourReloads": {
+      "startedAt": "2026-12-07T06:36:18.022Z",
+      "finishedAt": "2026-12-07T06:42:38.077Z",
+      "quietMs": 320000,
+      "cacheRestored": true,
+      "networkResponses": 241,
+      "maxObservedResponsesIn60s": 241,
+      "trials": [
+        {
+          "trial": 1,
+          "at": "2026-12-07T06:41:38.025Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 60,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 363
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 1011
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "at": "2026-12-07T06:41:53.030Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 59,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 368
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 876
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "at": "2026-12-07T06:42:08.041Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 61,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 373
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 965
+            }
+          ]
+        },
+        {
+          "trial": 4,
+          "at": "2026-12-07T06:42:23.056Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 61,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 352
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 870
+            }
+          ]
+        }
+      ]
+    },
+    "fiveReloads": {
+      "startedAt": "2026-12-07T06:49:58.363Z",
+      "finishedAt": "2026-12-07T06:56:08.477Z",
+      "quietMs": 320000,
+      "cacheRestored": true,
+      "networkResponses": 301,
+      "maxObservedResponsesIn60s": 301,
+      "trials": [
+        {
+          "trial": 1,
+          "at": "2026-12-07T06:55:18.366Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 61,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 409
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 1014
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "at": "2026-12-07T06:55:28.380Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 59,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 382
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 836
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "at": "2026-12-07T06:55:38.390Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 59,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 364
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 803
+            }
+          ]
+        },
+        {
+          "trial": 4,
+          "at": "2026-12-07T06:55:48.405Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 61,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 412
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 902
+            }
+          ]
+        },
+        {
+          "trial": 5,
+          "at": "2026-12-07T06:55:58.438Z",
+          "error": null,
+          "denied": false,
+          "networkResponses": 61,
+          "native": [
+            {
+              "path": "/",
+              "status": 200,
+              "ms": 371
+            },
+            {
+              "path": "/header/search",
+              "status": 200,
+              "ms": 877
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "implementation": {
+    "singleUnitMode": "neighbor-stores",
+    "enabledByDefault": false,
+    "requestsBefore": 99,
+    "requestsAfter": 35,
+    "missingNeighborFallback": true,
+    "allStoreCatalogsAndUnionPreserved": true,
+    "pricesValidatedPerStore": true,
+    "multiUnitMethodUnchanged": true,
+    "singleDefaultContextGuard": true,
+    "stagingDefaultSingleContext": true
+  },
+  "tests": {
+    "localPassed": 259,
+    "windowsOreillyPassed": 97
+  },
+  "limits": [
+    "Single-unit request reduction is validated; it does not prove upstream403s are eliminated.",
+    "Observed response-window counts are incomplete historical measurements, not documented retailer limits.",
+    "Cache-disabled controls vary cache behavior and request volume; conclusions must respect that confound.",
+    "No exact on-hand counts. One-unit samples meet ten seconds; the general quantity-aware SLA and sustained access remain unproven."
+  ],
+  "freshVsRetained": {
+    "fresh": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T07:03:03.859Z",
+        "hardDenied": false,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "networkResponses": 87,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 267
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "edgeAddress": "184.27.8.174",
+            "server": "AkamaiGHost",
+            "ms": 674
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "edgeAddress": "184.27.8.174",
+            "server": "AkamaiGHost",
+            "ms": 1172
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 3797
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 4176
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 4496
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T07:03:25.133Z",
+        "hardDenied": true,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "networkResponses": 67,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 390
+          },
+          {
+            "path": "/header/search",
+            "status": 403,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 833
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 403,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 1244
+          }
+        ]
+      }
+    ],
+    "retained": {
+      "at": "2026-12-07T07:04:45.621Z",
+      "ready": true,
+      "native": [
+        {
+          "path": "/",
+          "status": 200,
+          "edgeAddress": "96.16.192.231",
+          "server": "apache",
+          "ms": 428
+        },
+        {
+          "path": "/header/search",
+          "status": 200,
+          "edgeAddress": "96.16.192.231",
+          "server": "apache",
+          "ms": 975
+        }
+      ]
+    },
+    "conclusion": "The fresh context was denied while the retained profile continued to work on the same host and same CDN address. A session-dependent policy is supported; the exact private trigger is not identified."
+  },
+  "retainedServiceSoak": {
+    "startedAt": "2026-12-07T07:05:52.655Z",
+    "finishedAt": "2026-12-07T07:11:53.816Z",
+    "stopped": null,
+    "error": null,
+    "runs": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T07:05:55.141Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 11584.6431,
+        "sourceRequests": 35,
+        "sourceStatuses": {
+          "200": 35
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T07:06:46.763Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 16374.657400000004,
+        "sourceRequests": 72,
+        "sourceStatuses": {
+          "200": 72
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-07T07:07:43.232Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 10394.443700000003,
+        "sourceRequests": 36,
+        "sourceStatuses": {
+          "200": 36
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 4,
+        "at": "2026-12-07T07:09:53.678Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 14859.847100000014,
+        "sourceRequests": 72,
+        "sourceStatuses": {
+          "200": 72
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 5,
+        "at": "2026-12-07T07:10:48.618Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 10961.100199999986,
+        "sourceRequests": 36,
+        "sourceStatuses": {
+          "200": 36
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 6,
+        "at": "2026-12-07T07:11:39.617Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 14111.307499999995,
+        "sourceRequests": 72,
+        "sourceStatuses": {
+          "200": 72
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      }
+    ],
+    "finalReadiness": {
+      "retailer": "oreilly",
+      "ready": true,
+      "sessions": 1,
+      "totalStores": 9,
+      "blocked": false,
+      "startupBlocked": false,
+      "nativeAccessFailure": null,
+      "cleanupRequiredSessions": 0
+    },
+    "audits": [
+      {
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 35,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 11584.6431,
+        "under10Seconds": false
+      },
+      {
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 72,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 16374.657400000004,
+        "under10Seconds": false
+      },
+      {
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 36,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 10394.443700000003,
+        "under10Seconds": false
+      },
+      {
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 72,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 14859.847100000014,
+        "under10Seconds": false
+      },
+      {
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 36,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 10961.100199999986,
+        "under10Seconds": false
+      },
+      {
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 72,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 14111.307499999995,
+        "under10Seconds": false
+      }
+    ]
+  },
+  "regularProfileControl": {
+    "startedAt": "2026-12-07T07:12:24.459Z",
+    "finishedAt": "2026-12-07T07:18:27.900Z",
+    "browsersClosed": true,
+    "error": null,
+    "trials": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T07:17:45.053Z",
+        "defaultContext": true,
+        "hardDenied": false,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 273
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 706
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 1136
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 3612
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4145
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4538
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T07:18:06.723Z",
+        "defaultContext": true,
+        "hardDenied": false,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 292
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 768
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 1221
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 3672
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4159
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4516
+          }
+        ]
+      }
+    ]
+  },
+  "guardedHttp": {
+    "component": "alternator",
+    "requestedQuantity": 1,
+    "sourceRequests": 35,
+    "stores": 9,
+    "parts": 8,
+    "verifiedCells": 72,
+    "availableRows": 30,
+    "sourceMismatches": 0,
+    "httpMs": 11075.3115,
+    "under10Seconds": false
+  },
+  "separateProcessIncognitoControl": {
+    "startedAt": "2026-12-07T07:20:04.717Z",
+    "finishedAt": "2026-12-07T07:26:08.597Z",
+    "browsersClosed": true,
+    "error": null,
+    "trials": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T07:25:25.465Z",
+        "defaultContext": false,
+        "hardDenied": false,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 286
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "edgeAddress": "184.27.8.174",
+            "server": "AkamaiGHost",
+            "ms": 724
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "edgeAddress": "184.27.8.174",
+            "server": "AkamaiGHost",
+            "ms": 1401
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 3873
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 4389
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 4822
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T07:25:47.383Z",
+        "defaultContext": false,
+        "hardDenied": false,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 313
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 742
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 1270
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 3791
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4272
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4809
+          }
+        ]
+      }
+    ]
+  },
+  "freshSharedProcessControl": {
+    "startedAt": "2026-12-07T07:26:53.921Z",
+    "finishedAt": "2026-12-07T07:32:35.833Z",
+    "browserClosed": true,
+    "error": null,
+    "trials": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T07:32:14.633Z",
+        "hardDenied": true,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "184.27.8.174",
+            "server": "apache",
+            "ms": 285
+          },
+          {
+            "path": "/header/search",
+            "status": 403,
+            "edgeAddress": "184.27.8.174",
+            "server": "AkamaiGHost",
+            "ms": 712
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 403,
+            "edgeAddress": "184.27.8.174",
+            "server": "AkamaiGHost",
+            "ms": 1293
+          }
+        ],
+        "nativeConnections": [
+          {
+            "path": "/",
+            "status": 200,
+            "type": "Document",
+            "connectionId": 254,
+            "connectionReused": false,
+            "protocol": "h2",
+            "remoteIPAddress": "184.27.8.174"
+          },
+          {
+            "path": "/header/search",
+            "status": 403,
+            "type": "XHR",
+            "connectionId": 254,
+            "connectionReused": true,
+            "protocol": "h2",
+            "remoteIPAddress": "184.27.8.174"
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 403,
+            "type": "XHR",
+            "connectionId": 254,
+            "connectionReused": true,
+            "protocol": "h2",
+            "remoteIPAddress": "184.27.8.174"
+          }
+        ]
+      }
+    ]
+  },
+  "profileSettingsComparison": [
+    {
+      "profile": "chrome-profile",
+      "blockThirdPartyCookies": null,
+      "cookieControlsMode": null,
+      "defaultContentSettings": {
+        "has_migrated_local_network_access": true
+      },
+      "networkPredictionOptions": null,
+      "enabledExperiments": [],
+      "javascriptExceptionsCount": 0,
+      "extensionCount": 0,
+      "webRTCPolicies": {},
+      "hardwareAcceleration": null
+    },
+    {
+      "profile": "regular-control-20261207-1",
+      "blockThirdPartyCookies": null,
+      "cookieControlsMode": null,
+      "defaultContentSettings": {
+        "has_migrated_local_network_access": true
+      },
+      "networkPredictionOptions": null,
+      "enabledExperiments": [],
+      "javascriptExceptionsCount": 0,
+      "extensionCount": 0,
+      "webRTCPolicies": {},
+      "hardwareAcceleration": null
+    },
+    {
+      "profile": "regular-control-20261207-2",
+      "blockThirdPartyCookies": null,
+      "cookieControlsMode": null,
+      "defaultContentSettings": {
+        "has_migrated_local_network_access": true
+      },
+      "networkPredictionOptions": null,
+      "enabledExperiments": [],
+      "javascriptExceptionsCount": 0,
+      "extensionCount": 0,
+      "webRTCPolicies": {},
+      "hardwareAcceleration": null
+    },
+    {
+      "profile": "incognito-separate-control-20261207-1",
+      "blockThirdPartyCookies": null,
+      "cookieControlsMode": null,
+      "defaultContentSettings": {
+        "has_migrated_local_network_access": true
+      },
+      "networkPredictionOptions": null,
+      "enabledExperiments": [],
+      "javascriptExceptionsCount": 0,
+      "extensionCount": 0,
+      "webRTCPolicies": {},
+      "hardwareAcceleration": null
+    },
+    {
+      "profile": "incognito-separate-control-20261207-2",
+      "blockThirdPartyCookies": null,
+      "cookieControlsMode": null,
+      "defaultContentSettings": {
+        "has_migrated_local_network_access": true
+      },
+      "networkPredictionOptions": null,
+      "enabledExperiments": [],
+      "javascriptExceptionsCount": 0,
+      "extensionCount": 0,
+      "webRTCPolicies": {},
+      "hardwareAcceleration": null
+    }
+  ],
+  "guardedAfterColdDenial": {
+    "component": "alternator",
+    "requestedQuantity": 1,
+    "sourceRequests": 35,
+    "stores": 9,
+    "parts": 8,
+    "verifiedCells": 72,
+    "availableRows": 30,
+    "sourceMismatches": 0,
+    "httpMs": 10590.981899999999,
+    "under10Seconds": false
+  },
+  "nativeRequestMetadata": {
+    "requestsCompared": 6,
+    "selectedHeadersEqual": true,
+    "cookieNamesEqual": true,
+    "allCsrfPresent": true,
+    "allCookieHeadersCaptured": true,
+    "duplicatedSecurityCookieValues": 0
+  },
+  "causalAssessment": {
+    "rootRuleConfirmed": false,
+    "observed": "New sessions can receive native edge403s while the retained profile continues to serve complete inventory.",
+    "notEstablished": [
+      "Incognito mode alone",
+      "Multiple retailer contexts sharing a process",
+      "An aged Chrome process",
+      "A universal request-count threshold",
+      "A fixed IP-wide ban",
+      "Missing inspected headers or copied verification cookies"
+    ],
+    "caveats": [
+      "Quiet intervals do not prove that the retailer reset its private reputation or rate counters.",
+      "The fresh shared-process control attached an additional passive CDP Network observer; it failed before a second retailer context was created.",
+      "Successful retained-profile controls do not establish a production failure rate."
+    ]
+  },
+  "longQuietControl": {
+    "startedAt": "2026-12-07T07:37:06.4103422Z",
+    "finishedAt": "2026-12-07T08:08:03.0853760Z",
+    "productionChanged": false,
+    "quietStartedAt": "2026-12-07T07:37:07.6796080Z",
+    "phase": "finished",
+    "hostRestored": true,
+    "quietSeconds": 1800,
+    "earliestColdTrialAt": "2026-12-07T08:07:07.6796080Z",
+    "coldError": null,
+    "coldFinishedAt": "2026-12-07T08:07:30.581Z",
+    "quietEndedAt": "2026-12-07T08:07:07.7511377Z",
+    "coldTrials": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T08:07:09.396Z",
+        "documentStatus": 200,
+        "saw403": false
+      }
+    ],
+    "warmAudit": {
+      "component": "alternator",
+      "requestedQuantity": 1,
+      "sourceRequests": 35,
+      "stores": 9,
+      "parts": 8,
+      "verifiedCells": 72,
+      "availableRows": 30,
+      "sourceMismatches": 0,
+      "httpMs": 13702.5377,
+      "under10Seconds": false
+    }
+  },
+  "longQuietNativeControl": {
+    "startedAt": "2026-12-07T08:07:08.802Z",
+    "finishedAt": "2026-12-07T08:07:30.581Z",
+    "browsersClosed": true,
+    "error": null,
+    "trials": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T08:07:09.396Z",
+        "hardDenied": false,
+        "pageExceptions": 0,
+        "failedRequests": 0,
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 282
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 730
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "edgeAddress": "96.16.192.231",
+            "server": "AkamaiGHost",
+            "ms": 1249
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 3398
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 3919
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "edgeAddress": "96.16.192.231",
+            "server": "apache",
+            "ms": 4465
+          }
+        ]
+      }
+    ]
+  },
+  "quietObserver": {
+    "startedAt": "2026-12-07T07:43:46.1537564Z",
+    "finishedAt": "2026-12-07T08:07:18.9873790Z",
+    "samples": 47,
+    "unexpectedBrowserObserved": false
+  },
+  "serialCriticalPath": [
+    {
+      "capture": "retained-soak-1-20261207",
+      "httpMs": 11584.6431,
+      "groups": {
+        "vehicle": {
+          "count": 1,
+          "sumMs": 293,
+          "maxMs": 293,
+          "firstStartMs": 0,
+          "lastFinishMs": 293
+        },
+        "garage": {
+          "count": 1,
+          "sumMs": 380,
+          "maxMs": 380,
+          "firstStartMs": 293,
+          "lastFinishMs": 674
+        },
+        "catalog": {
+          "count": 9,
+          "sumMs": 9390,
+          "maxMs": 1327,
+          "firstStartMs": 674,
+          "lastFinishMs": 11216
+        },
+        "storeSwitch": {
+          "count": 8,
+          "sumMs": 993,
+          "maxMs": 138,
+          "firstStartMs": 2035,
+          "lastFinishMs": 10204
+        },
+        "details": {
+          "count": 8,
+          "sumMs": 5643,
+          "maxMs": 774,
+          "firstStartMs": 2036,
+          "lastFinishMs": 4192
+        },
+        "availability": {
+          "count": 8,
+          "sumMs": 2159,
+          "maxMs": 318,
+          "firstStartMs": 11235,
+          "lastFinishMs": 11554
+        }
+      }
+    },
+    {
+      "capture": "retained-soak-2-20261207",
+      "httpMs": 16374.657400000004,
+      "groups": {
+        "vehicle": {
+          "count": 1,
+          "sumMs": 262,
+          "maxMs": 262,
+          "firstStartMs": 0,
+          "lastFinishMs": 262
+        },
+        "garage": {
+          "count": 1,
+          "sumMs": 350,
+          "maxMs": 350,
+          "firstStartMs": 262,
+          "lastFinishMs": 613
+        },
+        "storeSwitch": {
+          "count": 16,
+          "sumMs": 1971,
+          "maxMs": 201,
+          "firstStartMs": 613,
+          "lastFinishMs": 16235
+        },
+        "catalog": {
+          "count": 9,
+          "sumMs": 11740,
+          "maxMs": 1747,
+          "firstStartMs": 721,
+          "lastFinishMs": 13810
+        },
+        "details": {
+          "count": 19,
+          "sumMs": 15910,
+          "maxMs": 1072,
+          "firstStartMs": 2546,
+          "lastFinishMs": 10471
+        },
+        "availability": {
+          "count": 19,
+          "sumMs": 4544,
+          "maxMs": 300,
+          "firstStartMs": 13844,
+          "lastFinishMs": 14551
+        },
+        "/product/pricing-availability/v2": {
+          "count": 7,
+          "sumMs": 922,
+          "maxMs": 174,
+          "firstStartMs": 14688,
+          "lastFinishMs": 16360
+        }
+      }
+    },
+    {
+      "capture": "guarded-after-cold-denial-20261207",
+      "httpMs": 10590.981899999999,
+      "groups": {
+        "vehicle": {
+          "count": 1,
+          "sumMs": 306,
+          "maxMs": 306,
+          "firstStartMs": 0,
+          "lastFinishMs": 306
+        },
+        "garage": {
+          "count": 1,
+          "sumMs": 376,
+          "maxMs": 376,
+          "firstStartMs": 306,
+          "lastFinishMs": 682
+        },
+        "catalog": {
+          "count": 9,
+          "sumMs": 8402,
+          "maxMs": 1256,
+          "firstStartMs": 683,
+          "lastFinishMs": 10258
+        },
+        "storeSwitch": {
+          "count": 8,
+          "sumMs": 1008,
+          "maxMs": 175,
+          "firstStartMs": 1977,
+          "lastFinishMs": 9373
+        },
+        "details": {
+          "count": 8,
+          "sumMs": 5524,
+          "maxMs": 725,
+          "firstStartMs": 1977,
+          "lastFinishMs": 4071
+        },
+        "availability": {
+          "count": 8,
+          "sumMs": 1861,
+          "maxMs": 283,
+          "firstStartMs": 10276,
+          "lastFinishMs": 10560
+        }
+      }
+    }
+  ],
+  "parallelCatalog": {
+    "enabledByDefault": false,
+    "mode": "parallel",
+    "requiresNeighborSingleUnitMode": true,
+    "requiresOneSession": true,
+    "catalogConcurrency": 3,
+    "unitTestsPassed": 248,
+    "windowsOreillyTestsPassed": 86,
+    "singleRead": {
+      "at": "2026-12-07T08:08:37.918Z",
+      "readMs": 852.0000000000001,
+      "error": null,
+      "parts": 8,
+      "rows": null,
+      "locationCookiesUnchanged": true,
+      "cartUnchanged": true,
+      "readIsolationPassed": true,
+      "sourceStatuses": {
+        "200": 3
+      }
+    },
+    "nineStoreRead": {
+      "at": "2026-12-07T08:12:31.856Z",
+      "readMs": 2930.3326,
+      "error": null,
+      "parts": null,
+      "rows": [
+        {
+          "storeId": "1801",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "1803",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "2004",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "2109",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "2115",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "4683",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "5019",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "5331",
+          "parts": 8,
+          "matched": true
+        },
+        {
+          "storeId": "6405",
+          "parts": 8,
+          "matched": true
+        }
+      ],
+      "locationCookiesUnchanged": true,
+      "cartUnchanged": true,
+      "readIsolationPassed": true,
+      "sourceStatuses": {
+        "200": 11
+      }
+    },
+    "httpAudits": [
+      {
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 28,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5482.217500000001,
+        "under10Seconds": true
+      },
+      {
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 9474.5487,
+        "under10Seconds": true
+      },
+      {
+        "file": "parallel-catalog-quantity5-http-20261207.json",
+        "component": "alternator",
+        "requestedQuantity": 5,
+        "preparationMs": 3036.0607,
+        "httpMs": 16012.315099999998,
+        "lookupMs": 15990.923599999998,
+        "under10Seconds": false,
+        "candidates": 8,
+        "stores": 9,
+        "verifiedCells": 72,
+        "availableRows": 0,
+        "sourceMismatches": 0,
+        "cleanupVerified": true,
+        "serverErrors": 0,
+        "sourceRequests": 43
+      }
+    ],
+    "soak": {
+      "startedAt": "2026-12-07T08:25:24.741Z",
+      "finishedAt": "2026-12-07T08:30:48.906Z",
+      "error": null,
+      "stopped": null,
+      "preparationMs": 1902.5553000000002,
+      "catalogConcurrency": 3,
+      "detailConcurrency": 4,
+      "runs": [
+        {
+          "trial": 1,
+          "at": "2026-12-07T08:25:26.657Z",
+          "component": "alternator",
+          "status": 200,
+          "dataComplete": true,
+          "count": 30,
+          "coverage": {
+            "retailer": "oreilly",
+            "scope": "Charlotte city directory stores only",
+            "storesExpected": 9,
+            "storeIds": [
+              "1801",
+              "1803",
+              "2004",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogStoresChecked": [
+              "1801",
+              "1803",
+              "2109",
+              "2004",
+              "4683",
+              "2115",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogComplete": true,
+            "availabilityComplete": true,
+            "detailsComplete": true,
+            "inventoryCellsExpected": 72,
+            "availabilityCellsObserved": 72,
+            "quantityCellsReported": 0,
+            "dataComplete": true,
+            "errors": []
+          },
+          "wallMs": 5308.655699999999,
+          "sourceRequests": 28,
+          "sourceStatuses": {
+            "200": 28
+          },
+          "nativeDenials": [],
+          "ready": true,
+          "errors": []
+        },
+        {
+          "trial": 2,
+          "at": "2026-12-07T08:26:12.005Z",
+          "component": "spark plugs",
+          "status": 200,
+          "dataComplete": true,
+          "count": 107,
+          "coverage": {
+            "retailer": "oreilly",
+            "scope": "Charlotte city directory stores only",
+            "storesExpected": 9,
+            "storeIds": [
+              "1801",
+              "1803",
+              "2004",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogStoresChecked": [
+              "1801",
+              "2109",
+              "2004",
+              "1803",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogComplete": true,
+            "availabilityComplete": true,
+            "detailsComplete": true,
+            "inventoryCellsExpected": 171,
+            "availabilityCellsObserved": 171,
+            "quantityCellsReported": 0,
+            "dataComplete": true,
+            "errors": []
+          },
+          "wallMs": 8279.3839,
+          "sourceRequests": 63,
+          "sourceStatuses": {
+            "200": 63
+          },
+          "nativeDenials": [],
+          "ready": true,
+          "errors": []
+        },
+        {
+          "trial": 3,
+          "at": "2026-12-07T08:27:00.376Z",
+          "component": "alternator",
+          "status": 200,
+          "dataComplete": true,
+          "count": 30,
+          "coverage": {
+            "retailer": "oreilly",
+            "scope": "Charlotte city directory stores only",
+            "storesExpected": 9,
+            "storeIds": [
+              "1801",
+              "1803",
+              "2004",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogStoresChecked": [
+              "1801",
+              "2109",
+              "2004",
+              "1803",
+              "4683",
+              "2115",
+              "5019",
+              "6405",
+              "5331"
+            ],
+            "catalogComplete": true,
+            "availabilityComplete": true,
+            "detailsComplete": true,
+            "inventoryCellsExpected": 72,
+            "availabilityCellsObserved": 72,
+            "quantityCellsReported": 0,
+            "dataComplete": true,
+            "errors": []
+          },
+          "wallMs": 5701.529699999999,
+          "sourceRequests": 29,
+          "sourceStatuses": {
+            "200": 29
+          },
+          "nativeDenials": [],
+          "ready": true,
+          "errors": []
+        },
+        {
+          "trial": 4,
+          "at": "2026-12-07T08:29:06.143Z",
+          "component": "spark plugs",
+          "status": 200,
+          "dataComplete": true,
+          "count": 107,
+          "coverage": {
+            "retailer": "oreilly",
+            "scope": "Charlotte city directory stores only",
+            "storesExpected": 9,
+            "storeIds": [
+              "1801",
+              "1803",
+              "2004",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogStoresChecked": [
+              "1801",
+              "2109",
+              "2004",
+              "1803",
+              "2115",
+              "5019",
+              "4683",
+              "5331",
+              "6405"
+            ],
+            "catalogComplete": true,
+            "availabilityComplete": true,
+            "detailsComplete": true,
+            "inventoryCellsExpected": 171,
+            "availabilityCellsObserved": 171,
+            "quantityCellsReported": 0,
+            "dataComplete": true,
+            "errors": []
+          },
+          "wallMs": 8568.559000000008,
+          "sourceRequests": 63,
+          "sourceStatuses": {
+            "200": 63
+          },
+          "nativeDenials": [],
+          "ready": true,
+          "errors": []
+        },
+        {
+          "trial": 5,
+          "at": "2026-12-07T08:29:54.791Z",
+          "component": "alternator",
+          "status": 200,
+          "dataComplete": true,
+          "count": 30,
+          "coverage": {
+            "retailer": "oreilly",
+            "scope": "Charlotte city directory stores only",
+            "storesExpected": 9,
+            "storeIds": [
+              "1801",
+              "1803",
+              "2004",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogStoresChecked": [
+              "1801",
+              "2004",
+              "1803",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogComplete": true,
+            "availabilityComplete": true,
+            "detailsComplete": true,
+            "inventoryCellsExpected": 72,
+            "availabilityCellsObserved": 72,
+            "quantityCellsReported": 0,
+            "dataComplete": true,
+            "errors": []
+          },
+          "wallMs": 6111.0234000000055,
+          "sourceRequests": 29,
+          "sourceStatuses": {
+            "200": 29
+          },
+          "nativeDenials": [],
+          "ready": true,
+          "errors": []
+        },
+        {
+          "trial": 6,
+          "at": "2026-12-07T08:30:40.940Z",
+          "component": "spark plugs",
+          "status": 200,
+          "dataComplete": true,
+          "count": 107,
+          "coverage": {
+            "retailer": "oreilly",
+            "scope": "Charlotte city directory stores only",
+            "storesExpected": 9,
+            "storeIds": [
+              "1801",
+              "1803",
+              "2004",
+              "2109",
+              "2115",
+              "4683",
+              "5019",
+              "5331",
+              "6405"
+            ],
+            "catalogStoresChecked": [
+              "1801",
+              "2109",
+              "1803",
+              "2004",
+              "4683",
+              "5019",
+              "2115",
+              "5331",
+              "6405"
+            ],
+            "catalogComplete": true,
+            "availabilityComplete": true,
+            "detailsComplete": true,
+            "inventoryCellsExpected": 171,
+            "availabilityCellsObserved": 171,
+            "quantityCellsReported": 0,
+            "dataComplete": true,
+            "errors": []
+          },
+          "wallMs": 7877.785699999949,
+          "sourceRequests": 63,
+          "sourceStatuses": {
+            "200": 63
+          },
+          "nativeDenials": [],
+          "ready": true,
+          "errors": []
+        }
+      ],
+      "finalReadiness": {
+        "retailer": "oreilly",
+        "singleDefaultContext": true,
+        "sessionPolicySatisfied": true,
+        "ready": true,
+        "sessions": 1,
+        "totalStores": 9,
+        "blocked": false,
+        "startupBlocked": false,
+        "nativeAccessFailure": null,
+        "cleanupRequiredSessions": 0
+      },
+      "audits": [
+        {
+          "component": "alternator",
+          "requestedQuantity": 1,
+          "sourceRequests": 28,
+          "stores": 9,
+          "parts": 8,
+          "verifiedCells": 72,
+          "availableRows": 30,
+          "sourceMismatches": 0,
+          "httpMs": 5308.655699999999,
+          "under10Seconds": true
+        },
+        {
+          "component": "spark plugs",
+          "requestedQuantity": 1,
+          "sourceRequests": 63,
+          "stores": 9,
+          "parts": 19,
+          "verifiedCells": 171,
+          "availableRows": 107,
+          "sourceMismatches": 0,
+          "httpMs": 8279.3839,
+          "under10Seconds": true
+        },
+        {
+          "component": "alternator",
+          "requestedQuantity": 1,
+          "sourceRequests": 29,
+          "stores": 9,
+          "parts": 8,
+          "verifiedCells": 72,
+          "availableRows": 30,
+          "sourceMismatches": 0,
+          "httpMs": 5701.529699999999,
+          "under10Seconds": true
+        },
+        {
+          "component": "spark plugs",
+          "requestedQuantity": 1,
+          "sourceRequests": 63,
+          "stores": 9,
+          "parts": 19,
+          "verifiedCells": 171,
+          "availableRows": 107,
+          "sourceMismatches": 0,
+          "httpMs": 8568.559000000008,
+          "under10Seconds": true
+        },
+        {
+          "component": "alternator",
+          "requestedQuantity": 1,
+          "sourceRequests": 29,
+          "stores": 9,
+          "parts": 8,
+          "verifiedCells": 72,
+          "availableRows": 30,
+          "sourceMismatches": 0,
+          "httpMs": 6111.0234000000055,
+          "under10Seconds": true
+        },
+        {
+          "component": "spark plugs",
+          "requestedQuantity": 1,
+          "sourceRequests": 63,
+          "stores": 9,
+          "parts": 19,
+          "verifiedCells": 171,
+          "availableRows": 107,
+          "sourceMismatches": 0,
+          "httpMs": 7877.785699999949,
+          "under10Seconds": true
+        }
+      ]
+    }
+  },
+  "continuityPilot": {
+    "startedAt": "2026-12-07T08:41:55.840Z",
+    "finishedAt": "2026-12-07T09:08:23.633Z",
+    "phase": "finished",
+    "error": null,
+    "stopped": null,
+    "preparationMs": 2869.3071999999997,
+    "catalogConcurrency": 3,
+    "detailConcurrency": 4,
+    "protectedNativeEvents": [
+      {
+        "at": "2026-12-07T08:41:56.261Z",
+        "phase": "preparation",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "at": "2026-12-07T08:41:56.697Z",
+        "phase": "preparation",
+        "path": "/header/search",
+        "status": 200
+      }
+    ],
+    "runs": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T08:41:58.720Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2004",
+            "1803",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 5309.1143999999995,
+        "sourceRequests": 28,
+        "sourceStatuses": {
+          "200": 28
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T08:44:04.078Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2109",
+            "2004",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 8363.265699999989,
+        "sourceRequests": 63,
+        "sourceStatuses": {
+          "200": 63
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-07T08:46:12.532Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2109",
+            "2004",
+            "1803",
+            "4683",
+            "2115",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 5333.317899999995,
+        "sourceRequests": 29,
+        "sourceStatuses": {
+          "200": 29
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 4,
+        "at": "2026-12-07T08:48:17.906Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2109",
+            "1803",
+            "2004",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 8768.846500000043,
+        "sourceRequests": 63,
+        "sourceStatuses": {
+          "200": 63
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 5,
+        "at": "2026-12-07T08:50:26.753Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2109",
+            "1803",
+            "2004",
+            "4683",
+            "2115",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 5721.271599999978,
+        "sourceRequests": 29,
+        "sourceStatuses": {
+          "200": 29
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 6,
+        "at": "2026-12-07T08:52:32.514Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2004",
+            "1803",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 8082.795500000007,
+        "sourceRequests": 63,
+        "sourceStatuses": {
+          "200": 63
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 7,
+        "at": "2026-12-07T08:57:40.673Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2109",
+            "2004",
+            "1803",
+            "5019",
+            "4683",
+            "2115",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 5864.139100000029,
+        "sourceRequests": 29,
+        "sourceStatuses": {
+          "200": 29
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 8,
+        "at": "2026-12-07T08:59:46.591Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2004",
+            "2109",
+            "1803",
+            "4683",
+            "2115",
+            "5019",
+            "6405",
+            "5331"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 8500.421899999958,
+        "sourceRequests": 63,
+        "sourceStatuses": {
+          "200": 63
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 9,
+        "at": "2026-12-07T09:01:55.175Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2004",
+            "1803",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 5584.637600000016,
+        "sourceRequests": 29,
+        "sourceStatuses": {
+          "200": 29
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 10,
+        "at": "2026-12-07T09:04:00.802Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2109",
+            "2004",
+            "4683",
+            "5019",
+            "2115",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 8283.306800000137,
+        "sourceRequests": 63,
+        "sourceStatuses": {
+          "200": 63
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 11,
+        "at": "2026-12-07T09:06:09.169Z",
+        "component": "alternator",
+        "status": 200,
+        "dataComplete": true,
+        "count": 30,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "5019",
+            "4683",
+            "5331",
+            "6405"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 72,
+          "availabilityCellsObserved": 72,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 5489.097999999998,
+        "sourceRequests": 29,
+        "sourceStatuses": {
+          "200": 29
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      },
+      {
+        "trial": 12,
+        "at": "2026-12-07T09:08:14.697Z",
+        "component": "spark plugs",
+        "status": 200,
+        "dataComplete": true,
+        "count": 107,
+        "coverage": {
+          "retailer": "oreilly",
+          "scope": "Charlotte city directory stores only",
+          "storesExpected": 9,
+          "storeIds": [
+            "1801",
+            "1803",
+            "2004",
+            "2109",
+            "2115",
+            "4683",
+            "5019",
+            "5331",
+            "6405"
+          ],
+          "catalogStoresChecked": [
+            "1801",
+            "2004",
+            "1803",
+            "2109",
+            "4683",
+            "2115",
+            "5019",
+            "6405",
+            "5331"
+          ],
+          "catalogComplete": true,
+          "availabilityComplete": true,
+          "detailsComplete": true,
+          "inventoryCellsExpected": 171,
+          "availabilityCellsObserved": 171,
+          "quantityCellsReported": 0,
+          "dataComplete": true,
+          "errors": []
+        },
+        "wallMs": 7870.588800000027,
+        "sourceRequests": 63,
+        "sourceStatuses": {
+          "200": 63
+        },
+        "nativeDenials": [],
+        "ready": true,
+        "errors": []
+      }
+    ],
+    "finalReadiness": {
+      "retailer": "oreilly",
+      "singleDefaultContext": true,
+      "sessionPolicySatisfied": true,
+      "ready": true,
+      "sessions": 1,
+      "totalStores": 9,
+      "blocked": false,
+      "startupBlocked": false,
+      "nativeAccessFailure": null,
+      "cleanupRequiredSessions": 0
+    },
+    "failedReadiness": null,
+    "audits": [
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 29,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 28,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5309.1143999999995,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 64,
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 8363.265699999989,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 30,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 29,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5333.317899999995,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 64,
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 8768.846500000043,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 30,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 29,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5721.271599999978,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 64,
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 8082.795500000007,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 30,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 29,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5864.139100000029,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 64,
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 8500.421899999958,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 30,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 29,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5584.637600000016,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 64,
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 8283.306800000137,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 30,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 29,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5489.097999999998,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 64,
+        "component": "spark plugs",
+        "requestedQuantity": 1,
+        "sourceRequests": 63,
+        "stores": 9,
+        "parts": 19,
+        "verifiedCells": 171,
+        "availableRows": 107,
+        "sourceMismatches": 0,
+        "httpMs": 7870.588800000027,
+        "under10Seconds": true
+      }
+    ]
+  },
+  "startupSequence": {
+    "trials": 8,
+    "hardDenied": 2,
+    "rows": [
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "hardDenied": false,
+        "firstHeaderStatus": 429,
+        "nativeReloads": 1,
+        "verificationPostsAfterInitialHeader": 8,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 2,
+        "hardDenied": true,
+        "firstHeaderStatus": 403,
+        "nativeReloads": 0,
+        "verificationPostsAfterInitialHeader": 4,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "hardDenied": false,
+        "firstHeaderStatus": 429,
+        "nativeReloads": 1,
+        "verificationPostsAfterInitialHeader": 8,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "hardDenied": false,
+        "firstHeaderStatus": 429,
+        "nativeReloads": 1,
+        "verificationPostsAfterInitialHeader": 8,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "hardDenied": false,
+        "firstHeaderStatus": 429,
+        "nativeReloads": 1,
+        "verificationPostsAfterInitialHeader": 8,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "hardDenied": false,
+        "firstHeaderStatus": 429,
+        "nativeReloads": 1,
+        "verificationPostsAfterInitialHeader": 8,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "fresh-shared-cohort-20261207",
+        "trial": 1,
+        "hardDenied": true,
+        "firstHeaderStatus": 403,
+        "nativeReloads": 0,
+        "verificationPostsAfterInitialHeader": 4,
+        "retryAfterPresent": false
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "hardDenied": false,
+        "firstHeaderStatus": 429,
+        "nativeReloads": 1,
+        "verificationPostsAfterInitialHeader": 8,
+        "retryAfterPresent": false
+      }
+    ],
+    "conclusion": "Six passing sessions first received native429 then site-owned reload and native200. Two denied sessions received403 before adapter activity; background verification posts still succeeded but no automatic reload occurred during capture. Cookie-name differences after the first response may be consequences of that response, not its cause. No Retry-After header was captured. This does not identify the private rejection rule."
+  },
+  "denialBodyShapes": {
+    "at": "2026-12-07T08:51:13.692Z",
+    "rows": [
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "status": 429,
+        "type": "application/json",
+        "bytes": 36,
+        "jsonKeys": [
+          "cpr_chlge",
+          "t"
+        ],
+        "title": null,
+        "containsAccessDenied": false,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 2,
+        "status": 403,
+        "type": "text/html",
+        "bytes": 870,
+        "jsonKeys": null,
+        "title": "Access Denied",
+        "containsAccessDenied": true,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "status": 429,
+        "type": "application/json",
+        "bytes": 36,
+        "jsonKeys": [
+          "cpr_chlge",
+          "t"
+        ],
+        "title": null,
+        "containsAccessDenied": false,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "status": 429,
+        "type": "application/json",
+        "bytes": 36,
+        "jsonKeys": [
+          "cpr_chlge",
+          "t"
+        ],
+        "title": null,
+        "containsAccessDenied": false,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "status": 429,
+        "type": "application/json",
+        "bytes": 36,
+        "jsonKeys": [
+          "cpr_chlge",
+          "t"
+        ],
+        "title": null,
+        "containsAccessDenied": false,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "status": 429,
+        "type": "application/json",
+        "bytes": 36,
+        "jsonKeys": [
+          "cpr_chlge",
+          "t"
+        ],
+        "title": null,
+        "containsAccessDenied": false,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "fresh-shared-cohort-20261207",
+        "trial": 1,
+        "status": 403,
+        "type": "text/html",
+        "bytes": 872,
+        "jsonKeys": null,
+        "title": "Access Denied",
+        "containsAccessDenied": true,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "status": 429,
+        "type": "application/json",
+        "bytes": 36,
+        "jsonKeys": [
+          "cpr_chlge",
+          "t"
+        ],
+        "title": null,
+        "containsAccessDenied": false,
+        "containsReload": false,
+        "containsChallenge": false,
+        "referencePrefix": null
+      }
+    ]
+  },
+  "continuityAuditSummary": {
+    "startedAt": "2026-12-07T08:50:36.666Z",
+    "updatedAt": "2026-12-07T09:08:34.359Z",
+    "pilotFinishedAt": "2026-12-07T09:08:23.633Z",
+    "pilotError": null,
+    "pilotStopped": null,
+    "auditedRuns": 12,
+    "expectedRuns": 12,
+    "verifiedCells": 1458,
+    "sourceRequests": 551,
+    "availableRows": 822,
+    "sourceMismatches": 0,
+    "cachedSourceResponses": 0,
+    "under10Seconds": 12,
+    "minHttpMs": 5309.1143999999995,
+    "maxHttpMs": 8768.846500000043,
+    "meanHttpMs": 6930.900316666681,
+    "complete": true
+  },
+  "mixedQuantityPilot": {
+    "startedAt": "2026-12-07T09:08:45.388Z",
+    "finishedAt": "2026-12-07T09:11:02.963Z",
+    "error": null,
+    "stopped": null,
+    "preparationMs": 3534.5656,
+    "runs": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T09:08:48.926Z",
+        "component": "spark plugs",
+        "quantity": 5,
+        "status": 200,
+        "wallMs": 38451.4799,
+        "dataComplete": true,
+        "count": 95,
+        "sourceRequests": 77,
+        "sourceStatuses": {
+          "200": 76,
+          "500": 1
+        },
+        "ready": true,
+        "cleanupRequiredSessions": 0,
+        "errors": []
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T09:10:27.517Z",
+        "component": "spark plugs",
+        "quantity": 17,
+        "status": 200,
+        "wallMs": 35317.423700000014,
+        "dataComplete": true,
+        "count": 0,
+        "sourceRequests": 76,
+        "sourceStatuses": {
+          "200": 76
+        },
+        "ready": true,
+        "cleanupRequiredSessions": 0,
+        "errors": []
+      }
+    ],
+    "finalReadiness": {
+      "retailer": "oreilly",
+      "singleDefaultContext": true,
+      "sessionPolicySatisfied": true,
+      "ready": true,
+      "sessions": 1,
+      "totalStores": 9,
+      "blocked": false,
+      "startupBlocked": false,
+      "nativeAccessFailure": null,
+      "cleanupRequiredSessions": 0
+    }
+  },
+  "mixedQuantityAudit": {
+    "at": "2026-12-07T09:11:15.024Z",
+    "reports": [
+      {
+        "file": "mixed-quantity-run-1-20261207.json",
+        "component": "spark plugs",
+        "requestedQuantity": 5,
+        "httpMs": 38451.4799,
+        "lookupMs": 38423.3858,
+        "under10Seconds": false,
+        "candidates": 19,
+        "stores": 9,
+        "verifiedCells": 171,
+        "availableRows": 95,
+        "sourceMismatches": 0,
+        "cleanupVerified": true,
+        "serverErrors": 4,
+        "sourceRequests": 77
+      },
+      {
+        "file": "mixed-quantity-run-2-20261207.json",
+        "component": "spark plugs",
+        "requestedQuantity": 17,
+        "httpMs": 35317.423700000014,
+        "lookupMs": 35301.322199999995,
+        "under10Seconds": false,
+        "candidates": 19,
+        "stores": 9,
+        "verifiedCells": 171,
+        "availableRows": 0,
+        "sourceMismatches": 0,
+        "cleanupVerified": true,
+        "serverErrors": 3,
+        "sourceRequests": 76
+      }
+    ]
+  },
+  "continuityIdleAudit": {
+    "at": "2026-12-07T09:09:19.868Z",
+    "timeBoundaryGuardSeconds": 2,
+    "clockAlignmentCaveat": "Capture starts just after report.startedAt; two-second margins exclude ambiguous request boundaries.",
+    "idleWindows": [
+      {
+        "afterTrial": 1,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 2,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 3,
+        "guardedIdleSeconds": 116,
+        "responses": 2,
+        "networkResponses": 2,
+        "statuses": {
+          "200": 2
+        },
+        "postResponses": 1,
+        "verificationCookieUpdates": 2
+      },
+      {
+        "afterTrial": 4,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 5,
+        "guardedIdleSeconds": 116,
+        "responses": 2,
+        "networkResponses": 2,
+        "statuses": {
+          "200": 2
+        },
+        "postResponses": 1,
+        "verificationCookieUpdates": 2
+      },
+      {
+        "afterTrial": 6,
+        "guardedIdleSeconds": 296,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 7,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 8,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 9,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 10,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      },
+      {
+        "afterTrial": 11,
+        "guardedIdleSeconds": 116,
+        "responses": 0,
+        "networkResponses": 0,
+        "statuses": {},
+        "postResponses": 0,
+        "verificationCookieUpdates": 0
+      }
+    ],
+    "totalIdleResponses": 4,
+    "idleDenials": 0,
+    "interpretation": "Idle means no customer lookup. Site-owned background requests are measured separately; neither elapsed time nor passive verification alone is isolated as a recovery cause."
+  },
+  "mixedErrorShapes": {
+    "at": "2026-12-07T09:12:29.598Z",
+    "results": [
+      {
+        "trial": 1,
+        "path": "/cart/cartMainProducts",
+        "status": 200,
+        "bytes": 70677,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 866.5728999999992
+      },
+      {
+        "trial": 1,
+        "path": "/product/pricing-availability/v2",
+        "status": 500,
+        "bytes": 7314,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly Auto Parts",
+          "O'Reilly Auto Parts"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 727.3374000000003
+      },
+      {
+        "trial": 1,
+        "path": "/cart/cartMainProducts",
+        "status": 200,
+        "bytes": 70677,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 1978.393500000002
+      },
+      {
+        "trial": 1,
+        "path": "/cart/cartMainProducts",
+        "status": 200,
+        "bytes": 70677,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 2159.7316999999966
+      },
+      {
+        "trial": 2,
+        "path": "/cart/cartMainProducts",
+        "status": 200,
+        "bytes": 70677,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 1003.9293999999936
+      },
+      {
+        "trial": 2,
+        "path": "/cart/cartMainProducts",
+        "status": 200,
+        "bytes": 70677,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 1423.9024000000063
+      },
+      {
+        "trial": 2,
+        "path": "/cart/cartMainProducts",
+        "status": 200,
+        "bytes": 70677,
+        "jsonKeys": null,
+        "titles": [
+          "Internal Server Error",
+          "O'Reilly"
+        ],
+        "topLevelHeadTitle": "Internal Server Error",
+        "requestMs": 1327.030500000008
+      }
+    ]
+  },
+  "completionAudit": {
+    "rootCauseEstablished": false,
+    "accessResolutionProven": false,
+    "retailerAssistanceUsed": false,
+    "observedDenialLayer": "Native protected initialization receives an Akamai edge403 before inventory adapter requests.",
+    "confirmedClientFixes": [
+      "Wait for successful native initialization, including site-owned challenge reloads.",
+      "Use one retained default profile and reject competing diagnostic contexts.",
+      "Preserve the first native denial instead of overwriting it with later failures.",
+      "Bounded same-profile recovery revalidates native readiness and an empty guest cart before replacing a stopped runtime."
+    ],
+    "unresolved": [
+      "Why otherwise similar fresh native sessions receive403 versus verification429 is not exposed in available captures.",
+      "Successful retained-profile samples do not establish a lasting fix or a consumer-comparable failure rate.",
+      "Cold-start acceptance and recovery after a real upstream403 remain unproven; injected local-gate recovery is measured separately."
+    ],
+    "availableEvidenceLimit": "The browser reveals the rejection stage and result, but not the upstream policy decision. No retailer-side decision logs are available; the user declined retailer assistance.",
+    "productionDeployed": false
+  },
+  "startupApplicationState": {
+    "trials": 8,
+    "csrfMismatches": 0,
+    "sessionMismatches": 0,
+    "uninspectable": 0,
+    "rows": [
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "status": 429,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 2,
+        "status": 403,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "status": 429,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "status": 429,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "status": 429,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "status": 429,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "fresh-shared-cohort-20261207",
+        "trial": 1,
+        "status": 403,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "status": 429,
+        "pageStateParsed": true,
+        "pageCsrfPresent": true,
+        "headerCsrfPresent": true,
+        "csrfMatchesPage": true,
+        "pageSessionCookieCaptured": true,
+        "requestSessionCookieCount": 1,
+        "sessionCookieMatchesPage": true,
+        "duplicateCookieNames": [],
+        "bodyKeys": [],
+        "formKeys": null
+      }
+    ]
+  },
+  "denialLayerAudit": {
+    "at": "2026-12-07T09:20:03.401Z",
+    "rows": [
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 47,
+          "origin": 148
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 429,
+        "edgeAddress": "184.27.8.174",
+        "server": "AkamaiGHost",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 1
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 76,
+          "origin": 146
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 129,
+          "origin": 47
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 2,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 144,
+          "origin": 186
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "fresh-burst-after-warm-20261207",
+        "trial": 2,
+        "path": "/header/search",
+        "status": 403,
+        "edgeAddress": "96.16.192.231",
+        "server": "AkamaiGHost",
+        "referencePrefix": "18",
+        "timing": {
+          "cdn-cache": null,
+          "edge": 16
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 47,
+          "origin": 145
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 429,
+        "edgeAddress": "96.16.192.231",
+        "server": "AkamaiGHost",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 1
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 62,
+          "origin": 137
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 58,
+          "origin": 19
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 55,
+          "origin": 149
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "path": "/header/search",
+        "status": 429,
+        "edgeAddress": "96.16.192.231",
+        "server": "AkamaiGHost",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 1
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 57,
+          "origin": 156
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "regular-profile-cohort-20261207",
+        "trial": 2,
+        "path": "/header/search",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 58,
+          "origin": 18
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 58,
+          "origin": 165
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 429,
+        "edgeAddress": "184.27.8.174",
+        "server": "AkamaiGHost",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 1
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 49,
+          "origin": 147
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 66,
+          "origin": 17
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 74,
+          "origin": 170
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "path": "/header/search",
+        "status": 429,
+        "edgeAddress": "96.16.192.231",
+        "server": "AkamaiGHost",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 1
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 45,
+          "origin": 145
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "incognito-separate-cohort-20261207",
+        "trial": 2,
+        "path": "/header/search",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 58,
+          "origin": 18
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "fresh-shared-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "184.27.8.174",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 53,
+          "origin": 173
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "fresh-shared-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 403,
+        "edgeAddress": "184.27.8.174",
+        "server": "AkamaiGHost",
+        "referencePrefix": "18",
+        "timing": {
+          "cdn-cache": null,
+          "edge": 26
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 63,
+          "origin": 145
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 429,
+        "edgeAddress": "96.16.192.231",
+        "server": "AkamaiGHost",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 1
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "path": "/",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 43,
+          "origin": 145
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "GET"
+      },
+      {
+        "cohort": "long-quiet-regular-cohort-20261207",
+        "trial": 1,
+        "path": "/header/search",
+        "status": 200,
+        "edgeAddress": "96.16.192.231",
+        "server": "apache",
+        "referencePrefix": null,
+        "timing": {
+          "cdn-cache": null,
+          "edge": 57,
+          "origin": 20
+        },
+        "serverTimingPresent": true,
+        "requestMethod": "POST"
+      }
+    ],
+    "connectionControl": [
+      {
+        "trial": 1,
+        "rows": [
+          {
+            "path": "/",
+            "status": 200,
+            "type": "Document",
+            "connectionId": 254,
+            "connectionReused": false,
+            "protocol": "h2",
+            "remoteIPAddress": "184.27.8.174"
+          },
+          {
+            "path": "/header/search",
+            "status": 403,
+            "type": "XHR",
+            "connectionId": 254,
+            "connectionReused": true,
+            "protocol": "h2",
+            "remoteIPAddress": "184.27.8.174"
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 403,
+            "type": "XHR",
+            "connectionId": 254,
+            "connectionReused": true,
+            "protocol": "h2",
+            "remoteIPAddress": "184.27.8.174"
+          }
+        ]
+      }
+    ]
+  },
+  "recoveryLatchControl": {
+    "startedAt": "2026-12-07T09:28:45.823Z",
+    "finishedAt": "2026-12-07T09:34:02.316Z",
+    "phase": "finished",
+    "error": null,
+    "cleanupError": null,
+    "fault": "local request-gate stop; no synthetic retailer response",
+    "actualUpstreamDenialTest": false,
+    "runs": [
+      {
+        "trial": 1,
+        "status": 200,
+        "wallMs": 5550.5623,
+        "dataComplete": true,
+        "count": 30,
+        "sourceRequests": 28
+      },
+      {
+        "trial": 2,
+        "status": 200,
+        "wallMs": 6344.193800000008,
+        "dataComplete": true,
+        "count": 30,
+        "sourceRequests": 28
+      }
+    ],
+    "unavailableStatus": 503,
+    "adapterRequestsDuringCooldown": 0,
+    "recoveryMs": 2271.939000000013,
+    "sameBrowser": true,
+    "sameContext": true,
+    "samePage": true,
+    "contexts": 1,
+    "afterRecovery": {
+      "retailer": "oreilly",
+      "singleDefaultContext": true,
+      "sessionPolicySatisfied": true,
+      "ready": true,
+      "sessions": 1,
+      "totalStores": 9,
+      "blocked": false,
+      "startupBlocked": false,
+      "nativeAccessFailure": null,
+      "cleanupRequiredSessions": 0,
+      "recovery": {
+        "attempts": 1,
+        "maxAttempts": 3,
+        "recoveries": 1,
+        "nextAttemptAt": null,
+        "inProgress": false,
+        "exhausted": false,
+        "stoppedReason": null,
+        "closed": false,
+        "lastError": null,
+        "firstFailure": {
+          "code": "UPSTREAM_BLOCKED",
+          "nativeAccessFailure": null,
+          "at": 1796635733600
+        }
+      }
+    },
+    "finalReadiness": {
+      "retailer": "oreilly",
+      "singleDefaultContext": true,
+      "sessionPolicySatisfied": true,
+      "ready": true,
+      "sessions": 1,
+      "totalStores": 9,
+      "blocked": false,
+      "startupBlocked": false,
+      "nativeAccessFailure": null,
+      "cleanupRequiredSessions": 0,
+      "recovery": {
+        "attempts": 1,
+        "maxAttempts": 3,
+        "recoveries": 1,
+        "nextAttemptAt": null,
+        "inProgress": false,
+        "exhausted": false,
+        "stoppedReason": null,
+        "closed": false,
+        "lastError": null,
+        "firstFailure": {
+          "code": "UPSTREAM_BLOCKED",
+          "nativeAccessFailure": null,
+          "at": 1796635733600
+        }
+      }
+    },
+    "audits": [
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 29,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 28,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 5550.5623,
+        "under10Seconds": true
+      },
+      {
+        "cachedSourceResponses": 0,
+        "sourceNetworkResponses": 29,
+        "component": "alternator",
+        "requestedQuantity": 1,
+        "sourceRequests": 28,
+        "stores": 9,
+        "parts": 8,
+        "verifiedCells": 72,
+        "availableRows": 30,
+        "sourceMismatches": 0,
+        "httpMs": 6344.193800000008,
+        "under10Seconds": true
+      }
+    ]
+  },
+  "boundedRecovery": {
+    "enabledByDefault": false,
+    "initialCooldownMs": 300000,
+    "maxAttemptsPerControllerLifetime": 3,
+    "successResetsBudget": false,
+    "reusesSameBrowserAndProfile": true,
+    "requiresIdleAndNoCartQuarantine": true
+  }
+}

@@ -108,3 +108,29 @@ class GatewayTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.headers['access-control-allow-origin'], 'https://docs.tryairstrike.com')
         for route in ['/readyz', '/v1/lookup', '/v1/pool/prepare', '/openapi.json']:
             self.assertEqual((await self.client.get(route, headers=self.headers)).status_code, 404)
+
+
+    async def test_retailer_routing_timeout_and_distinct_worker_credentials(self):
+        app = create_app({'PARTS_UPSTREAM_URL': 'https://worker.example:8443',
+                          'PARTS_UPSTREAM_TOKEN': WORKER_TOKEN, 'PARTS_CUSTOMERS': str(self.path),
+                          'OREILLY_UPSTREAM_URL': 'https://oreilly.example:8444',
+                          'OREILLY_UPSTREAM_TOKEN': 'oreilly-private-' + 'y' * 40}, self.worker)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='https://api.tryairstrike.com') as client:
+            for retailer, host, seconds in [('oreilly', 'oreilly.example', 90), ('autozone', 'worker.example', 12)]:
+                result = await client.post('/v1/parts/search', json={'retailer': retailer, 'plate': 'DEMO123', 'state': 'NC', 'component': 'battery'}, headers=self.headers)
+                self.assertEqual(result.status_code, 200)
+                request = self.calls[-1]
+                self.assertEqual(request.url.host, host)
+                self.assertEqual(request.extensions['timeout']['read'], seconds)
+                self.assertNotIn(KEY, request.headers['authorization'])
+                if retailer == 'oreilly':
+                    self.assertNotEqual(request.headers['authorization'], 'Bearer ' + WORKER_TOKEN)
+                    self.assertEqual(json.loads(request.content)['retailer'], 'oreilly')
+                else:
+                    self.assertNotIn('retailer', json.loads(request.content))
+
+    async def test_unknown_or_unconfigured_retailer_never_reaches_autozone(self):
+        for retailer, expected in [('napa', 400), (None, 400), ('oreilly', 503)]:
+            response = await self.post({'retailer': retailer, 'vin': 'DEMO', 'component': 'battery'})
+            self.assertEqual(response.status_code, expected)
+        self.assertFalse(self.calls)

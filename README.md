@@ -1,6 +1,8 @@
 # Charlotte parts API
 
-Validated AutoZone prototype: VIN or license plate + state, plus component → catalog candidates, part details, and explicit pickup quantities/prices across the 18 stores in AutoZone's Charlotte city directory. It uses regular headed Google Chrome with independent store contexts and 18 concurrent inventory reads.
+AutoZone and O’Reilly inventory API. Select `retailer: "oreilly"` for all nine O’Reilly Charlotte city-directory stores and requested-quantity validation; exact O’Reilly stock counts remain unknown. Single-unit searches measured 5.31–8.77 seconds, while larger-quantity examples took 35–44 seconds. See [O’Reilly operations and evidence](docs/OREILLY.md).
+
+Validated AutoZone implementation: VIN or license plate + state, plus component → catalog candidates, part details, and explicit pickup quantities/prices across the 18 stores in AutoZone's Charlotte city directory. It uses regular headed Google Chrome with independent store contexts and 18 concurrent inventory reads.
 
 The user accepted the AutoZone prototype criteria on 2026-12-06. Equipment-dependent matches retain their qualifications; automatic factory-equipment resolution is not required for this milestone.
 
@@ -26,7 +28,7 @@ Startup prepares and verifies every store session. This takes several minutes an
 
 `POST /v1/parts/search` accepts VIN or plate/state plus component and returns one in-stock SKU/store row per location, sorted by price. It preserves fitment qualifications, exposes store coverage, and rejects unsupported filters. See the [customer contract](docs/API.md) and [OpenAPI schema](docs/openapi.json). Production URL: `https://api.tryairstrike.com/v1/parts/search`, using existing Airstrike customer keys. Shared docs: https://docs.tryairstrike.com/#tag/parts.
 
-## Internal HTTP contract
+## AutoZone internal HTTP contract
 
 All endpoints except `/healthz` require `Authorization: Bearer <token>`.
 

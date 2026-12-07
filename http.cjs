@@ -1,7 +1,7 @@
 const http=require('node:http'),crypto=require('node:crypto');
 const {normalizeLookupInput}=require('./lib/lookup-input.cjs');
 const {normalizeCustomerInput,customerResponse}=require('./lib/customer-response.cjs');
-function createServer({runtime,token,log=console.log,tls,customerOnly=false}){
+function createServer({runtime,retailers={},token,log=console.log,tls,customerOnly=false}){
  if(typeof token!=='string'||token.length<32)throw Error('A private API token of at least 32 characters is required');
  const digest=value=>crypto.createHash('sha256').update(value).digest();const expected=digest('Bearer '+token);
  let pending;
@@ -28,16 +28,18 @@ function createServer({runtime,token,log=console.log,tls,customerOnly=false}){
    let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>2048)return send(res,413,{error:'BODY_TOO_LARGE'});}
    let input;try{input=JSON.parse(body);}catch{return send(res,400,{error:'INVALID_JSON'});}
    let normalized;try{normalized=(customer?normalizeCustomerInput:normalizeLookupInput)(input);}catch(e){return send(res,400,{error:'INVALID_INPUT',...(customer?{message:e.message}:{})});}
-   if(!runtime.status().ready)return send(res,503,{error:'POOL_NOT_READY'});
+   const selectedRuntime=customer&&normalized.retailer?retailers[normalized.retailer]:runtime;
+   if(!selectedRuntime||!selectedRuntime.status().ready)return send(res,503,{error:'POOL_NOT_READY'});
    const key=JSON.stringify(normalized);
    if(pending&&pending.key!==key)return send(res,429,{error:'LOOKUP_BUSY',retryAfterSeconds:10});
    if(!pending){
     const entry={key};pending=entry;
-    entry.task=Promise.resolve().then(()=>runtime.lookup(normalized)).finally(()=>{if(pending===entry)pending=null;});
+    entry.task=Promise.resolve().then(()=>selectedRuntime.lookup(normalized)).finally(()=>{if(pending===entry)pending=null;});
    }
    const result=await pending.task;
    log(JSON.stringify({event:'lookup_complete',totalMs:result.timing.totalMs,dataComplete:result.dataComplete===true,errors:result.errors.map(e=>e.code)}));
-   const bodyResult=customer?customerResponse(result,{requestId:res.customerRequestId,input:normalized}):result;
+   const serialize=normalized.retailer==='oreilly'?require('./lib/retailers/oreilly/customer-response.cjs').customerResponse:customerResponse;
+   const bodyResult=customer?serialize(result,{requestId:res.customerRequestId,input:normalized}):result;
    const status=bodyResult.dataComplete?200:result.errors.some(e=>e.code==='DEADLINE_EXCEEDED')?504:customer&&result.errors.some(e=>['COMPONENT_AMBIGUOUS','VEHICLE_AMBIGUOUS','VEHICLE_MISMATCH'].includes(e.code))?422:503;
    return send(res,status,bodyResult);
   }catch(e){log(JSON.stringify({event:'request_failed',error:e.message}));return send(res,503,{error:'LOOKUP_UNAVAILABLE'});}

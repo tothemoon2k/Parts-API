@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Parts API",
-    "version": "1.0.0",
-    "description": "Live AutoZone pickup inventory across all 18 Charlotte, NC city stores. Prices in USD. Use an Airstrike customer API key; both live and test keys read real inventory without placing orders."
+    "version": "1.1.0",
+    "description": "Live pickup inventory across all 18 AutoZone or all 9 O\u2019Reilly Charlotte, NC city-directory stores. Select one retailer per request. AutoZone reports stock counts; O\u2019Reilly verifies a requested quantity and returns null for exact stock. Both live and test Airstrike keys read real inventory without ordering."
   },
   "security": [
     {
@@ -14,7 +14,7 @@
     "/v1/parts/search": {
       "post": {
         "operationId": "searchParts",
-        "summary": "Find in-stock parts across Charlotte AutoZone stores",
+        "summary": "Find available parts across a retailer\u2019s Charlotte stores",
         "requestBody": {
           "required": true,
           "content": {
@@ -22,10 +22,23 @@
               "schema": {
                 "$ref": "#/components/schemas/SearchInput"
               },
-              "example": {
-                "plate": "DEMO123",
-                "state": "MI",
-                "component": "battery"
+              "examples": {
+                "autozone": {
+                  "value": {
+                    "plate": "DEMO123",
+                    "state": "NC",
+                    "component": "battery"
+                  }
+                },
+                "oreilly": {
+                  "value": {
+                    "retailer": "oreilly",
+                    "plate": "DEMO123",
+                    "state": "NC",
+                    "component": "spark plug",
+                    "quantity": 5
+                  }
+                }
               }
             }
           }
@@ -157,7 +170,7 @@
               "Retry-After": {
                 "schema": {
                   "type": "string",
-                  "const": "10"
+                  "description": "Seconds to wait before retrying."
                 }
               }
             },
@@ -186,7 +199,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SearchResponse"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SearchResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RequestError"
+                    }
+                  ]
                 }
               }
             }
@@ -246,7 +266,7 @@
         "tags": [
           "Parts"
         ],
-        "description": "Send a VIN and component, or a license plate, state and component. Returns one row per in-stock SKU per store, sorted by price. HTTP 200 requires complete catalog and inventory coverage; check fitment restrictions even when dataComplete is true. Quantities are observations, not reservations. One distinct lookup at a time; allowance 60 requests/minute per key, burst 10. Follow Retry-After on HTTP 429. Set a 20-second client timeout."
+        "description": "Send VIN or plate/state plus a component. Retailer defaults to autozone. Set retailer to oreilly and optionally quantity (default 1) to verify that many sale units at each of its nine Charlotte stores. Results include only verified positive part/store rows, sorted by price. HTTP 200 requires complete catalog, detail and inventory coverage. Fitment restrictions may remain conditional. O\u2019Reilly quantity-one validation measured 5.31\u20138.77 seconds; multi-unit examples measured 35\u201344 seconds. These are observations, not latency or reliability guarantees. Use a 120-second client timeout for O\u2019Reilly (20 seconds for AutoZone); unavailable or partial data returns non-2xx. Larger-quantity checks use an isolated guest cart and clean up test items; they never order or reserve stock."
       }
     }
   },
@@ -259,189 +279,24 @@
     },
     "schemas": {
       "SearchInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "vin": {
-            "type": "string",
-            "pattern": "^[A-HJ-NPR-Za-hj-npr-z0-9]{17}$"
-          },
-          "plate": {
-            "type": "string",
-            "minLength": 1
-          },
-          "state": {
-            "type": "string",
-            "pattern": "^[A-Za-z]{2}$"
-          },
-          "component": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100
-          }
-        },
-        "required": [
-          "component"
-        ],
         "oneOf": [
           {
-            "required": [
-              "vin"
-            ],
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "plate"
-                  ]
-                },
-                {
-                  "required": [
-                    "state"
-                  ]
-                }
-              ]
-            }
+            "$ref": "#/components/schemas/AutoZoneInput"
           },
           {
-            "required": [
-              "plate",
-              "state"
-            ],
-            "not": {
-              "required": [
-                "vin"
-              ]
-            }
+            "$ref": "#/components/schemas/OreillyInput"
           }
         ]
       },
       "SearchResponse": {
-        "type": "object",
-        "required": [
-          "requestId",
-          "input",
-          "vehicle",
-          "dataComplete",
-          "fitmentComplete",
-          "coverage",
-          "count",
-          "parts",
-          "errors",
-          "lookupTimeMs"
-        ],
-        "properties": {
-          "requestId": {
-            "type": "string",
-            "format": "uuid"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AutoZoneResponse"
           },
-          "input": {
-            "$ref": "#/components/schemas/SearchInput"
-          },
-          "vehicle": {
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "componentQuery": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "location": {
-            "type": "object",
-            "properties": {
-              "city": {
-                "const": "Charlotte"
-              },
-              "state": {
-                "const": "NC"
-              },
-              "country": {
-                "const": "US"
-              }
-            }
-          },
-          "dataComplete": {
-            "type": "boolean"
-          },
-          "fitmentComplete": {
-            "type": "boolean"
-          },
-          "coverage": {
-            "type": "object",
-            "required": [
-              "storesExpected",
-              "storesChecked",
-              "checkedStoreIds",
-              "uncheckedStoreIds",
-              "inventoryCellsExpected",
-              "inventoryCellsObserved"
-            ],
-            "properties": {
-              "storesExpected": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "storesChecked": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "catalogParts": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "inventoryCellsExpected": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "inventoryCellsObserved": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "checkedStoreIds": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "uncheckedStoreIds": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "count": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "sort": {
-            "const": "price_ascending"
-          },
-          "lookupTimeMs": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0
-          },
-          "parts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PartAvailability"
-            }
-          },
-          "errors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Error"
-            }
+          {
+            "$ref": "#/components/schemas/OreillyResponse"
           }
-        }
+        ]
       },
       "PartAvailability": {
         "type": "object",
@@ -713,6 +568,667 @@
           },
           "retryAfterSeconds": {
             "type": "integer"
+          }
+        }
+      },
+      "AutoZoneInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vin": {
+            "type": "string",
+            "pattern": "^[A-HJ-NPR-Za-hj-npr-z0-9]{17}$"
+          },
+          "plate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "retailer": {
+            "const": "autozone",
+            "default": "autozone"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "vin"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "plate"
+                  ]
+                },
+                {
+                  "required": [
+                    "state"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "plate",
+              "state"
+            ],
+            "not": {
+              "required": [
+                "vin"
+              ]
+            }
+          }
+        ]
+      },
+      "OreillyInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vin": {
+            "type": "string",
+            "pattern": "^[A-HJ-NPR-Za-hj-npr-z0-9]{17}$"
+          },
+          "plate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "retailer": {
+            "const": "oreilly"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "default": 1,
+            "description": "Number of retailer sale units required at one store; packs/sets count as sale units, not their individual contents."
+          }
+        },
+        "required": [
+          "component",
+          "retailer"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "vin"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "plate"
+                  ]
+                },
+                {
+                  "required": [
+                    "state"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "plate",
+              "state"
+            ],
+            "not": {
+              "required": [
+                "vin"
+              ]
+            }
+          }
+        ]
+      },
+      "AutoZoneResponse": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "input",
+          "vehicle",
+          "dataComplete",
+          "fitmentComplete",
+          "coverage",
+          "count",
+          "parts",
+          "errors",
+          "lookupTimeMs"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input": {
+            "$ref": "#/components/schemas/AutoZoneInput"
+          },
+          "vehicle": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "componentQuery": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "const": "Charlotte"
+              },
+              "state": {
+                "const": "NC"
+              },
+              "country": {
+                "const": "US"
+              }
+            }
+          },
+          "dataComplete": {
+            "type": "boolean"
+          },
+          "fitmentComplete": {
+            "type": "boolean"
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "storesExpected",
+              "storesChecked",
+              "checkedStoreIds",
+              "uncheckedStoreIds",
+              "inventoryCellsExpected",
+              "inventoryCellsObserved",
+              "retailer"
+            ],
+            "properties": {
+              "storesExpected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "storesChecked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "catalogParts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inventoryCellsExpected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inventoryCellsObserved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "checkedStoreIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "uncheckedStoreIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "retailer": {
+                "const": "autozone"
+              }
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sort": {
+            "const": "price_ascending"
+          },
+          "lookupTimeMs": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartAvailability"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "OreillyStore": {
+        "type": "object",
+        "required": [
+          "id",
+          "address",
+          "city",
+          "state",
+          "zip"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hours": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hoursFormat": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "OreillyError": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "OreillyAvailability": {
+        "type": "object",
+        "required": [
+          "retailer",
+          "sku",
+          "partNumber",
+          "name",
+          "store",
+          "quantity",
+          "price",
+          "currency",
+          "coreCharge",
+          "taxIncluded",
+          "observedAt",
+          "fitment",
+          "lineCode",
+          "requestedQuantity",
+          "requestedQuantityUnit",
+          "canFulfillNow",
+          "fulfillmentSource",
+          "quantitySource"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "partNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "retailer": {
+            "const": "oreilly"
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "productUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "description": "Retailer warranty data, preserving source shape; null if absent."
+          },
+          "observedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "images": {
+            "type": "array",
+            "items": {},
+            "description": "Retailer image/media values."
+          },
+          "specifications": {
+            "description": "Retailer specification attributes, preserving source shape."
+          },
+          "fitment": {
+            "type": "object",
+            "required": [
+              "status",
+              "retailerVehicleMatch",
+              "notes"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "universal",
+                  "conditional"
+                ]
+              },
+              "retailerVehicleMatch": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          },
+          "store": {
+            "$ref": "#/components/schemas/OreillyStore"
+          },
+          "quantity": {
+            "type": "null",
+            "description": "Exact on-hand stock count is not exposed by this retailer."
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "coreCharge": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "taxIncluded": {
+            "const": false
+          },
+          "pickupAvailable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "lineCode": {
+            "type": "string"
+          },
+          "quantitySource": {
+            "type": "null"
+          },
+          "requestedQuantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requestedQuantityUnit": {
+            "const": "retailer_sale_unit"
+          },
+          "canFulfillNow": {
+            "const": true
+          },
+          "fulfillmentSource": {
+            "enum": [
+              "retailer_single_unit_availability",
+              "retailer_cart_quantity_validation"
+            ]
+          },
+          "saleUnit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pickupTime": {
+            "description": "Retailer pickup estimate when supplied; retained source shape."
+          },
+          "documents": {
+            "type": "array",
+            "items": {},
+            "description": "Retailer documents, preserving source shape."
+          }
+        }
+      },
+      "OreillyResponse": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "input",
+          "vehicle",
+          "dataComplete",
+          "fitmentComplete",
+          "coverage",
+          "count",
+          "parts",
+          "errors",
+          "lookupTimeMs"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input": {
+            "$ref": "#/components/schemas/OreillyInput"
+          },
+          "vehicle": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "const": "Charlotte"
+              },
+              "state": {
+                "const": "NC"
+              },
+              "country": {
+                "const": "US"
+              }
+            }
+          },
+          "dataComplete": {
+            "type": "boolean"
+          },
+          "fitmentComplete": {
+            "type": "boolean"
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "retailer",
+              "scope",
+              "storesExpected",
+              "storeIds",
+              "catalogStoresChecked",
+              "catalogComplete",
+              "availabilityComplete",
+              "detailsComplete",
+              "dataComplete",
+              "inventoryCellsExpected",
+              "availabilityCellsObserved",
+              "quantityCellsReported",
+              "errors"
+            ],
+            "properties": {
+              "retailer": {
+                "const": "oreilly"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "storesExpected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "storeIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "catalogStoresChecked": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "catalogComplete": {
+                "type": "boolean"
+              },
+              "availabilityComplete": {
+                "type": "boolean"
+              },
+              "detailsComplete": {
+                "type": "boolean"
+              },
+              "dataComplete": {
+                "type": "boolean"
+              },
+              "inventoryCellsExpected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "availabilityCellsObserved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "quantityCellsReported": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OreillyError"
+                }
+              }
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sort": {
+            "const": "price_ascending"
+          },
+          "lookupTimeMs": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OreillyAvailability"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OreillyError"
+            }
           }
         }
       }

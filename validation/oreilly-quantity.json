@@ -1,0 +1,194 @@
+{
+  "updatedAt": "2026-12-06T12:44:21.980Z",
+  "status": "requested_quantity_verified_local",
+  "goal": "Exact stock counts if available; otherwise verify requested sale-unit quantity currently available at each Charlotte store.",
+  "exactStockCountsAvailable": false,
+  "quantitySource": "retailer_cart_quantity_validation",
+  "retailer": "oreilly",
+  "scope": "Nine official Charlotte NC city-directory stores",
+  "httpRuns": [
+    {
+      "component": "alternator",
+      "requestedQuantity": 5,
+      "stores": 9,
+      "candidateParts": 8,
+      "cells": 72,
+      "availableRows": 0,
+      "httpStatus": 200,
+      "httpTimeMs": 28946.561333,
+      "lookupTimeMs": 28919.421667,
+      "sourceMismatches": 0,
+      "testItemsRemoved": 16
+    },
+    {
+      "component": "sparkplug",
+      "requestedQuantity": 5,
+      "stores": 9,
+      "candidateParts": 19,
+      "cells": 171,
+      "availableRows": 96,
+      "httpStatus": 200,
+      "httpTimeMs": 63909.838833,
+      "lookupTimeMs": 63877.097416,
+      "sourceMismatches": 0,
+      "testItemsRemoved": 38
+    }
+  ],
+  "quantityMatrices": [
+    {
+      "requestedQuantity": 5,
+      "parts": 2,
+      "stores": 9,
+      "cells": 18,
+      "available": 7,
+      "totalMs": 16139.436040999999,
+      "sourceMismatches": 0,
+      "cartCleared": true
+    },
+    {
+      "requestedQuantity": 17,
+      "parts": 2,
+      "stores": 9,
+      "cells": 18,
+      "available": 0,
+      "totalMs": 17895.797833,
+      "sourceMismatches": 0,
+      "cartCleared": true
+    }
+  ],
+  "controls": [
+    {
+      "kind": "alternator",
+      "checks": [
+        {
+          "storeId": 1801,
+          "requested": 1,
+          "actualCartQuantity": 1,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        },
+        {
+          "storeId": 1801,
+          "requested": 2,
+          "actualCartQuantity": 2,
+          "pickupAvailable": false,
+          "inStoreNow": false
+        },
+        {
+          "storeId": 1801,
+          "requested": 5,
+          "actualCartQuantity": 5,
+          "pickupAvailable": false,
+          "inStoreNow": false
+        },
+        {
+          "storeId": 1801,
+          "requested": 17,
+          "actualCartQuantity": 17,
+          "pickupAvailable": false,
+          "inStoreNow": false
+        },
+        {
+          "storeId": 1801,
+          "requested": 1,
+          "actualCartQuantity": 1,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        },
+        {
+          "storeId": 1803,
+          "requested": 1,
+          "actualCartQuantity": 1,
+          "pickupAvailable": true,
+          "inStoreNow": false
+        }
+      ]
+    },
+    {
+      "kind": "spark_plug",
+      "checks": [
+        {
+          "storeId": 1801,
+          "requested": 1,
+          "actualCartQuantity": 1,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        },
+        {
+          "storeId": 1801,
+          "requested": 2,
+          "actualCartQuantity": 2,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        },
+        {
+          "storeId": 1801,
+          "requested": 5,
+          "actualCartQuantity": 5,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        },
+        {
+          "storeId": 1801,
+          "requested": 17,
+          "actualCartQuantity": 17,
+          "pickupAvailable": true,
+          "inStoreNow": false
+        },
+        {
+          "storeId": 1801,
+          "requested": 1,
+          "actualCartQuantity": 1,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        },
+        {
+          "storeId": 1803,
+          "requested": 1,
+          "actualCartQuantity": 1,
+          "pickupAvailable": true,
+          "inStoreNow": true
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "genericFlagsRejectedForMultiUnit": true,
+    "storeAndActualQuantityVerified": true,
+    "transferStockExcluded": true,
+    "guestCartsOnly": true,
+    "preexistingCartsProtected": true,
+    "cartMutationsSerialized": true,
+    "cartCleanedBeforeResult": true,
+    "cleanupFailureMakesSessionUnavailable": true,
+    "stockCountsNeverInferred": true
+  },
+  "remainingLimits": [
+    "Exact numeric on-hand counts are not exposed by this source.",
+    "Quantities count retailer sale units; package contents are not silently converted to loose pieces.",
+    "Customer HTTP tests ran locally; OReilly is not deployed publicly.",
+    "Measured complete lookups take 28.95–63.91 seconds, exceeding the original 10-second target.",
+    "Continuous cloud session recovery and broader arbitrary-product reliability remain unproven."
+  ],
+  "evidence": "Private captures in .context/oreilly; this report contains no plates, VINs, credentials, cookies, or cart identifiers.",
+  "positiveSeventeenUnitControl": {
+    "partNumber": "72408",
+    "lineCode": "ORC",
+    "name": "O'Reilly 14 Ounce 70 Percent VOC Brake Parts Cleaner",
+    "requestedQuantity": 17,
+    "saleUnit": "Each",
+    "storeIds": [
+      "1801",
+      "2004"
+    ],
+    "allAvailableNow": true,
+    "cartCleared": true,
+    "sourceMismatches": 0
+  },
+  "minimumRequestedQuantityGoalAchieved": true,
+  "tests": {
+    "command": "npm test",
+    "passed": 190,
+    "failed": 0
+  }
+}

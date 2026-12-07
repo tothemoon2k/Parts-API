@@ -1,0 +1,711 @@
+{
+  "updatedAt": "2026-12-06T15:50:32.877Z",
+  "environment": "Same AWS Windows server, ordinary headed Chrome, direct connection, no IP rotation or verification-cookie changes",
+  "batches": {
+    "passive-fresh-403": [
+      {
+        "trial": 1,
+        "at": "2026-12-06T15:28:55.946Z",
+        "startGapMs": null,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 354
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 770
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1398
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3711
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 4086
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4441
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-06T15:29:17.316Z",
+        "startGapMs": 21370,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 351
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 739
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1355
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3731
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 4130
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4467
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-06T15:29:38.695Z",
+        "startGapMs": 21379,
+        "ready": false,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 348
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 1287
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1984
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3920
+          },
+          {
+            "path": "/header/search",
+            "status": 403,
+            "ms": 4172
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 403,
+            "ms": 4632
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      }
+    ],
+    "paced-fresh-403": [
+      {
+        "trial": 1,
+        "at": "2026-12-06T15:32:35.757Z",
+        "startGapMs": null,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 280
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 728
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1232
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3720
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 4132
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4459
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-06T15:33:10.903Z",
+        "startGapMs": 35146,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 264
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 808
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1205
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3898
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 4476
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4779
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-06T15:33:46.052Z",
+        "startGapMs": 35149,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 252
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 724
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1239
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3751
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 4196
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4610
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      }
+    ],
+    "paced-fresh-repeat": [
+      {
+        "trial": 1,
+        "at": "2026-12-06T15:34:21.217Z",
+        "startGapMs": null,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 300
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 956
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1318
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3553
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 3994
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4366
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-06T15:34:56.369Z",
+        "startGapMs": 35152,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 272
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 726
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1234
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3462
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 3947
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4533
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-06T15:35:31.527Z",
+        "startGapMs": 35158,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 299
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 856
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1339
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 3796
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 4293
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 200,
+            "ms": 4683
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      }
+    ],
+    "fast-reversal-403": [
+      {
+        "trial": 1,
+        "at": "2026-12-06T15:36:14.923Z",
+        "startGapMs": null,
+        "ready": false,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 487
+          },
+          {
+            "path": "/header/search",
+            "status": 429,
+            "ms": 930
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 429,
+            "ms": 1509
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 4088
+          },
+          {
+            "path": "/header/search",
+            "status": 403,
+            "ms": 4317
+          },
+          {
+            "path": "/stores/select-closest-store",
+            "status": 403,
+            "ms": 4828
+          }
+        ],
+        "reusedContext": null,
+        "gateBlocked": null
+      }
+    ],
+    "gated-retained-validation": [
+      {
+        "trial": 1,
+        "at": "2026-12-06T15:38:51.093Z",
+        "startGapMs": null,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 285
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 675
+          }
+        ],
+        "reusedContext": true,
+        "gateBlocked": false
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-06T15:39:26.097Z",
+        "startGapMs": 35004,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 426
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 973
+          }
+        ],
+        "reusedContext": true,
+        "gateBlocked": false
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-06T15:40:01.096Z",
+        "startGapMs": 34999,
+        "ready": true,
+        "error": null,
+        "nativeRequests": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 278
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 849
+          }
+        ],
+        "reusedContext": true,
+        "gateBlocked": false
+      }
+    ]
+  },
+  "sameSessionAfter75Seconds": {
+    "sameContext": true,
+    "ageMs": 75243,
+    "state": {
+      "visibility": "visible",
+      "focused": true,
+      "siteReady": true,
+      "storeUndefined": true
+    },
+    "nativeRequests": [
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 301
+      },
+      {
+        "path": "/header/search",
+        "status": 429,
+        "ms": 944
+      },
+      {
+        "path": "/stores/select-closest-store",
+        "status": 429,
+        "ms": 1611
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 2939
+      },
+      {
+        "path": "/header/search",
+        "status": 403,
+        "ms": 3248
+      },
+      {
+        "path": "/stores/select-closest-store",
+        "status": 403,
+        "ms": 3530
+      }
+    ]
+  },
+  "sessionStateControl": [
+    {
+      "label": "retained-profile",
+      "at": "2026-12-06T15:37:01.009Z",
+      "state": {
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      "error": null,
+      "nativeRequests": [
+        {
+          "path": "/",
+          "status": 200,
+          "ms": 492
+        },
+        {
+          "path": "/header/search",
+          "status": 200,
+          "ms": 1141
+        }
+      ]
+    },
+    {
+      "label": "good",
+      "at": "2026-12-06T15:37:10.523Z",
+      "state": {
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      "error": null,
+      "nativeRequests": [
+        {
+          "path": "/",
+          "status": 200,
+          "ms": 337
+        },
+        {
+          "path": "/header/search",
+          "status": 200,
+          "ms": 1217
+        }
+      ]
+    },
+    {
+      "label": "failed",
+      "at": "2026-12-06T15:37:19.963Z",
+      "state": {
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      "error": null,
+      "nativeRequests": [
+        {
+          "path": "/",
+          "status": 200,
+          "ms": 274
+        },
+        {
+          "path": "/header/search",
+          "status": 429,
+          "ms": 613
+        },
+        {
+          "path": "/stores/select-closest-store",
+          "status": 429,
+          "ms": 1070
+        },
+        {
+          "path": "/",
+          "status": 200,
+          "ms": 2629
+        },
+        {
+          "path": "/header/search",
+          "status": 200,
+          "ms": 2952
+        },
+        {
+          "path": "/stores/select-closest-store",
+          "status": 200,
+          "ms": 3288
+        }
+      ]
+    }
+  ],
+  "inventoryRecheck": {
+    "error": "OREILLY_BROWSER_ACCESS_DENIED",
+    "sourceRequests": 0,
+    "nativeRequests": [
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 630
+      },
+      {
+        "path": "/header/search",
+        "status": 403,
+        "ms": 822
+      }
+    ]
+  },
+  "persistentCooldownRecovery": {
+    "startedAt": "2026-12-06T15:42:02.428Z",
+    "idleStartedAt": "2026-12-06T15:42:03.200Z",
+    "reloadAt": "2026-12-06T15:48:33.200Z",
+    "cooldownMs": 390000,
+    "closedDiagnosticContexts": 10,
+    "ready": true,
+    "error": null,
+    "nativeRequests": [
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 1083
+      },
+      {
+        "path": "/header/search",
+        "status": 200,
+        "ms": 1487
+      }
+    ],
+    "nativeIdleRequests": [],
+    "idleSourceRequestCount": 3,
+    "idleStatusCounts": {
+      "200": 3
+    }
+  },
+  "recoveryInventory": {
+    "status": 200,
+    "error": null,
+    "dataComplete": true,
+    "httpMs": 19088.359499999962,
+    "sourceRequests": 99,
+    "sourceStatusCounts": {
+      "200": 99
+    },
+    "readyAfter": true,
+    "nativeRequests": []
+  },
+  "recoveryInventoryAudit": {
+    "component": "alternator",
+    "requestedQuantity": 1,
+    "sourceRequests": 99,
+    "stores": 9,
+    "parts": 8,
+    "verifiedCells": 72,
+    "availableRows": 30,
+    "sourceMismatches": 0,
+    "httpMs": 19088.359499999962,
+    "under10Seconds": false
+  },
+  "findings": {
+    "denialLayer": "AkamaiGHost edge response; normal header response is Apache JSON",
+    "firstShortCooldownRecovered": false,
+    "laterSameSessionRecovered": true,
+    "spacingAloneResolved": false,
+    "notes": [
+      "Six consecutive fresh sessions at approximately 35-second spacing succeeded; the next fresh session failed despite a 43-second gap. This rejects spacing alone as a reliable fix.",
+      "The same failed context still failed after 75 seconds, then recovered at a later ordinary reload with unchanged network and no cookie manipulation.",
+      "The retained profile and an earlier successful incognito context initially remained usable on the same network; a later retained-profile readiness recheck also received a native 403 before any inventory calls.",
+      "A process-wide startup queue bounds initialization load and stops queued preparation on hard denial; it does not remove the retailer verification requirement."
+    ]
+  },
+  "exactRetailerRuleKnown": false,
+  "upstreamBlockingResolved": false,
+  "admissionFixes": {
+    "startupSpacingMs": 35000,
+    "startupScope": "one Node process",
+    "hardDenialStopsQueuedStartup": true,
+    "postStartupNativeDenialDisablesPool": true,
+    "noAutomaticInventoryRetry": true
+  },
+  "tests": {
+    "localPassed": 234,
+    "windowsOreillyPassed": 72
+  },
+  "productionReady": false
+}

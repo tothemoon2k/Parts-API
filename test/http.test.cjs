@@ -33,3 +33,24 @@ test('customer-only ingress does not expose readiness, legacy lookup or pool pre
  }
  assert.equal(called,0);
 });
+
+test('OReilly quantity input routes only to the explicitly configured retailer',async t=>{
+ let autozoneCalls=0,received;
+ const runtime={status:()=>({ready:true}),lookup:()=>{autozoneCalls++;throw Error('wrong retailer');}};
+ const oreilly={status:()=>({ready:true}),lookup:async input=>{received=input;return {retailer:'oreilly',input,vehicle:null,parts:[],details:[],stores:[{id:'1'}],catalogs:[{storeId:'1',parts:[],total:0,totalPages:0,pagesRead:0}],inventory:[],coverage:{dataComplete:true},dataComplete:true,fitmentComplete:false,timing:{totalMs:1},errors:[]};}};
+ const server=createServer({runtime,retailers:{oreilly},token,log:()=>{}});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));
+ const res=await fetch('http://127.0.0.1:'+server.address().port+'/v1/parts/search',{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify({...input,retailer:'oreilly',quantity:1})});
+ assert.equal(res.status,200);assert.equal((await res.json()).coverage.retailer,'oreilly');assert.equal(received.quantity,1);assert.equal(autozoneCalls,0);
+});
+test('unconfigured OReilly returns unavailable without falling back to AutoZone',async t=>{
+ const request=await fixture(t,{status:()=>({ready:true}),lookup:()=>{throw Error('wrong retailer');}});
+ const res=await request('/v1/parts/search',{method:'POST',body:JSON.stringify({...input,retailer:'oreilly',quantity:17})});assert.equal(res.status,503);
+});
+
+test('OReilly customer response preserves verified multi-unit fulfillment without inventing stock counts',async t=>{
+ const row={retailer:'oreilly',key:'ABC|ONE',sku:'11',partNumber:'ONE',lineCode:'ABC',storeId:'1',requestedQuantity:17,requestedQuantityUnit:'retailer_sale_unit',canFulfillNow:true,quantityVerified:true,quantity:null,quantitySource:null,fulfillmentSource:'retailer_cart_quantity_validation',price:10,currency:'USD',pickupAvailable:true};
+ const part={key:'ABC|ONE',sku:'11',itemNumber:'ONE',lineCode:'ABC',name:'Test part'};
+ const oreilly={status:()=>({ready:true}),lookup:async()=>({retailer:'oreilly',vehicle:null,parts:[part],details:[{...part,fitment:[],saleUnit:'Each'}],stores:[{id:'1'}],catalogs:[{storeId:'1',parts:[part],total:1,totalPages:1,pagesRead:1}],inventory:[row],dataComplete:true,fitmentComplete:false,timing:{totalMs:1},errors:[]})};
+ const server=createServer({runtime:{status:()=>({ready:false})},retailers:{oreilly},token,log:()=>{}});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));
+ const res=await fetch('http://127.0.0.1:'+server.address().port+'/v1/parts/search',{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify({...input,retailer:'oreilly',quantity:17})});const body=await res.json();assert.equal(res.status,200);assert.equal(body.count,1);assert.equal(body.parts[0].requestedQuantity,17);assert.equal(body.parts[0].quantity,null);assert.equal(body.parts[0].saleUnit,'Each');assert.equal(body.parts[0].fulfillmentSource,'retailer_cart_quantity_validation');
+});

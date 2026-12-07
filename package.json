@@ -2,7 +2,18 @@
   "name": "airstrike-parts-api",
   "private": true,
   "version": "0.1.0",
-  "engines": { "node": ">=22.19.0" },
-  "scripts": { "start": "node server.cjs", "test": "node --test lib/*.test.cjs test/*.test.cjs" },
-  "dependencies": { "puppeteer-core": "26.0.0", "proxy-chain": "3.0.3", "undici": "8.14.1" }
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test lib/*.test.cjs test/*.test.cjs"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "json5": "2.2.3",
+    "proxy-chain": "3.0.3",
+    "puppeteer-core": "26.0.0",
+    "undici": "8.14.1"
+  }
 }

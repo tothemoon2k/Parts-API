@@ -40,3 +40,7 @@ Internal operations and Chrome debugging bind to loopback. The production rollou
 ## Validation
 
 See [continuous-service validation](../validation/continuous-service.json). An unattended VM reboot, forced Node termination and closed store page were tested. The single failed session was repaired while the other 17 contexts were retained. Live customer-endpoint checks after recovery returned complete 18-store battery inventory in 2.58 and 2.43 seconds, with no additional solver reservations. All 158 local/Windows tests passed. These are short fault tests, not a completed 24-hour soak or a two-second SLA.
+
+## Independent O’Reilly worker
+
+O’Reilly runs in separate `AirstrikeOreillyService` and `AirstrikeOreillyWatchdog` tasks, with loopback 8092/private TLS 8444 and its retained Chrome profile. It preserves Chrome across Node restarts, limits native preparation/recovery to three attempts per rolling hour across restarts, and never restarts merely for a retailer-not-ready status. See [OREILLY.md](OREILLY.md) for configuration, shutdown, cart quarantine and rollback. The AutoZone configuration above remains unchanged. Neither service has a standby host or a proven 24/7 latency SLA.

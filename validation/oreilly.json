@@ -1,0 +1,115 @@
+{
+  "updatedAt": "2026-12-06T12:01:16.828Z",
+  "status": "local_staging_not_production_ready",
+  "retailer": "oreilly",
+  "scope": "Nine official Charlotte NC city-directory stores",
+  "storeIds": [
+    "1801",
+    "1803",
+    "2004",
+    "2109",
+    "2115",
+    "4683",
+    "5019",
+    "5331",
+    "6405"
+  ],
+  "requestedQuantityUnit": "retailer_sale_unit",
+  "stockCountsReported": false,
+  "singleUnitValidation": {
+    "component": "alternator",
+    "vehicleClass": "pickup truck",
+    "parts": 8,
+    "stores": 9,
+    "inventoryCells": 72,
+    "availableRows": 30,
+    "details": 8,
+    "rawResponseMismatches": 0,
+    "allResponses200": true,
+    "runs": [
+      {
+        "sessions": 1,
+        "totalMs": 14985.8405
+      },
+      {
+        "sessions": 2,
+        "concurrencyPerSession": 8,
+        "totalMs": 8599.210291
+      }
+    ],
+    "under10SecondsObserved": true,
+    "under5SecondsObserved": false,
+    "repeatedRunReliabilityProven": false
+  },
+  "quantityValidation": {
+    "status": "unverified_fail_closed_for_quantity_above_one",
+    "counterexample": {
+      "partNumber": "R110319",
+      "lineCode": "ULT",
+      "storeId": "1801",
+      "requestedQuantities": [
+        1,
+        17,
+        999
+      ],
+      "reportedInStoreNow": [
+        true,
+        true,
+        true
+      ]
+    },
+    "batchEndpointControl": {
+      "requestedQuantities": [
+        1,
+        999
+      ],
+      "reportedInStoreNow": [
+        true,
+        true
+      ]
+    },
+    "fullMatrixQuantity17": {
+      "totalMs": 18391.665167,
+      "cells": 72,
+      "reportedPositiveRows": 21,
+      "validFulfillmentBenchmark": false
+    },
+    "nativeProductModal": {
+      "quantityInputDisplayed": 17,
+      "quantityActuallySubmitted": 1
+    },
+    "conclusion": "Positive public availability flags do not reliably verify requested quantities above one. No numeric stock counts were inferred."
+  },
+  "reliability": {
+    "freshParallelSessionPreparation": "denied",
+    "foregroundSessionPreparation": "intermittent",
+    "followupFailures": [
+      {
+        "endpoint": "vehicle/plate",
+        "status": 429
+      },
+      {
+        "endpoint": "garage/add",
+        "status": 429
+      }
+    ],
+    "normalPageNavigationAllowedSubsequentReads": true,
+    "unattendedRecoveryProven": false
+  },
+  "releaseGaps": [
+    "verified multi-unit fulfillment source",
+    "repeatable session preparation and recovery",
+    "broader component and vehicle coverage",
+    "live pagination validation",
+    "cloud validation",
+    "customer HTTP latency",
+    "production routing and published contract"
+  ],
+  "evidence": "Private raw captures in .context/oreilly; no credentials or customer identifiers included here.",
+  "tests": {
+    "command": "npm test",
+    "passed": 178,
+    "failed": 0
+  },
+  "supersededQuantityStatus": "Multi-unit requested-quantity validation is now implemented via the guest cart. See oreilly-quantity.json; generic endpoint controls below remain historical counterexamples."
+}

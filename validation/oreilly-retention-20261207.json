@@ -1,0 +1,561 @@
+{
+  "updatedAt": "2026-12-07T05:24:38.185Z",
+  "upstreamBlockingResolved": false,
+  "environment": {
+    "server": "AWS Windows",
+    "sameDirectConnection": true,
+    "newContextsCreated": 1,
+    "productionChanged": false
+  },
+  "overnight": {
+    "at": "2026-12-07T05:02:21.640Z",
+    "before": {
+      "visibility": "visible",
+      "focused": true,
+      "readyState": "complete",
+      "webdriver": false
+    },
+    "after": {
+      "visibility": "visible",
+      "focused": true,
+      "readyState": "complete",
+      "siteReady": true,
+      "storeUndefined": false
+    },
+    "native": [
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 2651
+      },
+      {
+        "path": "/header/search",
+        "status": 200,
+        "ms": 3256
+      }
+    ]
+  },
+  "retained": {
+    "at": "2026-12-07T05:04:14.153Z",
+    "intervalMs": 60000,
+    "trials": [
+      {
+        "trial": 1,
+        "at": "2026-12-07T05:04:14.155Z",
+        "denied": false,
+        "error": null,
+        "state": {
+          "visibility": "visible",
+          "focused": true,
+          "siteReady": true,
+          "storeUndefined": false
+        },
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 468
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 829
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "at": "2026-12-07T05:05:14.164Z",
+        "denied": false,
+        "error": null,
+        "state": {
+          "visibility": "visible",
+          "focused": true,
+          "siteReady": true,
+          "storeUndefined": false
+        },
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 443
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 783
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "at": "2026-12-07T05:06:14.176Z",
+        "denied": false,
+        "error": null,
+        "state": {
+          "visibility": "visible",
+          "focused": true,
+          "siteReady": true,
+          "storeUndefined": false
+        },
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 459
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 776
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "at": "2026-12-07T05:07:14.186Z",
+        "denied": false,
+        "error": null,
+        "state": {
+          "visibility": "visible",
+          "focused": true,
+          "siteReady": true,
+          "storeUndefined": false
+        },
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 684
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 1002
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "at": "2026-12-07T05:08:14.212Z",
+        "denied": false,
+        "error": null,
+        "state": {
+          "visibility": "visible",
+          "focused": true,
+          "siteReady": true,
+          "storeUndefined": false
+        },
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 505
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 823
+          }
+        ]
+      },
+      {
+        "trial": 6,
+        "at": "2026-12-07T05:09:14.230Z",
+        "denied": false,
+        "error": null,
+        "state": {
+          "visibility": "visible",
+          "focused": true,
+          "siteReady": true,
+          "storeUndefined": false
+        },
+        "native": [
+          {
+            "path": "/",
+            "status": 200,
+            "ms": 458
+          },
+          {
+            "path": "/header/search",
+            "status": 200,
+            "ms": 780
+          }
+        ]
+      }
+    ]
+  },
+  "fresh": {
+    "at": "2026-12-07T05:10:55.166Z",
+    "documentStatus": 200,
+    "error": null,
+    "native": [
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 326
+      },
+      {
+        "path": "/header/search",
+        "status": 429,
+        "ms": 746
+      },
+      {
+        "path": "/stores/select-closest-store",
+        "status": 429,
+        "ms": 1171
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "ms": 3487
+      },
+      {
+        "path": "/header/search",
+        "status": 200,
+        "ms": 3865
+      },
+      {
+        "path": "/stores/select-closest-store",
+        "status": 200,
+        "ms": 4191
+      }
+    ],
+    "samples": [
+      {
+        "at": "2026-12-07T05:11:06.325Z",
+        "visibility": "visible",
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      {
+        "at": "2026-12-07T05:11:16.341Z",
+        "visibility": "visible",
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      {
+        "at": "2026-12-07T05:11:26.356Z",
+        "visibility": "visible",
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      {
+        "at": "2026-12-07T05:11:36.357Z",
+        "visibility": "visible",
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      {
+        "at": "2026-12-07T05:11:46.357Z",
+        "visibility": "visible",
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      },
+      {
+        "at": "2026-12-07T05:11:56.359Z",
+        "visibility": "visible",
+        "focused": true,
+        "siteReady": true,
+        "storeUndefined": false
+      }
+    ],
+    "failedRequests": [],
+    "pageErrorNames": [],
+    "consoleErrorCount": 14
+  },
+  "priorCaptureChecks": {
+    "requests": 60,
+    "cached": 0,
+    "serviceWorker": 0,
+    "clockDeltaRangeMs": [
+      -1173,
+      -37
+    ]
+  },
+  "limits": [
+    "Native readiness tests, not full inventory tests.",
+    "Same-IP time-separated observations do not isolate IP reputation from browser verification state.",
+    "The precise Akamai decision rule remains unproven."
+  ],
+  "nativeLoadVolume": [
+    {
+      "batch": "passive-fresh-403",
+      "trial": 1,
+      "at": "2026-12-06T15:28:55.946Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 26,
+        "script": 15,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "passive-fresh-403",
+      "trial": 2,
+      "at": "2026-12-06T15:29:17.316Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 26,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "passive-fresh-403",
+      "trial": 3,
+      "at": "2026-12-06T15:29:38.695Z",
+      "failed": true,
+      "networkResponses": 79,
+      "cached": 48,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 24,
+        "font": 2,
+        "other": 16,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 76
+    },
+    {
+      "batch": "paced-fresh-403",
+      "trial": 1,
+      "at": "2026-12-06T15:32:35.757Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 26,
+        "font": 2,
+        "other": 22,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "paced-fresh-403",
+      "trial": 2,
+      "at": "2026-12-06T15:33:10.903Z",
+      "failed": false,
+      "networkResponses": 88,
+      "cached": 48,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 27,
+        "font": 2,
+        "other": 22,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 86
+    },
+    {
+      "batch": "paced-fresh-403",
+      "trial": 3,
+      "at": "2026-12-06T15:33:46.052Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 26,
+        "script": 15,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "paced-fresh-repeat",
+      "trial": 1,
+      "at": "2026-12-06T15:34:21.217Z",
+      "failed": false,
+      "networkResponses": 89,
+      "cached": 46,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 28,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 87
+    },
+    {
+      "batch": "paced-fresh-repeat",
+      "trial": 2,
+      "at": "2026-12-06T15:34:56.369Z",
+      "failed": false,
+      "networkResponses": 87,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 26,
+        "script": 15,
+        "other": 22,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 85
+    },
+    {
+      "batch": "paced-fresh-repeat",
+      "trial": 3,
+      "at": "2026-12-06T15:35:31.527Z",
+      "failed": false,
+      "networkResponses": 89,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "script": 15,
+        "image": 28,
+        "font": 2,
+        "other": 22,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 86
+    },
+    {
+      "batch": "fast-reversal-403",
+      "trial": 1,
+      "at": "2026-12-06T15:36:14.923Z",
+      "failed": true,
+      "networkResponses": 80,
+      "cached": 47,
+      "typeCounts": {
+        "document": 2,
+        "stylesheet": 5,
+        "image": 25,
+        "script": 15,
+        "other": 16,
+        "font": 2,
+        "xhr": 14,
+        "fetch": 1
+      },
+      "first5Seconds": 77
+    },
+    {
+      "batch": "retained",
+      "trial": 1,
+      "at": "2026-12-07T05:04:14.155Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 2,
+      "at": "2026-12-07T05:05:14.164Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 3,
+      "at": "2026-12-07T05:06:14.176Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 4,
+      "at": "2026-12-07T05:07:14.186Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 5,
+      "at": "2026-12-07T05:08:14.212Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    },
+    {
+      "batch": "retained",
+      "trial": 6,
+      "at": "2026-12-07T05:09:14.230Z",
+      "networkResponses": 11,
+      "cached": 55,
+      "first5Seconds": 11
+    }
+  ],
+  "matchedStoreRequest": {
+    "at": "2026-12-07T05:23:58.021Z",
+    "error": null,
+    "sameBody": true,
+    "native": {
+      "status": 200,
+      "type": "xhr",
+      "method": "POST",
+      "headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "x-requested-with": null,
+        "origin": "https://www.oreillyauto.com",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-dest": "empty"
+      },
+      "csrfPresent": true
+    },
+    "adapter": {
+      "status": 200,
+      "type": "fetch",
+      "method": "POST",
+      "headers": {
+        "accept": "*/*",
+        "content-type": "application/json",
+        "x-requested-with": null,
+        "origin": "https://www.oreillyauto.com",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-dest": "empty"
+      },
+      "csrfPresent": true
+    }
+  }
+}

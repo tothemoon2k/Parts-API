@@ -8,7 +8,7 @@ Updated 2026-12-07. Canonical repository: `/Users/justingarner/Desktop/Code/Part
 
 AutoZone reports exact retailer quantities. O’Reilly reports `quantity: null`, `requestedQuantity`, `canFulfillNow: true` and the evidence source; it verifies the requested number of sale units, not total stock. Packs/sets are not converted to pieces. Both preserve conditional equipment/fitment notes. HTTP 200 requires complete catalog, details and inventory coverage; incomplete data returns non-2xx.
 
-The gateway and delivery service remain on the existing Linux host. Independent AutoZone and O’Reilly workers run on the Windows host. AutoZone uses private TLS 8443; O’Reilly uses 8444, restricted to the gateway. No delivery implementation or AutoZone worker source was redeployed for this release.
+The gateway and delivery service remain on the existing Linux host. Independent AutoZone and O’Reilly workers run on the Windows host. AutoZone uses private TLS 8443; O’Reilly uses 8444, restricted to the gateway. No delivery implementation or AutoZone worker source was redeployed for the initial O’Reilly release; the later matching correction above updates the AutoZone worker.
 
 ## Continuous O’Reilly ownership
 
@@ -19,6 +19,12 @@ Production source: `C:\parts-oreilly`; private state/config: `C:\ProgramData\Air
 Chrome now launches in a detached Windows process group. During rollout, the previous attached launch closed Chrome when Node exited; the same retained profile automatically prepared after restart. An isolated Windows about:blank control confirmed the detached launch survives forced Node termination. The later idle-readiness release verified a production Node restart preserved the exact Chrome process after the earlier recovery budget window expired. The final worker was ready after the multi-unit smoke test, with no cleanup-required sessions; AutoZone remained ready at all 18 stores.
 
 Readiness and watchdog metrics publish to CloudWatch; both O’Reilly alarms were OK at release. No notification destinations or standby worker are configured. A single VM outage, upstream denial or cold recovery can still cause downtime. [Continuous-service operations](docs/CONTINUOUS_SERVICE.md) covers existing AutoZone supervision; O’Reilly has its own tasks and lifecycle.
+
+## Component matching and duplicate-call correction — 2026-12-07
+
+Singular `valve cover gasket` now matches AutoZone’s plural retailer category. Previously, the limited plural normalizer omitted `gaskets`, so an otherwise valid search returned COMPONENT_AMBIGUOUS. Equivalent AutoZone component names now share in-flight work; the key preserves vehicle, component order, position constraints and requested amounts. Each caller retains its original query and separate request ID. The reported 429 involved two different raw AutoZone strings competing for the same worker; the simultaneous O’Reilly call succeeded independently.
+
+The exact three-call public replay passed: AutoZone singular and plural both returned complete 18-store / 198-cell inventory in 3.61 seconds, with matching engine timings and identical inventory payload hashes. O’Reilly returned complete nine-store / 27-cell inventory in 6.55 seconds. All 273 local/shared-Windows tests passed; the AutoZone deployment’s 162-test suite passed. Evidence: `validation/autozone-component-concurrency.json`. AutoZone’s restart required cold retailer verification; automatic recovery restored all 18 stores before validation. Different simultaneous searches on one retailer may still receive LOOKUP_BUSY. Gateway capacity and rate limits were not changed.
 
 ## Idle-readiness correction — 2026-12-07
 

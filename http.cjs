@@ -1,5 +1,6 @@
 const http=require('node:http'),crypto=require('node:crypto');
 const {normalizeLookupInput}=require('./lib/lookup-input.cjs');
+const {lookupKey}=require('./lib/lookup-key.cjs');
 const {normalizeCustomerInput,customerResponse}=require('./lib/customer-response.cjs');
 function createServer({runtime,retailers={},token,log=console.log,tls,customerOnly=false}){
  if(typeof token!=='string'||token.length<32)throw Error('A private API token of at least 32 characters is required');
@@ -30,7 +31,7 @@ function createServer({runtime,retailers={},token,log=console.log,tls,customerOn
    let normalized;try{normalized=(customer?normalizeCustomerInput:normalizeLookupInput)(input);}catch(e){return send(res,400,{error:'INVALID_INPUT',...(customer?{message:e.message}:{})});}
    const selectedRuntime=customer&&normalized.retailer?retailers[normalized.retailer]:runtime;
    if(!selectedRuntime||!selectedRuntime.status().ready)return send(res,503,{error:'POOL_NOT_READY'});
-   const key=JSON.stringify(normalized);
+   const key=lookupKey(normalized);
    if(pending&&pending.key!==key)return send(res,429,{error:'LOOKUP_BUSY',retryAfterSeconds:10});
    if(!pending){
     const entry={key};pending=entry;

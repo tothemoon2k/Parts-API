@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-07T15:11:22.104Z",
+  "deployed": true,
+  "localTestsPassed": 270,
+  "windowsTestsPassed": 270,
+  "productionRestartPreservedChrome": true,
+  "autozoneReadyStores": 18,
+  "idleIntervalMs": 120000,
+  "readinessMaxAgeMs": 180000,
+  "liveCheck": {
+    "checkedAt": "2026-12-07T15:11:22.104Z",
+    "idleProbeObserved": true,
+    "before": {
+      "verifiedAt": 1796656153850,
+      "lastAttemptAt": 1796656153341,
+      "maxAgeMs": 180000,
+      "intervalMs": 120000,
+      "fresh": true,
+      "inProgress": false,
+      "lastError": null
+    },
+    "after": {
+      "verifiedAt": 1796656274387,
+      "lastAttemptAt": 1796656273888,
+      "maxAgeMs": 180000,
+      "intervalMs": 120000,
+      "fresh": true,
+      "inProgress": false,
+      "lastError": null
+    },
+    "status": 200,
+    "wallTimeMs": 7696,
+    "dataComplete": true,
+    "count": 30,
+    "coverage": {
+      "retailer": "oreilly",
+      "scope": "Charlotte city directory stores only",
+      "storesExpected": 9,
+      "storeIds": [
+        "1801",
+        "1803",
+        "2004",
+        "2109",
+        "2115",
+        "4683",
+        "5019",
+        "5331",
+        "6405"
+      ],
+      "catalogStoresChecked": [
+        "1801",
+        "2109",
+        "2004",
+        "1803",
+        "4683",
+        "2115",
+        "5019",
+        "6405",
+        "5331"
+      ],
+      "catalogComplete": true,
+      "availabilityComplete": true,
+      "detailsComplete": true,
+      "inventoryCellsExpected": 72,
+      "availabilityCellsObserved": 72,
+      "quantityCellsReported": 0,
+      "dataComplete": true,
+      "errors": []
+    },
+    "errors": [],
+    "finalHealth": {
+      "verifiedAt": 1796656282099,
+      "lastAttemptAt": 1796656273888,
+      "maxAgeMs": 180000,
+      "intervalMs": 120000,
+      "fresh": true,
+      "inProgress": false,
+      "lastError": null
+    }
+  },
+  "limits": [
+    "Idle protected-cart/list probe proves recent access, not success of every retailer endpoint.",
+    "No controlled four-hour idle/first-request test completed for this release.",
+    "The retailer rejection rule remains unknown; this release fixes stale readiness and diagnostic gaps."
+  ]
+}

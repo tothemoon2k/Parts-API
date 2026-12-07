@@ -44,3 +44,5 @@ See [continuous-service validation](../validation/continuous-service.json). An u
 ## Independent O’Reilly worker
 
 O’Reilly runs in separate `AirstrikeOreillyService` and `AirstrikeOreillyWatchdog` tasks, with loopback 8092/private TLS 8444 and its retained Chrome profile. It preserves Chrome across Node restarts, limits native preparation/recovery to three attempts per rolling hour across restarts, and never restarts merely for a retailer-not-ready status. See [OREILLY.md](OREILLY.md) for configuration, shutdown, cart quarantine and rollback. The AutoZone configuration above remains unchanged. Neither service has a standby host or a proven 24/7 latency SLA.
+
+O’Reilly idle access is checked with read-only protected-cart/list probes after two minutes without successful access. Readiness expires after three minutes; failed probes remove the worker from service. Lookups and probes do not overlap, and recovery must pass a fresh probe. `accessHealth` reports timestamps and probe failures. This detects lost access before the next customer when the check catches it; it is not a guarantee that every upstream endpoint remains available.

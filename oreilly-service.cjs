@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:chil
 const puppeteer=require('puppeteer-core');
 const{createServer}=require('./http.cjs'),{rotatingLog}=require('./lib/rotating-log.cjs');
 const{OreillyRecovery}=require('./lib/retailers/oreilly/recovery.cjs'),{RecoveryBudget}=require('./lib/retailers/oreilly/recovery-budget.cjs');
+const{AccessHealth}=require('./lib/retailers/oreilly/access-health.cjs'),{responseDiagnostic}=require('./lib/retailers/oreilly/diagnostics.cjs');
 const stores=require('./lib/retailers/oreilly/charlotte-stores.json').stores;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const code=e=>/^[A-Z][A-Z0-9_]+$/.test(e?.code||e?.message||'')?(e.code||e.message):'OREILLY_SERVICE_ERROR';
@@ -10,7 +11,7 @@ async function main(){
  const file=process.env.OREILLY_SERVICE_CONFIG;if(!file)throw Error('OREILLY_SERVICE_CONFIG_REQUIRED');
  const cfg=JSON.parse(fs.readFileSync(file,'utf8'));
  if(typeof cfg.token!=='string'||cfg.token.length<32||!path.isAbsolute(cfg.profile)||!path.isAbsolute(cfg.stateRoot)||!path.isAbsolute(cfg.chrome))throw Error('OREILLY_SERVICE_CONFIG_INVALID');
- fs.mkdirSync(cfg.stateRoot,{recursive:true});const log=rotatingLog(path.join(cfg.stateRoot,'application.jsonl'));
+ fs.mkdirSync(cfg.stateRoot,{recursive:true});const rawLog=rotatingLog(path.join(cfg.stateRoot,'application.jsonl'));const log=entry=>rawLog(JSON.stringify({at:new Date().toISOString(),...JSON.parse(entry)}));
  const startedAt=new Date().toISOString();let browser,controller,page,closing=false,starting=true,maintenance,lastTickAt=null,lastError=null;
  const status=()=>({...(controller?.status()||{retailer:'oreilly',ready:false}),ready:!starting&&!closing&&!!browser?.connected&&!page?.isClosed()&&controller?.status().ready===true,browserConnected:!!browser?.connected,startedAt,lastTickAt,pid:process.pid,profilePersistent:true,lastError});
  const worker={status,lookup:input=>controller.lookup(input)};
@@ -31,7 +32,7 @@ async function main(){
  if(!browser)throw Error('OREILLY_BROWSER_UNAVAILABLE');
  if(browser.browserContexts().length!==1)throw Error('OREILLY_SINGLE_DEFAULT_CONTEXT_REQUIRED');
  const pages=await browser.defaultBrowserContext().pages();page=pages.find(p=>p.url().startsWith('https://www.oreillyauto.com/'))||pages.find(p=>p.url()==='about:blank')||pages[0]||await browser.newPage();
- controller=new OreillyRecovery({recoveryBudget:new RecoveryBudget(path.join(cfg.stateRoot,'recovery-budget.json')),runtimeOptions:{browser,assignments:[{pageId:page.target()._targetId,storeIds:stores.map(s=>String(s.id))}],singleDefaultContext:true,singleUnitMode:'neighbor-stores',catalogReadMode:'parallel',catalogConcurrency:3,detailConcurrency:4,concurrencyPerStore:8,requestConcurrency:8,cartSetup:'shopping-list',inventoryReadMode:'parallel-fragments'}});
+ controller=new AccessHealth(new OreillyRecovery({recoveryBudget:new RecoveryBudget(path.join(cfg.stateRoot,'recovery-budget.json')),runtimeOptions:{browser,onResponse:r=>{if(r.status!==200||r.denied||r.error)log(JSON.stringify(responseDiagnostic(r)));},assignments:[{pageId:page.target()._targetId,storeIds:stores.map(s=>String(s.id))}],singleDefaultContext:true,singleUnitMode:'neighbor-stores',catalogReadMode:'parallel',catalogConcurrency:3,detailConcurrency:4,concurrencyPerStore:8,requestConcurrency:8,cartSetup:'shopping-list',inventoryReadMode:'parallel-fragments'}}),{log:event=>log(JSON.stringify(event))});
  try{await controller.start();}catch(e){lastError=code(e);log(JSON.stringify({event:'oreilly_preparation_failed',code:lastError}));}finally{starting=false;}
  let previous='';
  const tick=async()=>{
